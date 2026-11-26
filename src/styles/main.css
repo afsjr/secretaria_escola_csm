@@ -16,6 +16,8 @@
   /* Dark Gray */
   --text-muted: #7A7A7A;
   /* Medium Gray */
+  --text-muted-strong: #5F5F5F;
+  /* AA-safe muted text on light surfaces */
   --bg-app: #F5F5F5;
   /* Very Light Gray */
   --white: #FFFFFF;
@@ -48,6 +50,7 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-xl: 20px;
 
   /* Transitions */
   --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -63,6 +66,7 @@ html.dark {
   --accent-hover: #CCA800;
   --text-main: #E0E0E0;
   --text-muted: #999;
+  --text-muted-strong: #B4B4B4;
   --bg-app: #13131F;
   --white: #1E1E2E;
   --danger: #EF4444;
@@ -535,6 +539,32 @@ p {
   padding: var(--spacing-xl) var(--spacing-lg);
   display: flex;
   flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar > nav {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  padding-right: 2px;
+}
+
+.sidebar > nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar > nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+}
+
+.sidebar > nav::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .sidebar-brand {
@@ -589,6 +619,12 @@ p {
   letter-spacing: 0.05em;
 }
 
+.sidebar-user #logout-btn {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+}
+
 .main-content {
   padding: 2.5rem 3rem; /* Mais respiro horizontal */
   background-color: var(--bg-app);
@@ -627,12 +663,12 @@ html {
   align-items: center;
   gap: 6px;
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: var(--text-muted-strong);
 }
 
 .breadcrumbs a,
 .breadcrumbs span {
-  color: var(--text-muted);
+  color: var(--text-muted-strong);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
@@ -701,7 +737,7 @@ html {
   height: 28px;
   border-radius: 50%;
   background: var(--accent);
-  color: white;
+  color: var(--primary-hover);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -816,6 +852,10 @@ html {
 }
 
 .sidebar.collapsed .nav-item .nav-label {
+  display: none;
+}
+
+.sidebar.collapsed nav > .nav-label {
   display: none;
 }
 
@@ -936,7 +976,7 @@ html.dark .search-result-item.active {
   height: 48px;
   border-radius: 50%;
   background: var(--accent);
-  color: white;
+  color: var(--primary-hover);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -963,22 +1003,21 @@ html.dark .search-result-item.active {
   filter: brightness(0.95);
 }
 
-/* Stat Cards Premium */
+/* Stat Cards */
 .stat-card {
   background: var(--white);
-  padding: 2rem;
-  border-radius: 20px;
-  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.06);
-  border: 1px solid rgba(255,255,255,0.5);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 1.75rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(10px);
 }
 
 .stat-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px -15px rgba(0,0,0,0.1);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
 }
 
 .stat-card::after {
@@ -987,14 +1026,19 @@ html.dark .search-result-item.active {
   top: 0;
   left: 0;
   width: 100%;
-  height: 5px;
-  background: var(--primary);
-  opacity: 0.9;
+  height: 3px;
+  background: var(--stat-accent, var(--primary));
+}
+
+.stat-card .stat-card-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-bottom: 0.75rem;
 }
 
 .stat-card .stat-label {
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: var(--text-muted-strong);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1006,6 +1050,7 @@ html.dark .search-result-item.active {
   color: var(--text-main);
   margin-top: 0.5rem;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Tabs Modular Design */
@@ -1292,15 +1337,48 @@ html.dark .tabs-scroll-arrow:hover {
     height: 60px;
     flex-direction: row;
     padding: 0 var(--spacing-sm);
-    justify-content: space-around;
+    justify-content: flex-start;
+    gap: 4px;
     z-index: 50;
     margin: 0;
     background-color: var(--primary);
+    overflow: hidden;
   }
 
-  .sidebar-brand,
-  .sidebar-user {
+  .sidebar-brand {
     display: none;
+  }
+
+  /* Keep sign-out reachable on phones: the bar shows only the logout control */
+  .sidebar-user {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .sidebar-user > div {
+    display: none;
+  }
+
+  .sidebar-user #logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .sidebar-user #logout-btn span {
+    display: none;
+  }
+
+  .sidebar-user #logout-btn svg {
+    margin: 0;
   }
 
   .main-content {
@@ -1308,20 +1386,41 @@ html.dark .tabs-scroll-arrow:hover {
     padding-bottom: 80px;
   }
 
-  nav {
+  .sidebar > nav {
     display: flex;
-    width: 100%;
-    justify-content: space-around;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    justify-content: flex-start;
     align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .sidebar > nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar > nav > .nav-label {
+    display: none;
   }
 
   .nav-item {
+    flex: 0 0 auto;
+    min-width: 52px;
     margin-bottom: 0;
-    padding: 0.4rem 0.25rem;
+    padding: 0.35rem 0.25rem;
     flex-direction: column;
     font-size: 0.65rem;
     gap: 2px;
     border-radius: 8px;
+  }
+
+  .nav-item .nav-label {
+    white-space: nowrap;
   }
 
   .nav-item svg {

@@ -15,10 +15,8 @@ interface StatCard {
 
 function renderStatCards(cards: StatCard[]): string {
   return cards.map(c => `
-    <div class="stat-card" style="border-left: 4px solid ${c.color};">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
-        <span style="color:${c.color};">${ICONS[c.iconKey] || ''}</span>
-      </div>
+    <div class="stat-card" style="--stat-accent: ${c.color};">
+      <div class="stat-card-icon" style="color:${c.color};" aria-hidden="true">${ICONS[c.iconKey] || ''}</div>
       <div class="stat-label">${c.label}</div>
       <div class="stat-value">${c.value}</div>
     </div>
@@ -34,11 +32,12 @@ interface BarChartItem {
 function renderBarChart(items: BarChartItem[], title: string): string {
   if (!items.length) return ''
   const maxVal = Math.max(...items.map(i => i.value), 1)
+  const summary = items.map(i => `${escapeHTML(i.label)}: ${i.value}`).join('; ')
   const bars = items.map(i => {
     const pct = (i.value / maxVal) * 100
     return `
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-        <span style="font-size:0.75rem;color:var(--text-muted);min-width:80px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${i.label}</span>
+        <span style="font-size:0.75rem;color:var(--text-muted-strong);min-width:80px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHTML(i.label)}</span>
         <div style="flex:1;height:22px;background:var(--secondary);border-radius:4px;overflow:hidden;position:relative;">
           <div style="width:${pct}%;height:100%;background:${i.color || 'var(--primary)'};border-radius:4px;transition:width 0.6s ease;min-width:4px;"></div>
         </div>
@@ -48,7 +47,7 @@ function renderBarChart(items: BarChartItem[], title: string): string {
   }).join('')
 
   return `
-    <div style="background:var(--white);padding:1.5rem;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);">
+    <div role="img" aria-label="${escapeHTML(title)}. ${summary}" style="background:var(--white);padding:1.5rem;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);">
       <h3 style="margin-bottom:1rem;font-size:0.95rem;color:var(--text-main);">${title}</h3>
       ${bars}
     </div>
@@ -80,7 +79,7 @@ export async function DashboardHomeView(profile: UserProfile, _session: Session)
       { iconKey: 'users', label: 'Membros no SGE', value: totalMembros ?? 0, color: 'var(--primary)' },
       { iconKey: 'graduation', label: 'Turmas Ativas', value: turmasAtivas, color: 'var(--accent)' },
       { iconKey: 'file', label: 'Documentos Pendentes', value: docsPendentes, color: docsPendentes > 0 ? 'var(--danger)' : 'var(--success)' },
-      { iconKey: 'user', label: 'Total de Alunos', value: '—', color: 'var(--text-muted)' },
+      { iconKey: 'user', label: 'Total de Alunos', value: '—', color: 'var(--text-muted-strong)' },
     ]
 
     const docsRecentes = (docs || []).slice(0, 5)
@@ -91,7 +90,7 @@ export async function DashboardHomeView(profile: UserProfile, _session: Session)
           <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border);">
             <div>
               <div style="font-size:0.85rem;font-weight:500;color:var(--text-main);">${escapeHTML(d.tipo)}</div>
-              <div style="font-size:0.75rem;color:var(--text-muted);">${d.perfis?.nome_completo ? escapeHTML(d.perfis.nome_completo) : ''}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted-strong);">${d.perfis?.nome_completo ? escapeHTML(d.perfis.nome_completo) : ''}</div>
             </div>
             <span class="badge ${d.status === 'pendente' ? 'badge-warning' : 'badge-success'}">${escapeHTML(d.status)}</span>
           </div>
@@ -131,7 +130,7 @@ export async function DashboardHomeView(profile: UserProfile, _session: Session)
         { iconKey: 'user', label: 'Total de Alunos', value: alunos?.length ?? 0, color: 'var(--primary)' },
         { iconKey: 'graduation', label: 'Turmas Ativas', value: (turmas || []).filter(t => t.status_ingresso === 'aberta').length, color: 'var(--accent)' },
         { iconKey: 'file', label: 'Documentos Pendentes', value: docsPendentes, color: docsPendentes > 0 ? 'var(--danger)' : 'var(--success)' },
-        { iconKey: 'clipboard', label: 'Total de Turmas', value: turmas?.length ?? 0, color: 'var(--text-muted)' },
+        { iconKey: 'clipboard', label: 'Total de Turmas', value: turmas?.length ?? 0, color: 'var(--text-muted-strong)' },
       ]
     }
 
@@ -143,11 +142,11 @@ export async function DashboardHomeView(profile: UserProfile, _session: Session)
           <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border);">
             <div>
               <div style="font-size:0.85rem;font-weight:500;color:var(--text-main);">${escapeHTML(d.tipo)}</div>
-              <div style="font-size:0.75rem;color:var(--text-muted);">${d.perfis?.nome_completo ? escapeHTML(d.perfis.nome_completo) : ''}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted-strong);">${d.perfis?.nome_completo ? escapeHTML(d.perfis.nome_completo) : ''}</div>
             </div>
             <span class="badge ${d.status === 'pendente' ? 'badge-warning' : 'badge-success'}">${escapeHTML(d.status)}</span>
           </div>
-        `).join('') : '<p style="color:var(--text-muted);font-size:0.85rem;">Nenhuma solicitação recente.</p>'}
+        `).join('') : '<p style="color:var(--text-muted-strong);font-size:0.85rem;">Nenhuma solicitação recente.</p>'}
       </div>
     `
 
@@ -182,7 +181,7 @@ export async function DashboardHomeView(profile: UserProfile, _session: Session)
       { iconKey: 'graduation', label: 'Minhas Turmas', value: turmasSet.size, color: 'var(--primary)' },
       { iconKey: 'book', label: 'Disciplinas', value: ofertas?.length ?? 0, color: 'var(--accent)' },
       { iconKey: 'calendar', label: 'Aulas Este Mês', value: aulasEsteMes.length, color: 'var(--success)' },
-      { iconKey: 'clipboard', label: 'Total de Aulas', value: aulas?.length ?? 0, color: 'var(--text-muted)' },
+      { iconKey: 'clipboard', label: 'Total de Aulas', value: aulas?.length ?? 0, color: 'var(--text-muted-strong)' },
     ]
 
     const meses: Record<string, number> = {}
@@ -212,10 +211,10 @@ export async function DashboardHomeView(profile: UserProfile, _session: Session)
             const turmaNome = (a.turma_disciplinas as any)?.turmas?.nome || ''
             return `
               <div style="display:flex;align-items:center;gap:10px;padding:0.6rem 0;border-bottom:1px solid var(--border);">
-                <span style="font-size:0.8rem;color:var(--text-muted);min-width:80px;">${escapeHTML(a.data)}</span>
+                <span style="font-size:0.8rem;color:var(--text-muted-strong);min-width:80px;">${escapeHTML(a.data)}</span>
                 <div style="flex:1;">
                   <div style="font-size:0.85rem;font-weight:500;color:var(--text-main);">${disc?.nome ? escapeHTML(disc.nome) : '—'}</div>
-                  <div style="font-size:0.75rem;color:var(--text-muted);">${escapeHTML(turmaNome)}</div>
+                  <div style="font-size:0.75rem;color:var(--text-muted-strong);">${escapeHTML(turmaNome)}</div>
                 </div>
               </div>
             `
@@ -237,7 +236,7 @@ export async function DashboardHomeView(profile: UserProfile, _session: Session)
       { iconKey: 'file', label: 'Meus Documentos', value: docs?.length ?? 0, color: 'var(--primary)' },
       { iconKey: 'clock', label: 'Pendentes', value: docsPendentes, color: docsPendentes > 0 ? 'var(--danger)' : 'var(--success)' },
       { iconKey: 'graduation', label: 'Turmas Ativas', value: matriculasAtivas.length, color: 'var(--accent)' },
-      { iconKey: 'clipboard', label: 'Total Matrículas', value: matriculas?.length ?? 0, color: 'var(--text-muted)' },
+      { iconKey: 'clipboard', label: 'Total Matrículas', value: matriculas?.length ?? 0, color: 'var(--text-muted-strong)' },
     ]
 
     if (matriculasAtivas.length > 0) {
@@ -265,10 +264,10 @@ export async function DashboardHomeView(profile: UserProfile, _session: Session)
 
     cards = [
       { iconKey: 'users', label: 'Membros no SGE', value: totalMembros ?? 0, color: 'var(--primary)' },
-      { iconKey: 'dollar', label: 'Total Recebido (Mês)', value: '—', color: 'var(--success)' },
-      { iconKey: 'warning', label: 'Inadimplentes', value: '—', color: 'var(--danger)' },
-      { iconKey: 'clipboard', label: 'Documentos Fiscais', value: '—', color: 'var(--text-muted)' },
     ]
+    extraHTML = `
+      <p style="margin-top:1.5rem;color:var(--text-muted-strong);font-size:0.9rem;">Indicadores financeiros detalhados estarão disponíveis em breve.</p>
+    `
   }
 
   else {
@@ -278,10 +277,14 @@ export async function DashboardHomeView(profile: UserProfile, _session: Session)
     ]
   }
 
+  // Placeholder metrics ("—") are not real data; hide them instead of
+  // implying a zero value on the dashboard.
+  cards = cards.filter(c => c.value !== '—')
+
   container.innerHTML = `
     <header style="margin-bottom:2rem;">
-      <h1 style="font-size:2.2rem;color:var(--text-main);">Olá, ${firstName} 👋</h1>
-      <p style="color:var(--text-muted);">Seja bem-vindo(a) ao Portal Oficial CSM.</p>
+      <h1 style="font-size:clamp(1.55rem, 4vw, 2.2rem);color:var(--text-main);">Olá, ${firstName}</h1>
+      <p style="color:var(--text-muted-strong);">Seja bem-vindo(a) ao Portal Oficial CSM.</p>
     </header>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;">

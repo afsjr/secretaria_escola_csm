@@ -6,7 +6,7 @@
 import { ICONS } from '../lib/icons'
 import { addPasswordToggle } from '../lib/password-toggle'
 import type { Session, UserProfile } from '../types'
-import { logout, getUserProfile, getAllProfiles } from '../auth/session'
+import { logout, getUserProfile } from '../auth/session'
 import { DashboardHomeView } from './dashboard-home'
 import { ProfileView } from './profile'
 import { DirectoryView } from './directory'
@@ -22,8 +22,7 @@ import { AlunoNotasView } from './aluno-notas'
 import { FinanceiroView } from './financeiro'
 import { ConfiguracoesView } from './configuracoes'
 import { AuditLogView } from './audit-log'
-import { isAdmin, isSecretaria, isFinanceiro, isProfessor, isAluno, isMasterAdmin, canManageInstituicao, isCoordenacao } from '../lib/authz'
-import { DocumentsService } from '../lib/documents-service'
+import { isAdmin, isSecretaria, isFinanceiro, isProfessor, isAluno, canManageInstituicao, isCoordenacao } from '../lib/authz'
 import { supabase } from '../lib/supabase'
 import { escapeHTML, createBadge } from '../lib/security'
 import { openSearchPalette } from '../components/search-palette'
@@ -34,13 +33,11 @@ export async function DashboardView(session: Session, subPath: string = '/'): Pr
   container.className = 'dashboard-layout'
 
   // Fetch profile data
-  console.log('[DashboardView] Fetching profile for ID:', session.user.id)
   const { data: profile, error } = await getUserProfile(session.user.id)
   
   if (error) {
     console.error('[DashboardView] Error fetching profile:', error)
   }
-  console.log('[DashboardView] Profile data received:', profile)
 
   // Bloqueia acesso de contas desativadas (duplicatas mescladas).
   if (profile && ((profile as any).status === 'inativo' || (profile as any).cadastro_desativado === true)) {
@@ -58,7 +55,6 @@ export async function DashboardView(session: Session, subPath: string = '/'): Pr
 
   const userName = profile?.nome_completo || 'Usuário'
   const userRole = profile?.perfil || 'aluno'
-  console.log('[DashboardView] Determined Role:', userRole)
 
   // Breadcrumb mapping
   function getBreadcrumbs(p: string): { label: string; href: string; current: boolean }[] {
@@ -101,7 +97,6 @@ export async function DashboardView(session: Session, subPath: string = '/'): Pr
   }).join('')
 
   // Usando os novos helpers do authz.js
-  const _isMasterAdmin = isMasterAdmin(userRole)
   const _isAdmin = isAdmin(userRole)
   const _isSecretaria = isSecretaria(userRole)
   const _isCoordenacao = isCoordenacao(userRole)
@@ -113,7 +108,7 @@ export async function DashboardView(session: Session, subPath: string = '/'): Pr
   container.innerHTML = `
     <a href="#painel-controle-conteudo" class="skip-link">Pular para o conteúdo</a>
 
-    <aside class="sidebar" role="navigation" aria-label="Navegação principal">
+    <aside class="sidebar" aria-label="Menu lateral">
       <div class="sidebar-brand" style="border-bottom: 2px solid var(--accent); padding-bottom: 1rem;">
         <img src="/logo.png" alt="Logo CSM" class="sidebar-logo"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
@@ -200,7 +195,7 @@ export async function DashboardView(session: Session, subPath: string = '/'): Pr
           <span class="nav-label">Meus Dados</span>
         </a>
         <div class="nav-label" style="margin-top: 0.5rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.5); padding: 0 15px;">Treinamento</div>
-        <div id="btn-treinamento-slide-sidebar" class="nav-item" style="text-decoration: none; color: inherit; background: var(--accent); color: var(--primary); margin-top: 0.25rem; font-weight: 700; cursor: pointer; font-size: 0.85rem; border-radius: 8px;" title="Treinamento" role="button" tabindex="0">
+        <div id="btn-treinamento-slide-sidebar" class="nav-item" style="text-decoration: none; color: inherit; background: var(--accent); color: var(--primary); margin-top: 0.25rem; font-weight: 700; cursor: pointer; font-size: 0.85rem; border-radius: 8px;" title="Treinamento" role="button" tabindex="0" aria-label="Abrir treinamento em slides">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           <span class="nav-label">Treinamento (Slides)</span>
         </div>
@@ -208,7 +203,7 @@ export async function DashboardView(session: Session, subPath: string = '/'): Pr
 
       <div class="sidebar-user" aria-label="Informações do usuário">
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-          <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: white;" aria-hidden="true">
+          <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: var(--primary-hover);" aria-hidden="true">
             ${escapeHTML(userName.charAt(0).toUpperCase())}
           </div>
           <div>
@@ -216,31 +211,31 @@ export async function DashboardView(session: Session, subPath: string = '/'): Pr
             <div class="user-role">${createBadge(userRole)}</div>
           </div>
         </div>
-        <button id="logout-btn" class="btn" style="background: rgba(255,255,255,0.1); color: white; width: 100%; font-size: 0.8rem; padding: 0.5rem;" aria-label="Sair do sistema">
+        <button id="logout-btn" class="btn" style="background: rgba(255,255,255,0.1); color: white;" aria-label="Sair do sistema">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;vertical-align:middle;" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           <span>Sair do Sistema</span>
         </button>
       </div>
     </aside>
 
-    <main class="main-content" id="painel-controle-conteudo" role="region" aria-label="Conteúdo principal">
+    <main class="main-content" id="painel-controle-conteudo" role="region" aria-label="Conteúdo principal" tabindex="-1">
       <div class="top-header">
         <div class="top-header-left">
           <div class="breadcrumbs">${breadcrumbHTML}</div>
         </div>
         <div class="top-header-right">
-          <button id="header-search-btn" class="header-btn" title="Buscar (Cmd+K)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <button id="header-search-btn" class="header-btn" type="button" title="Buscar (Ctrl/⌘ K)" aria-label="Buscar no sistema">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           </button>
           <button id="header-notification-btn" class="header-btn" title="Notificações" aria-haspopup="true" aria-expanded="false" aria-label="Notificações pendentes">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             <span class="badge-dot" style="display: none;"></span>
             <span class="notification-badge-count" style="display: none;"></span>
           </button>
-          <button id="header-theme-toggle" class="header-btn" title="Alternar tema">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <button id="header-theme-toggle" class="header-btn" type="button" title="Alternar tema" aria-label="Alternar tema" aria-pressed="false">
+            ${ICONS.moon}
           </button>
-          <a href="#/dashboard/perfil" class="header-profile" style="text-decoration: none;">
+          <a href="#/dashboard/perfil" class="header-profile" style="text-decoration: none;" aria-label="Meus dados">
             <div class="avatar">${escapeHTML(userName.charAt(0).toUpperCase())}</div>
             <span class="name">${escapeHTML(userName)}</span>
           </a>
@@ -251,22 +246,23 @@ export async function DashboardView(session: Session, subPath: string = '/'): Pr
 
     <!-- BLOQUEIO DE TROCA DE SENHA OBRIGATÓRIA -->
     <div id="modal-troca-obrigatoria" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--primary); z-index: 10000; justify-content: center; align-items: center; color: white;">
-      <div style="max-width: 450px; width: 90%; text-align: center; background: rgba(255,255,255,0.1); padding: 3rem; border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+      <div style="max-width: 450px; width: 90%; text-align: center; background: rgba(0,0,0,0.15); padding: 3rem; border-radius: var(--radius-xl); border: 1px solid rgba(255,255,255,0.2);">
         <div style="font-size: 3rem; margin-bottom: 1.5rem;">${ICONS.lock}</div>
         <h2 style="margin-bottom: 1rem;">Segurança em Primeiro Lugar</h2>
         <p style="margin-bottom: 2rem; opacity: 0.9; line-height: 1.6;">
-          Sua senha foi resetada pela administração. Para sua segurança, é **obrigatório** criar uma nova senha personalizada para continuar.
+          Sua senha foi resetada pela administração. Para sua segurança, é <strong>obrigatório</strong> criar uma nova senha personalizada para continuar.
         </p>
 
         <form id="form-troca-obrigatoria" style="text-align: left;">
           <div class="form-group">
             <label class="label" style="color: var(--accent);">Nova Senha (8+ caracteres, letras e números)</label>
-            <input type="password" id="obrigatoria-nova" class="input" placeholder="Sua nova senha" required style="background: white; color: black; border: none;">
+            <input type="password" id="obrigatoria-nova" class="input" placeholder="Sua nova senha" required autocomplete="new-password" style="background: white; color: black; border: none;">
           </div>
           <div class="form-group">
             <label class="label" style="color: var(--accent);">Confirmar Nova Senha</label>
-            <input type="password" id="obrigatoria-confirma" class="input" placeholder="Confirme a senha" required style="background: white; color: black; border: none;">
+            <input type="password" id="obrigatoria-confirma" class="input" placeholder="Confirme a senha" required autocomplete="new-password" style="background: white; color: black; border: none;">
           </div>
+          <p id="obrigatoria-erro" role="alert" aria-live="assertive" style="display: none; margin-top: 0.5rem; color: var(--accent); font-weight: 600; font-size: 0.9rem;"></p>
           <button type="submit" class="btn" style="width: 100%; height: 50px; background: var(--accent); color: var(--primary); font-weight: 800; font-size: 1rem; border-radius: 12px; margin-top: 1rem;">
             DEFINIR NOVA SENHA E ENTRAR
           </button>
@@ -377,44 +373,70 @@ export async function DashboardView(session: Session, subPath: string = '/'): Pr
   // Theme toggle event listener
   const themeToggle = container.querySelector<HTMLButtonElement>('#header-theme-toggle')
   if (themeToggle) {
+    const syncThemeButton = (): void => {
+      const isDark = document.documentElement.classList.contains('dark')
+      themeToggle.innerHTML = isDark ? ICONS.sun : ICONS.moon
+      themeToggle.setAttribute('aria-pressed', String(isDark))
+      themeToggle.setAttribute('aria-label', isDark ? 'Ativar tema claro' : 'Ativar tema escuro')
+      themeToggle.title = isDark ? 'Tema claro' : 'Tema escuro'
+    }
+    syncThemeButton()
     themeToggle.addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark')
       localStorage.setItem('theme', isDark ? 'dark' : 'light')
+      syncThemeButton()
     })
   }
 
   // Training button event listener
   const btnTreinamento = container.querySelector<HTMLDivElement>('#btn-treinamento-slide-sidebar')
   if (btnTreinamento) {
-    btnTreinamento.addEventListener('click', (e: Event) => {
-      e.preventDefault();
-      let baseUrl = window.location.href.split('#')[0].replace('index.html', '');
-      if (!baseUrl.endsWith('/')) baseUrl += '/';
+    const openTreinamento = (): void => {
+      let baseUrl = window.location.href.split('#')[0].replace('index.html', '')
+      if (!baseUrl.endsWith('/')) baseUrl += '/'
       window.open(baseUrl + 'apresentacao_treinamento.html', '_blank')
+    }
+    btnTreinamento.addEventListener('click', openTreinamento)
+    btnTreinamento.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        openTreinamento()
+      }
     })
   }
 
   // Lógica da Troca Obrigatória
   const formTroca = container.querySelector<HTMLFormElement>('#form-troca-obrigatoria')
   if (formTroca) {
+    const erroEl = container.querySelector<HTMLParagraphElement>('#obrigatoria-erro')!
+    const mostrarErro = (msg: string): void => {
+      erroEl.textContent = msg
+      erroEl.style.display = 'block'
+    }
+    const limparErro = (): void => {
+      erroEl.textContent = ''
+      erroEl.style.display = 'none'
+    }
+
     formTroca.onsubmit = async (e: Event) => {
       e.preventDefault()
+      limparErro()
       const novaInput = container.querySelector<HTMLInputElement>('#obrigatoria-nova')!
       const confirmaInput = container.querySelector<HTMLInputElement>('#obrigatoria-confirma')!
       const nova = novaInput.value
       const confirma = confirmaInput.value
 
       if (nova !== confirma) {
-        return alert('As senhas não coincidem.')
+        return mostrarErro('As senhas não coincidem.')
       }
 
       const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/
       if (!passwordRegex.test(nova)) {
-        return alert('Senha muito fraca! Use 8+ caracteres com letras e números.')
+        return mostrarErro('Senha muito fraca! Use 8+ caracteres com letras e números.')
       }
 
       if (nova === 'csm1983#') {
-        return alert('Você não pode usar a senha padrão. Escolha uma nova senha pessoal.')
+        return mostrarErro('Você não pode usar a senha padrão. Escolha uma nova senha pessoal.')
       }
 
       const btn = formTroca.querySelector<HTMLButtonElement>('button')!
@@ -428,14 +450,14 @@ export async function DashboardView(session: Session, subPath: string = '/'): Pr
       })
 
       if (error) {
-        alert('Erro ao atualizar: ' + error.message)
+        mostrarErro('Erro ao atualizar: ' + error.message)
         btn.disabled = false
         btn.textContent = 'DEFINIR NOVA SENHA E ENTRAR'
       } else {
-        alert('Senha definida com sucesso! Bem-vindo ao portal.')
+        btn.textContent = 'Senha definida!'
         modalTroca.style.display = 'none'
         // Atualizar a sessão local para refletir a mudança de metadata
-        window.location.reload()
+        window.setTimeout(() => window.location.reload(), 600)
       }
     }
   }

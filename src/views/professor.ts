@@ -106,7 +106,7 @@ export async function ProfessorView(
       <div style="display: flex; flex-direction: column; gap: 2rem;">
         ${
       periodos.map((periodo) => `
-          <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+          <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
               <h3 style="margin: 0; color: var(--text-main);">
                 <span style="color: var(--primary);">Período:</span> ${
@@ -189,7 +189,7 @@ export async function ProfessorView(
   // =====================================================
   const renderLancarNotas = (): string => `
     <div id="painel-notas">
-      <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+      <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
         <div style="margin-bottom: 1.5rem;">
           <h3 style="margin: 0 0 0.5rem 0; color: var(--text-main);">Lançar Notas</h3>
           <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Selecione uma disciplina para ver e editar as notas dos alunos.</p>
@@ -232,7 +232,7 @@ export async function ProfessorView(
   // =====================================================
   const renderRegistroAulas = (): string => `
     <div id="painel-aulas">
-      <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+      <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
         <div style="margin-bottom: 1.5rem;">
           <h3 style="margin: 0 0 0.5rem 0; color: var(--text-main);">Diário de Aulas</h3>
           <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Registre o conteúdo ministrado em cada aula.</p>
@@ -791,7 +791,7 @@ export async function ProfessorView(
       </div>
 
       <!-- Histórico de Aulas -->
-      <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--secondary);">
+      <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
         <h4 style="margin: 0 0 1rem 0; color: var(--text-main);">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px; vertical-align: text-bottom;">
             <circle cx="12" cy="12" r="10"/>
@@ -931,7 +931,7 @@ export async function ProfessorView(
         `;
 
         modal.innerHTML = `
-          <div style="background: white; padding: 2rem; border-radius: 12px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+          <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border); max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: var(--shadow-lg);">
             <h3 style="margin: 0 0 1.5rem 0; color: var(--text-main);">Editar Aula</h3>
             <form id="form-edit-aula-prof">
               <div class="form-group">

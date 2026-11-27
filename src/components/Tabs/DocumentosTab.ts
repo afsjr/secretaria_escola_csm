@@ -34,14 +34,14 @@ export function DocumentosTab({ alunos, profile }: DocumentosTabProps): HTMLDivE
     const requestsHtml = requests.length > 0
       ? `<div id="doc-requests-section" style="margin-bottom: 1.5rem;">
           <h4 style="margin: 0 0 0.75rem 0; color: var(--text-main);">Solicitações Pendentes (${requests.length})</h4>
-          <div style="background: #FEF3C7; border: 1px solid #FDE68A; border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.9rem;">
+          <div style="background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.75rem 1rem; font-size: 0.9rem;">
             ${requests.map(r => escapeHTML(r.tipo)).join(', ')}
           </div>
          </div>`
       : '<div id="doc-requests-section"></div>'
 
     container.innerHTML = `
-      <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+      <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
         <h3 style="margin: 0 0 1rem 0; color: var(--text-main);">Documentos</h3>
         <p style="margin: 0 0 1.5rem 0; color: var(--text-muted); font-size: 0.9rem;">
           Gere documentos oficiais sob demanda. Selecione o aluno e o tipo de documento desejado.

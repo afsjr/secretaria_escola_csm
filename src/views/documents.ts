@@ -14,7 +14,7 @@ export async function DocumentsView(profile: { id: string }): Promise<HTMLElemen
     if (requests?.length === 0) return '<p>Você ainda não possui solicitações de documentos.</p>'
 
     return `
-      <div style="background: white; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; margin-top: 2rem;">
+      <div style="background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border); overflow: hidden; margin-top: 2rem;">
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead style="background: var(--secondary); font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted);">
             <tr>
@@ -62,7 +62,7 @@ export async function DocumentsView(profile: { id: string }): Promise<HTMLElemen
 
     <!-- Simple Modal Simulation (Overlay) -->
     <div id="modal-request" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center;">
-      <div style="background: white; padding: 2rem; border-radius: var(--radius-lg); width: 100%; max-width: 400px; box-shadow: var(--shadow-lg);">
+      <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border); width: 100%; max-width: 400px; box-shadow: var(--shadow-lg);">
         <h2 style="margin-bottom: 1.5rem;">Solicitar Documento</h2>
         <div class="form-group">
           <label class="label" for="doc-type">Escolha o tipo:</label>

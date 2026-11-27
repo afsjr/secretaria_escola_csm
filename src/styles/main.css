@@ -319,6 +319,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background: rgba(196, 30, 58, 0.16);
+  color: var(--text-main);
+}
+
+input,
+textarea {
+  caret-color: var(--primary);
+}
+
 svg {
   width: 1.15em;
   height: 1.15em;
@@ -2728,10 +2738,10 @@ html.dark .auth-brand-side {
   gap: 0.35rem;
 }
 
-.gt-indicador-card-media { border-top: 3px solid var(--primary); }
-.gt-indicador-card-presenca { border-top: 3px solid var(--success); }
-.gt-indicador-card-alunos { border-top: 3px solid var(--accent); }
-.gt-indicador-card-disciplinas { border-top: 3px solid var(--text-muted); }
+.gt-indicador-card-media .gt-indicador-valor { color: var(--primary); }
+.gt-indicador-card-presenca .gt-indicador-valor { color: var(--success); }
+.gt-indicador-card-alunos .gt-indicador-valor { color: var(--info); }
+.gt-indicador-card-disciplinas .gt-indicador-valor { color: var(--text-main); }
 
 .gt-indicador-titulo {
   color: var(--text-muted);

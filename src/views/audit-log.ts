@@ -105,7 +105,7 @@ function renderLogRow(log: any): string {
       </td>
       <td>
         <div style="display: flex; align-items: center; gap: 0.5rem;">
-          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: white; flex-shrink: 0;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: var(--primary-hover); flex-shrink: 0;">
             ${initials}
           </div>
           <div>
@@ -189,7 +189,7 @@ export async function AuditLogView(): Promise<HTMLElement> {
     </header>
 
     <!-- Filtros -->
-    <div style="background: white; padding: 1.2rem; border-radius: 8px; box-shadow: var(--shadow-sm); margin-bottom: 1.5rem;">
+    <div style="background: var(--white); padding: 1.2rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 1.5rem;">
       <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;">
         <div class="form-group" style="flex: 1; min-width: 200px; margin: 0;">
           <label class="label" for="filtro-acao">Ação</label>
@@ -223,7 +223,7 @@ export async function AuditLogView(): Promise<HTMLElement> {
     </div>
 
     <!-- Tabela de Logs -->
-    <div id="audit-log-table-container" style="background: white; border-radius: 8px; box-shadow: var(--shadow-sm); overflow: hidden;">
+    <div id="audit-log-table-container" style="background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border); overflow: hidden;">
       ${logs && logs.length > 0 ? renderLogTable(logs) : renderEmptyState()}
     </div>
 

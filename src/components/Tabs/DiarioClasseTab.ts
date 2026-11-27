@@ -37,7 +37,7 @@ export function DiarioClasseTab({ turmas, profile }: DiarioClasseTabProps): HTML
 
   const render = () => {
     container.innerHTML = `
-      <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+      <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
         <h3 style="margin: 0 0 1rem 0; color: var(--text-main);">Diário de Classe</h3>
         <p style="margin: 0 0 1.5rem 0; color: var(--text-muted); font-size: 0.9rem;">
           Consulte as aulas registradas por disciplina e período. Documento oficial para arquivamento e conferência.

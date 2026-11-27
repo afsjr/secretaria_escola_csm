@@ -25,7 +25,7 @@ export function createTabelaProfessores({ professores, onVerDetalhes, onVincular
   }
 
   return `
-    <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+    <table style="width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm);">
       <thead style="background: var(--primary); color: white;">
         <tr>
           <th style="padding: 1rem; text-align: left;">Professor</th>

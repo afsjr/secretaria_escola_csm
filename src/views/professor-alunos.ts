@@ -71,7 +71,7 @@ export async function ProfessorAlunosView(profile: { id: string }): Promise<HTML
     </header>
 
     <!-- Busca -->
-    <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-bottom: 1.5rem;">
+    <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 1.5rem;">
       <div class="form-group" style="margin: 0;">
         <label class="label" for="busca-aluno">Buscar Aluno</label>
         <input type="text" id="busca-aluno" class="input" placeholder="Digite o nome do aluno...">
@@ -85,7 +85,7 @@ export async function ProfessorAlunosView(profile: { id: string }): Promise<HTML
       : alunosUnicos.map(aluno => `
             <div class="aluno-card" data-id="${aluno.id}" data-nome="${escapeHTML(aluno.nome_completo.toLowerCase())}" style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.2s; border: 1px solid var(--border);">
               <div style="display: flex; align-items: center; gap: 1rem;">
-                <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; color: white; flex-shrink: 0;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; color: var(--primary-hover); flex-shrink: 0;">
                   ${escapeHTML(aluno.nome_completo.charAt(0).toUpperCase())}
                 </div>
                 <div style="flex: 1;">

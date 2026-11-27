@@ -6,7 +6,7 @@ interface AuditBarChartProps {
 export function AuditBarChart({ data, height = 250 }: AuditBarChartProps) {
   if (!data || data.length === 0) {
     const el = document.createElement('div')
-    el.style.cssText = `height:${height}px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);background:white;border-radius:12px`
+    el.style.cssText = `height:${height}px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--border)`
     el.textContent = 'Nenhum dado disponível para o período'
     return el
   }
@@ -32,7 +32,7 @@ export function AuditBarChart({ data, height = 250 }: AuditBarChartProps) {
   }
 
   const container = document.createElement('div')
-  container.style.cssText = `background:white;padding:1.5rem;border-radius:12px;box-shadow:var(--shadow-sm);margin-bottom:1.5rem`
+  container.style.cssText = `background:var(--white);padding:1.5rem;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);border:1px solid var(--border);margin-bottom:1.5rem`
 
   const title = document.createElement('h3')
   title.style.cssText = 'margin-bottom:1rem;color:var(--text-main)'

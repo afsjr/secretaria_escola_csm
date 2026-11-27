@@ -56,9 +56,9 @@ const dados = dadosCompletos?.perfil || { id: profile.id, nome_completo: '', ema
       <p>Gerencie suas informações pessoais do sistema.</p>
     </header>
 
-    <div style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); max-width: 800px;">
+    <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); max-width: 800px;">
       <div style="text-align: center; margin-bottom: 2rem;">
-        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 2.5rem; color: white; margin-bottom: 1rem;">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 2.5rem; color: var(--primary-hover); margin-bottom: 1rem;">
           ${initials}
         </div>
         <p style="font-size: 0.85rem; color: var(--text-muted);">Foto de perfil em desenvolvimento</p>

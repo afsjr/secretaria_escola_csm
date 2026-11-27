@@ -256,14 +256,14 @@ export async function DashboardView(session: Session, subPath: string = '/'): Pr
         <form id="form-troca-obrigatoria" style="text-align: left;">
           <div class="form-group">
             <label class="label" style="color: var(--accent);">Nova Senha (8+ caracteres, letras e números)</label>
-            <input type="password" id="obrigatoria-nova" class="input" placeholder="Sua nova senha" required autocomplete="new-password" style="background: white; color: black; border: none;">
+            <input type="password" id="obrigatoria-nova" class="input" placeholder="Sua nova senha" required autocomplete="new-password" style="background: var(--white); color: var(--text-main); border: 1px solid var(--border);">
           </div>
           <div class="form-group">
             <label class="label" style="color: var(--accent);">Confirmar Nova Senha</label>
-            <input type="password" id="obrigatoria-confirma" class="input" placeholder="Confirme a senha" required autocomplete="new-password" style="background: white; color: black; border: none;">
+            <input type="password" id="obrigatoria-confirma" class="input" placeholder="Confirme a senha" required autocomplete="new-password" style="background: var(--white); color: var(--text-main); border: 1px solid var(--border);">
           </div>
           <p id="obrigatoria-erro" role="alert" aria-live="assertive" style="display: none; margin-top: 0.5rem; color: var(--accent); font-weight: 600; font-size: 0.9rem;"></p>
-          <button type="submit" class="btn" style="width: 100%; height: 50px; background: var(--accent); color: var(--primary); font-weight: 800; font-size: 1rem; border-radius: 12px; margin-top: 1rem;">
+          <button type="submit" class="btn" style="width: 100%; height: 50px; background: var(--accent); color: var(--primary); font-weight: 800; font-size: 1rem; border-radius: var(--radius-lg); margin-top: 1rem;">
             DEFINIR NOVA SENHA E ENTRAR
           </button>
         </form>

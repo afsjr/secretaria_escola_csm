@@ -160,7 +160,7 @@ export async function MatrizView(): Promise<HTMLElement> {
         const disciplinas = modulosDB[moduloNome]
 
         return `
-          <div style="background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden;">
+          <div style="background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); overflow: hidden;">
             <div style="background: ${info.color}; padding: 1.5rem; color: white;">
               <h2 style="margin: 0; font-size: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
                 ${moduloNome}: ${info.titulo}
@@ -190,7 +190,7 @@ export async function MatrizView(): Promise<HTMLElement> {
 
     // Fallback static content
     return `
-      <div style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); text-align: center;">
+      <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); text-align: center;">
         <h3 style="color: var(--text-main);">Currículo em Construção</h3>
         <p style="color: var(--text-muted);">As disciplinas deste curso serão cadastradas pela secretaria.</p>
       </div>

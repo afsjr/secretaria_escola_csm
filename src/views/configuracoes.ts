@@ -14,7 +14,7 @@ export async function ConfiguracoesView(): Promise<HTMLElement> {
 
   container.innerHTML = `
     <!-- AVISO DE ÁREA RESTRITA -->
-    <div style="background: linear-gradient(135deg, #7f1d1d, #991b1b); color: white; padding: 1rem 1.5rem; border-radius: 12px; margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1rem; box-shadow: 0 4px 15px rgba(153,27,27,0.3);">
+    <div style="background: linear-gradient(135deg, #7f1d1d, #991b1b); color: white; padding: 1rem 1.5rem; border-radius: var(--radius-lg); margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1rem; box-shadow: 0 4px 15px rgba(153,27,27,0.3);">
       <div style="font-size: 1.8rem; flex-shrink: 0; margin-top: 2px;">${ICONS.lock}</div>
       <div>
         <div style="font-weight: 800; font-size: 1rem; margin-bottom: 0.3rem; letter-spacing: 0.02em;">ÁREA DE ACESSO RESTRITO — SOMENTE ADMINISTRADOR</div>
@@ -40,7 +40,7 @@ export async function ConfiguracoesView(): Promise<HTMLElement> {
       <form id="form-instituicao">
 
         <!-- IDENTIDADE -->
-        <fieldset style="border: 1px solid var(--secondary); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; background: white;">
+        <fieldset style="border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-lg); margin-bottom: 1.5rem; background: var(--white);">
           <legend style="font-weight: 700; color: var(--primary); padding: 0 0.5rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em;">${ICONS.school} Identidade da Escola</legend>
 
           <div class="form-group">
@@ -72,7 +72,7 @@ export async function ConfiguracoesView(): Promise<HTMLElement> {
         </fieldset>
 
         <!-- ENDEREÇO -->
-        <fieldset style="border: 1px solid var(--secondary); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; background: white;">
+        <fieldset style="border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-lg); margin-bottom: 1.5rem; background: var(--white);">
           <legend style="font-weight: 700; color: var(--primary); padding: 0 0.5rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em;">${ICONS.mapPin} Endereço</legend>
 
           <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem;">
@@ -117,7 +117,7 @@ export async function ConfiguracoesView(): Promise<HTMLElement> {
         </fieldset>
 
         <!-- COR PRIMÁRIA -->
-        <fieldset style="border: 1px solid var(--secondary); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; background: white;">
+        <fieldset style="border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-lg); margin-bottom: 2rem; background: var(--white);">
           <legend style="font-weight: 700; color: var(--primary); padding: 0 0.5rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em;">${ICONS.palette} Identidade Visual</legend>
           <div style="display: grid; grid-template-columns: 120px 1fr; gap: 1rem; align-items: center;">
             <div class="form-group">
@@ -137,7 +137,7 @@ export async function ConfiguracoesView(): Promise<HTMLElement> {
 
       <!-- PAINEL DE LOGO -->
       <div style="position: sticky; top: 2rem;">
-        <div style="background: white; border-radius: 12px; box-shadow: var(--shadow-md); padding: 1.5rem; border: 1px solid var(--secondary);">
+        <div style="background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 1.5rem; border: 1px solid var(--border);">
           <h3 style="margin-bottom: 0.5rem; font-size: 1rem; color: var(--text-main);">${ICONS.image} Logo da Instituição</h3>
           <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">
             A logo aparece no cabeçalho de todos os PDFs gerados.
@@ -158,10 +158,10 @@ export async function ConfiguracoesView(): Promise<HTMLElement> {
           <div style="background: var(--bg-app); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border: 1px solid var(--border);">
             <div style="font-size: 0.75rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">${ICONS.ruler} ESPECIFICAÇÕES</div>
             <ul style="font-size: 0.75rem; color: var(--text-muted); line-height: 2; list-style: none; padding: 0; margin: 0;">
-              <li>✅ <strong>Formato ideal:</strong> PNG (fundo transparente)</li>
-              <li>✅ <strong>Dimensões:</strong> 400 × 200px (proporção 2:1)</li>
-              <li>✅ <strong>Tamanho máx.:</strong> 1MB</li>
-              <li>⚠️ <strong>Aceitos também:</strong> JPG, SVG, WebP</li>
+              <li><span style="color: var(--success); margin-right: 4px;">${ICONS.check}</span> <strong>Formato ideal:</strong> PNG (fundo transparente)</li>
+              <li><span style="color: var(--success); margin-right: 4px;">${ICONS.check}</span> <strong>Dimensões:</strong> 400 × 200px (proporção 2:1)</li>
+              <li><span style="color: var(--success); margin-right: 4px;">${ICONS.check}</span> <strong>Tamanho máx.:</strong> 1MB</li>
+              <li><span style="color: var(--warning-text); margin-right: 4px;">${ICONS.warning}</span> <strong>Aceitos também:</strong> JPG, SVG, WebP</li>
             </ul>
           </div>
 
@@ -192,20 +192,20 @@ export async function ConfiguracoesView(): Promise<HTMLElement> {
     const file = (e.target as HTMLInputElement).files?.[0]
     if (!file) return
 
-    uploadStatus.textContent = '⏳ Enviando logo...'
-    uploadStatus.style.color = 'var(--accent)'
+    uploadStatus.textContent = 'Enviando logo...'
+    uploadStatus.style.color = 'var(--text-muted-strong)'
 
     const { data, error } = await InstituicaoService.uploadLogo(file)
 
     if (error) {
-      uploadStatus.textContent = '❌ ' + error.message
+      uploadStatus.textContent = error.message
       uploadStatus.style.color = 'var(--danger)'
       return
     }
 
     // Atualiza preview sem reload
     previewArea.innerHTML = `<img src="${(data as any).url}" alt="Logo" style="max-width: 100%; max-height: 100%; object-fit: contain; padding: 1rem;">`
-    uploadStatus.textContent = '✅ Logo enviada com sucesso!'
+    uploadStatus.textContent = 'Logo enviada com sucesso!'
     uploadStatus.style.color = 'var(--success)'
     toast.success('Logo atualizada! Os PDFs já usarão a nova logo.')
   })

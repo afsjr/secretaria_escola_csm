@@ -25,7 +25,7 @@ export function GerenciarCursosTab({ cursos, onRefresh }: GerenciarCursosProps):
   const renderContent = () => `
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
       <!-- Formulário de Novo Curso -->
-      <div style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+      <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
         <h3 style="margin-bottom: 1.5rem; color: var(--text-main);">Cadastrar Novo Curso</h3>
         <p style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">Cadastre cursos como Técnico em Enfermagem, Instrumentação Cirúrgica, ou cursos livres.</p>
 
@@ -56,7 +56,7 @@ export function GerenciarCursosTab({ cursos, onRefresh }: GerenciarCursosProps):
       </div>
 
       <!-- Lista de Cursos -->
-      <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+      <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
         <h3 style="margin: 0 0 1rem 0; color: var(--text-main);">Cursos Cadastrados</h3>
 
         ${!cursos || cursos.length === 0 ? '<p style="color: var(--text-muted);">Nenhum curso cadastrado.</p>' : `
@@ -106,15 +106,15 @@ export function GerenciarCursosTab({ cursos, onRefresh }: GerenciarCursosProps):
 
     <!-- Modal de Confirmação -->
     <div id="modal-confirmar-curso" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">
-      <div style="background: white; border-radius: var(--radius-lg); padding: 2rem; max-width: 480px; width: 90%; box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
+      <div style="background: var(--white); border-radius: var(--radius-lg); padding: 2rem; max-width: 480px; width: 90%; box-shadow: var(--shadow-lg); border: 1px solid var(--border);">
         <h3 style="margin: 0 0 1rem 0; color: var(--text-main);">Confirmar Cadastro</h3>
-        <div id="modal-curso-detalhes" style="margin-bottom: 1.5rem; padding: 1rem; background: #f8f9fa; border-radius: var(--radius-md);">
+        <div id="modal-curso-detalhes" style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-app); border-radius: var(--radius-md);">
           <p style="margin: 0.3rem 0;"><strong>Nome:</strong> <span id="modal-curso-nome"></span></p>
           <p style="margin: 0.3rem 0;"><strong>Descrição:</strong> <span id="modal-curso-descricao"></span></p>
           <p style="margin: 0.3rem 0;"><strong>Tipo:</strong> <span id="modal-curso-tipo"></span></p>
         </div>
         <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
-          <button id="btn-cancelar-curso" class="btn" style="padding: 0.5rem 1.5rem; border: 1px solid var(--border); background: white; border-radius: var(--radius-md); cursor: pointer;">Cancelar</button>
+          <button id="btn-cancelar-curso" class="btn" style="padding: 0.5rem 1.5rem; border: 1px solid var(--border); background: var(--white); color: var(--text-main); border-radius: var(--radius-md); cursor: pointer;">Cancelar</button>
           <button id="btn-confirmar-curso" class="btn btn-primary" style="padding: 0.5rem 1.5rem; border-radius: var(--radius-md); cursor: pointer;">Confirmar Cadastro</button>
         </div>
       </div>
@@ -122,7 +122,7 @@ export function GerenciarCursosTab({ cursos, onRefresh }: GerenciarCursosProps):
 
     <!-- Modal de Edição -->
     <div id="modal-editar-curso" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">
-      <div style="background: white; border-radius: var(--radius-lg); padding: 2rem; max-width: 480px; width: 90%; box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
+      <div style="background: var(--white); border-radius: var(--radius-lg); padding: 2rem; max-width: 480px; width: 90%; box-shadow: var(--shadow-lg); border: 1px solid var(--border);">
         <h3 style="margin: 0 0 1rem 0; color: var(--text-main);">Editar Tipo do Curso</h3>
         <p style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.9rem;" id="modal-editar-curso-nome-display"></p>
         <div class="form-group" style="margin-bottom: 1.5rem;">
@@ -133,7 +133,7 @@ export function GerenciarCursosTab({ cursos, onRefresh }: GerenciarCursosProps):
           </select>
         </div>
         <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
-          <button id="btn-cancelar-editar-curso" class="btn" style="padding: 0.5rem 1.5rem; border: 1px solid var(--border); background: white; border-radius: var(--radius-md); cursor: pointer;">Cancelar</button>
+          <button id="btn-cancelar-editar-curso" class="btn" style="padding: 0.5rem 1.5rem; border: 1px solid var(--border); background: var(--white); color: var(--text-main); border-radius: var(--radius-md); cursor: pointer;">Cancelar</button>
           <button id="btn-confirmar-editar-curso" class="btn btn-primary" style="padding: 0.5rem 1.5rem; border-radius: var(--radius-md); cursor: pointer;">Salvar</button>
         </div>
       </div>

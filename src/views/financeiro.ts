@@ -60,7 +60,7 @@ export async function FinanceiroView(): Promise<HTMLElement> {
 
     ${renderDashboard()}
 
-    <div style="background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-sm); margin-bottom: 2rem;">
+    <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 2rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
         <h3 style="margin: 0;">Lista de Alunos</h3>
         <div style="display: flex; gap: 1rem;">
@@ -183,10 +183,10 @@ export async function FinanceiroView(): Promise<HTMLElement> {
               </div>
             </div>
 
-            <button id="btn-confirmar-acordo" class="btn" style="background: var(--success); color: white; width: 100%; height: 50px; font-size: 1.1rem; font-weight: 800; border-radius: 12px; margin-bottom: 0.5rem;">
+            <button id="btn-confirmar-acordo" class="btn" style="background: var(--success); color: white; width: 100%; height: 50px; font-size: 1.1rem; font-weight: 800; border-radius: var(--radius-lg); margin-bottom: 0.5rem;">
               EFETIVAR ACORDO
             </button>
-            <button id="btn-gerar-recibo" class="btn" style="background: var(--accent); color: #000; width: 100%; height: 50px; font-size: 1rem; font-weight: 800; border-radius: 12px;">
+            <button id="btn-gerar-recibo" class="btn" style="background: var(--accent); color: var(--primary-hover); width: 100%; height: 50px; font-size: 1rem; font-weight: 800; border-radius: var(--radius-lg);">
               ${ICONS.file} GERAR RECIBO / TERMO
             </button>
             <p style="font-size: 0.7rem; text-align: center; margin-top: 1rem; opacity: 0.5;">
@@ -199,7 +199,7 @@ export async function FinanceiroView(): Promise<HTMLElement> {
 
     <!-- MODAL LANÇAMENTO RÁPIDO -->
     <div id="modal-lancar-debito" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1001; justify-content: center; align-items: center;">
-      <div class="modal-content" style="background: var(--white); padding: 2rem; border-radius: 12px; max-width: 400px; width: 90%;">
+      <div class="modal-content" style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border); max-width: 400px; width: 90%;">
         <h3>Lançar Novo Débito</h3>
         <p id="lancar-aluno-nome" style="font-weight: 600; margin-bottom: 1rem;"></p>
         <form id="form-lancar-debito">
@@ -254,7 +254,7 @@ export async function FinanceiroView(): Promise<HTMLElement> {
       const { data: debitos } = await FinanceiroService.getHistoricoAluno(id as string) as any
 
       listaDebitosUI.innerHTML = (debitos as any[]).map((d: any) => `
-        <div class="debito-item" style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 2px solid var(--bg-app); border-radius: 12px; transition: all 0.2s;">
+        <div class="debito-item" style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 2px solid var(--bg-app); border-radius: var(--radius-lg); transition: all 0.2s;">
           <input type="checkbox" class="check-debito" data-id="${d.id}" ${d.status === 'atrasado' ? 'checked' : ''} style="width: 20px; height: 20px;">
           <div style="flex: 1;">
             <div style="font-weight: 700;">${escapeHTML(d.descricao)}</div>

@@ -60,7 +60,7 @@ export async function ProfessorRegistrarAulaView(profile: { id: string }): Promi
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
       <!-- Formulário -->
-      <div style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+      <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
         <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Nova Aula</h3>
 
         <form id="form-registrar-aula">
@@ -99,7 +99,7 @@ export async function ProfessorRegistrarAulaView(profile: { id: string }): Promi
       </div>
 
       <!-- Histórico -->
-      <div style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+      <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
         <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Aulas Registradas</h3>
 
         <div id="historico-aulas">
@@ -300,7 +300,7 @@ function openEditModal(
   `
 
   modal.innerHTML = `
-    <div style="background: white; padding: 2rem; border-radius: 12px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+    <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border); max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: var(--shadow-lg);">
       <h3 style="margin: 0 0 1.5rem 0; color: var(--text-main);">Editar Aula</h3>
 
       <form id="form-edit-aula">

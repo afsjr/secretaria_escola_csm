@@ -14,7 +14,7 @@ export function HomeView(): HTMLElement {
       </div>
 
       <div class="home-options">
-        <div class="home-option" onclick="window.location.hash='#/'" style="border-left: 4px solid var(--primary);">
+        <div class="home-option" onclick="window.location.hash='#/'">
           <span class="home-option-icon" style="background: var(--primary);">${ICONS.key}</span>
           <div>
             <h3>Acesso Administrativo</h3>
@@ -22,15 +22,15 @@ export function HomeView(): HTMLElement {
           </div>
         </div>
 
-        <div class="home-option" onclick="window.location.hash='#/aluno-info'" style="border-left: 4px solid var(--accent);">
-          <span class="home-option-icon" style="background: var(--accent); color: var(--text-main);">${ICONS.user}</span>
+        <div class="home-option" onclick="window.location.hash='#/aluno-info'">
+          <span class="home-option-icon" style="background: var(--accent); color: var(--primary-hover);">${ICONS.user}</span>
           <div>
             <h3>Portal do Aluno</h3>
             <p>Informações acadêmicas e documentos</p>
           </div>
         </div>
 
-        <div class="home-option" id="btn-treinamento-home" style="border-left: 4px solid var(--success); background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%); cursor: pointer;">
+        <div class="home-option" id="btn-treinamento-home" style="background: var(--success-bg); border-color: var(--success); cursor: pointer;">
           <span class="home-option-icon" style="background: var(--success);">${ICONS.book}</span>
           <div>
             <h3 style="color: var(--success-text);">Material de Treinamento</h3>

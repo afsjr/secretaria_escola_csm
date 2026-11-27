@@ -90,10 +90,10 @@ export async function ProfessorDetailsView(): Promise<HTMLElement> {
       <button onclick="history.back()" class="btn" style="background: var(--secondary);">← Voltar</button>
     </header>
 
-    <div style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); max-width: 900px;">
+    <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); max-width: 900px;">
       <!-- Cabeçalho do Professor -->
       <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--secondary);">
-        <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 2rem; color: white; flex-shrink: 0;">
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 2rem; color: var(--primary-hover); flex-shrink: 0;">
           ${initials}
         </div>
         <div style="flex: 1;">

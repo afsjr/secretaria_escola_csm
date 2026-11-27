@@ -56,12 +56,12 @@ export async function GestaoTurmasView(profile?: { id: string; perfil: string })
       const statusColor = t.status_ingresso === 'aberta' ? 'var(--success-text)' : '#991B1B'
       const manageButtons = canManageTurmas ? `
         <div style="margin-top: 0.5rem; display: flex; gap: 6px;">
-          <button type="button" class="btn-editar-turma" data-id="${escapeHTML(t.id)}" data-nome="${escapeHTML(t.nome)}" title="Editar nome da turma" style="background: transparent; border: 1px solid var(--accent); color: var(--accent); font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; cursor: pointer;">${ICONS.edit} Editar</button>
-          <button type="button" class="btn-excluir-turma" data-id="${escapeHTML(t.id)}" data-nome="${escapeHTML(t.nome)}" title="Excluir turma" style="background: transparent; border: 1px solid var(--danger); color: var(--danger); font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; cursor: pointer;">${ICONS.trash} Excluir</button>
+          <button type="button" class="btn-editar-turma" data-id="${escapeHTML(t.id)}" data-nome="${escapeHTML(t.nome)}" title="Editar nome da turma" style="background: transparent; border: 1px solid var(--primary); color: var(--primary); font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); cursor: pointer;">${ICONS.edit} Editar</button>
+          <button type="button" class="btn-excluir-turma" data-id="${escapeHTML(t.id)}" data-nome="${escapeHTML(t.nome)}" title="Excluir turma" style="background: transparent; border: 1px solid var(--danger); color: var(--danger); font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); cursor: pointer;">${ICONS.trash} Excluir</button>
         </div>
       ` : ''
       return `
-          <li style="padding: 1.2rem; border: 2px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.2s; background: white; display: flex; flex-direction: column; justify-content: space-between;" class="turma-item" data-id="${escapeHTML(t.id)}" data-nome="${escapeHTML(t.nome)}" onmouseover="this.style.borderColor='var(--primary)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)'" onmouseout="this.style.borderColor='var(--secondary)'; this.style.boxShadow='none'">
+          <li style="padding: 1.2rem; border: 1px solid var(--border); border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s; background: var(--white); display: flex; flex-direction: column; justify-content: space-between;" class="turma-item" data-id="${escapeHTML(t.id)}" data-nome="${escapeHTML(t.nome)}" onmouseover="this.style.borderColor='var(--primary)'; this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
             <div>
               <div style="font-weight: 600; color: var(--primary); font-size: 1.1rem; margin-bottom: 0.2rem;">
                 <span class="turma-nome-display">${escapeHTML(t.nome)}</span>
@@ -115,7 +115,7 @@ export async function GestaoTurmasView(profile?: { id: string; perfil: string })
       </div>
 
       <!-- Lado Direito: Lista de Turmas -->
-      <div style="flex: 2; min-width: 300px; background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); display: flex; flex-direction: column;">
+      <div style="flex: 2; min-width: 300px; background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; flex-direction: column;">
         <h3 style="margin-bottom: 1rem;">Turmas Ativas</h3>
         <ul id="lista-turmas" style="list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; overflow-y: auto; max-height: 400px; padding-right: 0.5rem; scrollbar-width: thin;">
           ${turmasList}
@@ -124,7 +124,7 @@ export async function GestaoTurmasView(profile?: { id: string; perfil: string })
     </div>
 
     <!-- Painel Inferior: Detalhes da Turma e Matrículas -->
-    <div id="painel-matriculas" style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); display: none; width: 100%;">
+    <div id="painel-matriculas" style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: none; width: 100%;">
         <h2 id="titulo-turma-selecionada" style="margin-bottom: 0.5rem; color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 0.5rem;">Selecione uma Turma</h2>
         <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Gerencie matrículas, status acadêmico/financeiro e visualize notas dos alunos.</p>
 

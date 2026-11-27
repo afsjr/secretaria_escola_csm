@@ -7,7 +7,7 @@ export function AuditCards({ total, porSeveridade }: AuditCardsProps) {
   const cards = [
     { label: 'Total', value: total, color: 'var(--primary)' },
     { label: 'Alta', value: porSeveridade.alta, color: 'var(--danger)' },
-    { label: 'Média', value: porSeveridade.media, color: '#D97706' },
+    { label: 'Média', value: porSeveridade.media, color: 'var(--warning-text)' },
     { label: 'Baixa', value: porSeveridade.baixa, color: 'var(--success)' },
   ]
 
@@ -16,10 +16,10 @@ export function AuditCards({ total, porSeveridade }: AuditCardsProps) {
 
   cards.forEach((card) => {
     const cardEl = document.createElement('div')
-    cardEl.style.cssText = `background:var(--white);padding:1rem;border-radius:12px;box-shadow:var(--shadow-sm);border:1px solid var(--border);text-align:center`
+    cardEl.style.cssText = `background:var(--white);padding:1rem;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);border:1px solid var(--border);text-align:center`
 
     const valueEl = document.createElement('div')
-    valueEl.style.cssText = `font-size:2rem;font-weight:800;color:${card.color}`
+    valueEl.style.cssText = `font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;color:${card.color}`
     valueEl.textContent = String(card.value)
     cardEl.appendChild(valueEl)
 

@@ -155,7 +155,7 @@ export async function ConfiguracoesView(): Promise<HTMLElement> {
           </div>
 
           <!-- Especificações -->
-          <div style="background: #f8fafc; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 3px solid var(--accent);">
+          <div style="background: var(--bg-app); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border: 1px solid var(--border);">
             <div style="font-size: 0.75rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">${ICONS.ruler} ESPECIFICAÇÕES</div>
             <ul style="font-size: 0.75rem; color: var(--text-muted); line-height: 2; list-style: none; padding: 0; margin: 0;">
               <li>✅ <strong>Formato ideal:</strong> PNG (fundo transparente)</li>

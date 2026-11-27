@@ -138,10 +138,10 @@ async function router(): Promise<void> {
     } catch (err) {
       console.error('Render error:', err)
       app.innerHTML = `
-        <div style="padding: 2rem; text-align: center; color: #e53e3e; background: #fff5f5; border: 1px solid #fed7d7; border-radius: 8px; margin: 20px;">
+        <div style="padding: 2rem; text-align: center; color: var(--danger); background: var(--white); border: 1px solid var(--danger); border-radius: 8px; margin: 20px;">
           <h2 style="margin-top: 0;">Erro ao carregar página</h2>
           <p>${err instanceof Error ? err.message : 'Erro desconhecido'}</p>
-          <button onclick="window.location.reload()" style="background: #e53e3e; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-top: 10px;">
+          <button onclick="window.location.reload()" style="background: var(--danger); color: var(--white); border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-top: 10px;">
             Tentar Novamente
           </button>
         </div>

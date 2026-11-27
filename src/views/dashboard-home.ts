@@ -16,7 +16,7 @@ interface StatCard {
 function renderStatCards(cards: StatCard[]): string {
   return cards.map(c => `
     <div class="stat-card" style="--stat-accent: ${c.color};">
-      <div class="stat-card-icon" style="color:${c.color};" aria-hidden="true">${ICONS[c.iconKey] || ''}</div>
+      <div class="stat-card-icon" aria-hidden="true">${ICONS[c.iconKey] || ''}</div>
       <div class="stat-label">${c.label}</div>
       <div class="stat-value">${c.value}</div>
     </div>

@@ -27,7 +27,7 @@ export function GerenciarCertificadosTab(): HTMLDivElement {
       <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
         <!-- Coluna da Esquerda: Upload de Imagens -->
         <div>
-          <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-bottom: 2rem; border-top: 4px solid var(--primary);">
+          <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-bottom: 2rem; border: 1px solid var(--border);">
             <h3 style="margin-bottom: 1rem;">${ICONS.image} Imagens do Certificado</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Faça upload da logo e assinatura do colégio. Formatos: PNG, JPEG.</p>
 
@@ -55,7 +55,7 @@ export function GerenciarCertificadosTab(): HTMLDivElement {
           </div>
 
           <!-- Lista de Modelos -->
-          <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+          <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
             <h3 style="margin-bottom: 1rem;">Modelos Ativos</h3>
             ${!modelos || modelos.length === 0 ? '<p style="color: var(--text-muted);">Nenhum modelo configurado.</p>' : `
               <div style="display: flex; flex-direction: column; gap: 0.5rem;">
@@ -75,7 +75,7 @@ export function GerenciarCertificadosTab(): HTMLDivElement {
         </div>
 
         <!-- Coluna da Direita: Geração de Certificados -->
-        <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+        <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
           <h3 style="margin-bottom: 1rem;">${ICONS.graduation} Gerar Certificados</h3>
           <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Selecione um aluno com matrícula concluída para gerar o certificado.</p>
 

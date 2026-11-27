@@ -1,5 +1,3 @@
-import { ICONS } from '../../lib/icons'
-
 interface AuditCardsProps {
   total: number;
   porSeveridade: { alta: number; media: number; baixa: number };
@@ -7,10 +5,10 @@ interface AuditCardsProps {
 
 export function AuditCards({ total, porSeveridade }: AuditCardsProps) {
   const cards = [
-    { label: 'Total', value: total, color: 'var(--primary)', icon: ICONS.chart },
-    { label: 'Alta', value: porSeveridade.alta, color: '#DC2626', icon: '🔴' },
-    { label: 'Média', value: porSeveridade.media, color: '#D97706', icon: '🟡' },
-    { label: 'Baixa', value: porSeveridade.baixa, color: '#059669', icon: '🟢' },
+    { label: 'Total', value: total, color: 'var(--primary)' },
+    { label: 'Alta', value: porSeveridade.alta, color: 'var(--danger)' },
+    { label: 'Média', value: porSeveridade.media, color: '#D97706' },
+    { label: 'Baixa', value: porSeveridade.baixa, color: 'var(--success)' },
   ]
 
   const container = document.createElement('div')
@@ -18,12 +16,7 @@ export function AuditCards({ total, porSeveridade }: AuditCardsProps) {
 
   cards.forEach((card) => {
     const cardEl = document.createElement('div')
-    cardEl.style.cssText = `background:white;padding:1rem;border-radius:12px;box-shadow:var(--shadow-sm);border-top:4px solid ${card.color};text-align:center`
-
-    const iconEl = document.createElement('div')
-    iconEl.style.cssText = 'font-size:1.5rem;margin-bottom:0.25rem'
-    iconEl.innerHTML = card.icon
-    cardEl.appendChild(iconEl)
+    cardEl.style.cssText = `background:var(--white);padding:1rem;border-radius:12px;box-shadow:var(--shadow-sm);border:1px solid var(--border);text-align:center`
 
     const valueEl = document.createElement('div')
     valueEl.style.cssText = `font-size:2rem;font-weight:800;color:${card.color}`

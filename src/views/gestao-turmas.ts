@@ -90,7 +90,7 @@ export async function GestaoTurmasView(profile?: { id: string; perfil: string })
 
     <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: stretch; margin-bottom: 2rem;">
       <!-- Lado Esquerdo: Criar Turma -->
-      <div style="flex: 1; min-width: 300px; max-width: 400px; background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border-top: 4px solid var(--primary); display: flex; flex-direction: column;">
+      <div style="flex: 1; min-width: 300px; max-width: 400px; background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; flex-direction: column;">
         <h3 style="margin-bottom: 1rem;">Abrir Nova Turma</h3>
         <form id="form-nova-turma" style="flex: 1; display: flex; flex-direction: column;">
           <div class="form-group">

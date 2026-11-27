@@ -15,15 +15,14 @@ export function LoginView(): HTMLElement {
       <div class="auth-brand-side" style="background: linear-gradient(135deg, #ffffff 0%, #f4f6f8 100%) !important;">
         <div>
           <!-- Box da Logo -->
-          <!-- Box da Logo -->
           <div class="brand-logo-box">
             <img src="/logo.png" alt="Logo CSM Técnico" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div style="display: none; align-items: center; justify-content: center; font-weight: 800; font-size: 1.5rem; color: #d11218; width: 100%; height: 100%; gap: 8px;">
+            <div style="display: none; align-items: center; justify-content: center; font-weight: 800; font-size: 1.5rem; color: var(--brand-red); width: 100%; height: 100%; gap: 8px;">
               <span style="font-size: 2rem;">+</span> CSM TÉCNICO
             </div>
           </div>
           
-          <h1 class="brand-title-split" style="color: #d11218 !important;">
+          <h1 class="brand-title-split" style="color: var(--brand-red) !important;">
             Secretaria<br>Colégio Santa Mônica - CSM
           </h1>
           
@@ -35,7 +34,7 @@ export function LoginView(): HTMLElement {
         <!-- Material de Treinamento -->
         <div class="brand-training-box-split">
           <p style="color: #4b5563 !important;">Dúvidas no uso? Consulte o material de capacitação:</p>
-          <button type="button" id="btn-treinamento" class="btn-training-split" style="background: rgba(0, 142, 43, 0.1) !important; color: #008e2b !important; border-color: rgba(0, 142, 43, 0.2) !important;">
+          <button type="button" id="btn-treinamento" class="btn-training-split" style="background: rgba(var(--brand-green-rgb), 0.1) !important; color: var(--brand-green) !important; border-color: rgba(var(--brand-green-rgb), 0.2) !important;">
             ${ICONS.book} Material de Treinamento
           </button>
         </div>
@@ -48,7 +47,7 @@ export function LoginView(): HTMLElement {
         <div class="mobile-brand-header">
            <div class="mobile-logo-box">
              <img src="/logo.png" alt="Logo CSM Técnico" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-             <div style="display: none; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; color: #d11218; width: 100%; height: 100%; gap: 6px;">
+             <div style="display: none; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; color: var(--brand-red); width: 100%; height: 100%; gap: 6px;">
                <span style="font-size: 1.5rem;">+</span> CSM
              </div>
           </div>

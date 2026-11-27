@@ -340,7 +340,7 @@ export function NotasEstagioTab({ turmas }: NotasEstagioTabProps): HTMLDivElemen
       const parecerAtual = notaObj?.estagio_parecer ?? ''
 
       indContentArea.innerHTML = `
-        <div style="background: var(--bg-app); padding: 1.5rem; border-radius: var(--radius-md); border-left: 4px solid var(--primary);">
+        <div style="background: var(--bg-app); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
           <h4 style="margin: 0 0 1rem 0; color: var(--text-main); font-weight: 600;">Lançamento Individual de Estágio</h4>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: end;">
             <div class="form-group" style="margin-bottom: 0;">

@@ -30,7 +30,7 @@ export function OverviewTab({ stats, cursos }: OverviewProps): HTMLDivElement {
       </div>
 
       <!-- Card Professores -->
-      <div class="stat-card" style="border-bottom: 4px solid var(--success);">
+      <div class="stat-card">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
           <div>
             <div class="stat-label">Docentes</div>
@@ -41,7 +41,7 @@ export function OverviewTab({ stats, cursos }: OverviewProps): HTMLDivElement {
       </div>
 
       <!-- Card Solicitações -->
-      <div class="stat-card" style="border-bottom: 4px solid var(--danger);">
+      <div class="stat-card">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
           <div>
             <div class="stat-label">Solicitações</div>
@@ -52,7 +52,7 @@ export function OverviewTab({ stats, cursos }: OverviewProps): HTMLDivElement {
       </div>
 
       <!-- Card Turmas -->
-      <div class="stat-card" style="border-bottom: 4px solid var(--info);">
+      <div class="stat-card">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
           <div>
             <div class="stat-label">Turmas Ativas</div>
@@ -63,7 +63,7 @@ export function OverviewTab({ stats, cursos }: OverviewProps): HTMLDivElement {
       </div>
     </div>
 
-    <div style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+    <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
       <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;">
         ${ICONS.chart} Status Operacional dos Cursos
       </h3>

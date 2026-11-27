@@ -49,11 +49,11 @@ export function GerenciarAlunosTab({
         <div class="stat-label">Total de Alunos</div>
         <div class="stat-value">${escapeHTML(String(totalAlunos))}</div>
       </div>
-      <div class="stat-card" style="border-bottom: 4px solid var(--success);">
+      <div class="stat-card">
         <div class="stat-label">Financeiro OK</div>
         <div class="stat-value" style="color: var(--success);">${escapeHTML(String(regularFinanc))}</div>
       </div>
-      <div class="stat-card" style="border-bottom: 4px solid var(--danger);">
+      <div class="stat-card">
         <div class="stat-label">Bloqueios</div>
         <div class="stat-value" style="color: var(--danger);">${escapeHTML(String(bloqueadosFinanc))}</div>
       </div>
@@ -61,7 +61,7 @@ export function GerenciarAlunosTab({
   `
 
   const renderPainelCPF = () => `
-    <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; border-left: 4px solid var(--accent);">
+    <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; border: 1px solid var(--border);">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div>
           <h3 style="margin: 0;">Inconsistências de CPF</h3>
@@ -74,7 +74,7 @@ export function GerenciarAlunosTab({
   `
 
   const renderTable = () => `
-    <div style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+    <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
         <h3 style="margin: 0;">Lista de Alunos</h3>
         <div style="display: flex; gap: 10px;">

@@ -220,11 +220,11 @@ async function loadHistoricoAulas(professorId: string, container: HTMLElement): 
     historicoDiv.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 500px; overflow-y: auto;">
         ${todasAulas.map((aula: any) => `
-          <div style="padding: 1rem; background: var(--secondary); border-radius: 6px; border-left: 4px solid var(--primary);">
+          <div style="padding: 1rem; background: var(--secondary); border-radius: 6px; border: 1px solid var(--border);">
             <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
               <div>
                 ${createBadge(formatDateBR(aula.data))}
-                <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 0.5rem;">${escapeHTML(aula.turma_nome)}</span>
+                <span style="font-size: 0.85rem; color: var(--text-muted-strong); margin-left: 0.5rem;">${escapeHTML(aula.turma_nome)}</span>
               </div>
               <div style="display: flex; gap: 0.5rem;">
                 <button class="btn-edit-aula" data-aula-id="${aula.id}" data-aula-conteudo="${escapeHTML(aula.conteudo).replace(/"/g, '&quot;')}" data-aula-data="${aula.data}" style="background: none; border: none; color: var(--primary); cursor: pointer; font-size: 0.8rem;" title="Editar">${ICONS.edit}</button>

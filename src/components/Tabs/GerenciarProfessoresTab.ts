@@ -47,7 +47,7 @@ export function GerenciarProfessoresTab({
         <div class="stat-label">Professores Cadastrados</div>
         <div class="stat-value">${escapeHTML(String(professores.length))}</div>
       </div>
-      <div class="stat-card" style="border-bottom: 4px solid var(--accent);">
+      <div class="stat-card">
         <div class="stat-label">Disciplinas Ativas</div>
         <div class="stat-value" style="color: var(--accent);">${escapeHTML(String(disciplinas.length))}</div>
       </div>
@@ -55,7 +55,7 @@ export function GerenciarProfessoresTab({
   `
 
   const renderTable = () => `
-    <div style="background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+    <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
         <h3 style="margin: 0;">Corpo Docente</h3>
         <button class="btn btn-primary" id="btn-refresh-professores">${ICONS.refresh} Atualizar</button>
@@ -102,7 +102,7 @@ export function GerenciarProfessoresTab({
 
   const renderModal = () => `
     <div id="${modalId}" class="modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
-      <div class="modal-content" style="background:white;border-radius:8px;padding:2rem;max-width:520px;width:90%;max-height:80vh;overflow-y:auto;box-shadow:0 4px 6px rgba(0,0,0,0.1);">
+      <div class="modal-content" style="background:var(--white);border-radius:8px;padding:2rem;max-width:520px;width:90%;max-height:80vh;overflow-y:auto;box-shadow:0 4px 6px rgba(0,0,0,0.1);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
           <h2 style="margin:0;color:var(--primary);">Vincular Professor</h2>
           <button class="btn-modal-close" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-muted);">&times;</button>

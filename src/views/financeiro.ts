@@ -38,11 +38,11 @@ export async function FinanceiroView(): Promise<HTMLElement> {
 
   const renderDashboard = (): string => `
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
-      <div class="card-stats" style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow-md); border-top: 4px solid var(--primary);">
+      <div class="card-stats" style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--border);">
         <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem;">Volume em Atraso</div>
         <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">R$ ${resumo.totalInadimplente.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</div>
       </div>
-      <div class="card-stats" style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow-md); border-top: 4px solid var(--success);">
+      <div class="card-stats" style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--border);">
         <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem;">Acordos Recuperados</div>
         <div style="font-size: 2rem; font-weight: 800; color: var(--success);">R$ ${resumo.totalRecuperado.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</div>
       </div>
@@ -60,7 +60,7 @@ export async function FinanceiroView(): Promise<HTMLElement> {
 
     ${renderDashboard()}
 
-    <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-sm); margin-bottom: 2rem;">
+    <div style="background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-sm); margin-bottom: 2rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
         <h3 style="margin: 0;">Lista de Alunos</h3>
         <div style="display: flex; gap: 1rem;">
@@ -129,7 +129,7 @@ export async function FinanceiroView(): Promise<HTMLElement> {
         <div style="display: grid; grid-template-columns: 1fr 350px; flex: 1; overflow: hidden;">
 
           <!-- LADO ESQUERDO: LISTAGEM DE DÉBITOS (IGUAL AS MATÉRIAS) -->
-          <div style="padding: 2rem; overflow-y: auto; background: white;">
+          <div style="padding: 2rem; overflow-y: auto; background: var(--white);">
             <h4 style="margin-bottom: 1.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--text-muted);">Mensalidades e Pendências</h4>
             <div id="calc-lista-debitos" style="display: flex; flex-direction: column; gap: 12px;">
                <!-- Populado via JS -->
@@ -199,7 +199,7 @@ export async function FinanceiroView(): Promise<HTMLElement> {
 
     <!-- MODAL LANÇAMENTO RÁPIDO -->
     <div id="modal-lancar-debito" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1001; justify-content: center; align-items: center;">
-      <div class="modal-content" style="background: white; padding: 2rem; border-radius: 12px; max-width: 400px; width: 90%;">
+      <div class="modal-content" style="background: var(--white); padding: 2rem; border-radius: 12px; max-width: 400px; width: 90%;">
         <h3>Lançar Novo Débito</h3>
         <p id="lancar-aluno-nome" style="font-weight: 600; margin-bottom: 1rem;"></p>
         <form id="form-lancar-debito">

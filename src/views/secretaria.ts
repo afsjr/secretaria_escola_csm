@@ -49,7 +49,7 @@ export async function SecretariaView(profile?: { id: string; perfil: string }): 
 
   // 2. Estrutura Base
   container.innerHTML = `
-    <header class="view-header" style="display: flex; align-items: center; gap: 1.25rem; background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); margin-bottom: 2rem; border-left: 5px solid var(--primary); box-shadow: var(--shadow-sm);">
+    <header class="view-header" style="display: flex; align-items: center; gap: 1.25rem; background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
       <div class="icon-box icon-box-xl" style="background: var(--secondary); color: var(--primary); border-radius: var(--radius-lg); font-size: 2rem;">${ICONS.school}</div>
       <div>
         <h1 class="title" style="margin: 0; font-weight: 800; font-size: 1.6rem; color: var(--text-main);">Painel da Secretaria</h1>

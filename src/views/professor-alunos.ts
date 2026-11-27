@@ -83,7 +83,7 @@ export async function ProfessorAlunosView(profile: { id: string }): Promise<HTML
       ${alunosUnicos.length === 0
       ? `<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center; padding: 2rem;">Nenhum aluno encontrado.</p>`
       : alunosUnicos.map(aluno => `
-            <div class="aluno-card" data-id="${aluno.id}" data-nome="${escapeHTML(aluno.nome_completo.toLowerCase())}" style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.2s; border-left: 4px solid var(--primary);">
+            <div class="aluno-card" data-id="${aluno.id}" data-nome="${escapeHTML(aluno.nome_completo.toLowerCase())}" style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.2s; border: 1px solid var(--border);">
               <div style="display: flex; align-items: center; gap: 1rem;">
                 <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; color: white; flex-shrink: 0;">
                   ${escapeHTML(aluno.nome_completo.charAt(0).toUpperCase())}

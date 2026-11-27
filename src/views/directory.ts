@@ -82,9 +82,10 @@ function renderPersonCard(
     : "";
 
   return `
-    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.2rem; background: white; border-left: 4px solid ${accentColor}; gap: 1rem; transition: all 0.15s ease;"
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.2rem; background: var(--white); border: 1px solid var(--border); gap: 1rem; transition: all 0.15s ease;"
          onmouseover="this.style.background='var(--secondary)'"
-         onmouseout="this.style.background='white'">
+         onmouseout="this.style.background='var(--white)'">
+      <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: ${accentColor}; flex: 0 0 auto;"></span>
       <div style="flex: 1;">
         <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-main);">
           ${nome}
@@ -99,7 +100,7 @@ function renderPersonCard(
       <div>
         ${
     !canReset
-      ? `<span style="font-size: 0.7rem; color: var(--text-muted); font-style: italic;">${restrictedLabel}</span>`
+      ? `<span style="font-size: 0.7rem; color: var(--text-muted-strong); font-style: italic;">${restrictedLabel}</span>`
       : `<button class="btn-reset-password" data-ids='${JSON.stringify(group.ids)}' data-nome="${nome}" style="background: var(--secondary); color: var(--text-main); font-size: 0.75rem; padding: 0.4rem 0.8rem; border-radius: 4px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); transition: all 0.15s ease;">
             ${ICONS.refresh} Resetar Senha
           </button>`
@@ -134,7 +135,7 @@ function renderProfileSection(
           ${grupos.length}
         </span>
       </header>
-      <div style="background: white; border-radius: 8px; box-shadow: var(--shadow-sm); overflow: hidden;">
+      <div style="background: var(--white); border-radius: 8px; box-shadow: var(--shadow-sm); overflow: hidden;">
         ${cards}
       </div>
     </section>
@@ -153,7 +154,7 @@ export async function DirectoryView(): Promise<HTMLElement> {
 
   if (error) {
     bodyHTML =
-      `<p style="color: var(--danger); padding: 1.5rem; background: white; border-radius: 8px;">
+      `<p style="color: var(--danger); padding: 1.5rem; background: var(--white); border-radius: 8px;">
       ${ICONS.warning} Erro ao carregar lista: ${escapeHTML(error.message)}
     </p>`;
   } else {
@@ -172,7 +173,7 @@ export async function DirectoryView(): Promise<HTMLElement> {
         <h1 style="font-size: 2rem; color: var(--text-main);">Usuários do Sistema</h1>
         <p style="color: var(--text-muted);">Organizados por perfil de acesso.</p>
       </div>
-      <div style="background: white; padding: 0.5rem 1rem; border-radius: 8px; box-shadow: var(--shadow-sm); font-size: 0.85rem; font-weight: 600; color: var(--text-main); display:flex;align-items:center;gap:6px;">
+      <div style="background: var(--white); padding: 0.5rem 1rem; border-radius: 8px; box-shadow: var(--shadow-sm); font-size: 0.85rem; font-weight: 600; color: var(--text-main); display:flex;align-items:center;gap:6px;">
         ${ICONS.users} Total: ${totalUsers}
       </div>
     </header>

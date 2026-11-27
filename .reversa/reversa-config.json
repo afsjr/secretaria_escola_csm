@@ -8,6 +8,8 @@
     "tests/frequencia/e2e/**",
     "_reversa_refactor/**",
     "AGENTS.md",
-    ".agents/skills/**"
+    ".agents/skills/**",
+    "PRODUCT.md",
+    "DESIGN.md"
   ]
 }

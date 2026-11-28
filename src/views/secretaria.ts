@@ -17,6 +17,7 @@ import { OverviewTab } from '../components/Tabs/OverviewTab'
 import { DiarioClasseTab } from '../components/Tabs/DiarioClasseTab'
 import { DocumentosTab } from '../components/Tabs/DocumentosTab'
 import { ICONS } from '../lib/icons'
+import type { VinculoTurmaAluno } from '../types/domain'
 
 export async function SecretariaView(profile?: { id: string; perfil: string }): Promise<HTMLDivElement> {
   const container = document.createElement('div')
@@ -46,6 +47,24 @@ export async function SecretariaView(profile?: { id: string; perfil: string }): 
   const disciplinas = (matrizResult as any).data || []
   const cursos = cursosResult.data || []
   const requests = requestsResult.data || []
+
+  let vinculosPorAluno: Record<string, VinculoTurmaAluno[]> = {}
+  let matriculasErro = false
+
+  if (alunos.length > 0 && typeof AcademicService.getVinculosTurmasPorAlunos === 'function') {
+    try {
+      const vinculosResult = await AcademicService.getVinculosTurmasPorAlunos(
+        alunos.map((a: any) => a.id)
+      )
+      if (vinculosResult?.error || !vinculosResult?.data) {
+        matriculasErro = true
+      } else {
+        vinculosPorAluno = vinculosResult.data
+      }
+    } catch {
+      matriculasErro = true
+    }
+  }
 
   // 2. Estrutura Base
   container.innerHTML = `
@@ -209,6 +228,8 @@ export async function SecretariaView(profile?: { id: string; perfil: string }): 
   inject('#tab-gerenciar', GerenciarAlunosTab({
     alunos,
     turmas,
+    vinculosPorAluno,
+    matriculasErro,
     onRefresh: () => window.location.reload()
   }))
   inject('#tab-cadastro-professor', CadastroProfessorTab())

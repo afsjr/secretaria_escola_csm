@@ -1,9 +1,9 @@
 {
   "schema-version": 1,
-  "feature-dir": "_reversa_forward/013-indicadores-turma",
-  "feature-id": "013",
-  "short-name": "indicadores-turma",
-  "started-at": "2026-10-31T05:43:01-03:00",
+  "feature-dir": "_reversa_forward/014-turmas-gerenciar-alunos",
+  "feature-id": "014",
+  "short-name": "turmas-gerenciar-alunos",
+  "started-at": "2026-11-28T10:12:30-03:00",
   "current-stage": "requirements",
   "stages-completed": [],
   "paused-features": []

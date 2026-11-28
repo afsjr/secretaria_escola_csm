@@ -3,6 +3,12 @@ import { escapeHTML } from '../../lib/security'
 import { CpfService, type InconsistenciasCPF } from '../../lib/cpf-service'
 import { ExcelService } from '../../lib/excel-service'
 import { toast } from '../../lib/toast'
+import {
+  FILTRO_STATUS_MATRICULA_OPCOES,
+  alunoCorrespondeFiltroStatus,
+  renderCelulaTurmasAluno,
+} from '../../lib/alunos-turmas-utils'
+import type { FiltroStatusMatricula, VinculoTurmaAluno } from '../../types/domain'
 
 interface Aluno {
   id: string
@@ -22,6 +28,8 @@ interface Turma {
 interface GerenciarAlunosProps {
   alunos: Aluno[]
   turmas: Turma[]
+  vinculosPorAluno?: Record<string, VinculoTurmaAluno[]>
+  matriculasErro?: boolean
   onRefresh?: () => void
   onEdit?: (aluno: Aluno) => void
   onView?: (aluno: Aluno) => void
@@ -30,7 +38,9 @@ interface GerenciarAlunosProps {
 
 export function GerenciarAlunosTab({ 
   alunos, 
-  turmas, 
+  turmas,
+  vinculosPorAluno = {},
+  matriculasErro = false,
   onRefresh, 
   onEdit, 
   onView, 
@@ -43,95 +53,112 @@ export function GerenciarAlunosTab({
   const bloqueadosFinanc = alunos.filter(a => a.bloqueio_financeiro).length
   const regularFinanc = totalAlunos - bloqueadosFinanc
 
+  const formatarContagem = (visiveis: number, total: number): string => {
+    const sufixo = total === 1 ? 'aluno' : 'alunos'
+    return visiveis === total ? `${total} ${sufixo}` : `${visiveis} de ${total} ${sufixo}`
+  }
+
   const renderStats = () => `
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+    <div class="ga-stats-grid">
       <div class="stat-card">
         <div class="stat-label">Total de Alunos</div>
         <div class="stat-value">${escapeHTML(String(totalAlunos))}</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Financeiro OK</div>
-        <div class="stat-value" style="color: var(--success);">${escapeHTML(String(regularFinanc))}</div>
+        <div class="stat-value ga-stat-success">${escapeHTML(String(regularFinanc))}</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Bloqueios</div>
-        <div class="stat-value" style="color: var(--danger);">${escapeHTML(String(bloqueadosFinanc))}</div>
+        <div class="stat-value ga-stat-danger">${escapeHTML(String(bloqueadosFinanc))}</div>
       </div>
     </div>
   `
 
   const renderPainelCPF = () => `
-    <div style="background: var(--white); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; border: 1px solid var(--border);">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+    <div class="ga-card ga-cpf-card">
+      <div class="ga-cpf-header">
         <div>
-          <h3 style="margin: 0;">Inconsistências de CPF</h3>
-          <p style="margin: 0.25rem 0 0; color: var(--text-muted); font-size: 0.85rem;">Perfis sem CPF e CPFs duplicados. Nenhum registro é alterado.</p>
+          <h3 class="ga-section-title">Inconsistências de CPF</h3>
+          <p class="ga-section-subtitle">Perfis sem CPF e CPFs duplicados. Nenhum registro é alterado.</p>
         </div>
-        <button class="btn btn-primary" id="btn-verificar-cpf">Verificar inconsistências de CPF</button>
+        <button class="btn btn-primary ga-toolbar-btn" id="btn-verificar-cpf">Verificar inconsistências de CPF</button>
       </div>
       <div id="painel-cpf-conteudo" style="margin-top: 1.5rem; display: none;"></div>
     </div>
   `
 
   const renderTable = () => `
-    <div style="background: var(--white); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-        <h3 style="margin: 0;">Lista de Alunos</h3>
-        <div style="display: flex; gap: 10px;">
-          <input type="text" id="busca-aluno" class="input" placeholder="Buscar por nome ou CPF..." style="width: 300px;">
-          <button class="btn btn-primary" id="btn-refresh-alunos">${ICONS.refresh} Atualizar</button>
+    <div class="ga-card ga-table-card">
+      <div class="ga-toolbar">
+        <div class="ga-toolbar-heading">
+          <h3 class="ga-section-title">Lista de Alunos</h3>
+          <span class="ga-count-pill" id="ga-alunos-count">${escapeHTML(formatarContagem(totalAlunos, totalAlunos))}</span>
+        </div>
+        <div class="ga-toolbar-controls">
+          <input type="text" id="busca-aluno" class="input ga-busca-input" placeholder="Buscar por nome, CPF ou turma..." aria-label="Buscar por nome, CPF ou turma">
+          <select id="filtro-status-matricula" class="input ga-filtro-status" aria-label="Filtrar por status de matrícula">
+            ${FILTRO_STATUS_MATRICULA_OPCOES.map(
+              (op) => `<option value="${escapeHTML(op.value)}">${escapeHTML(op.label)}</option>`
+            ).join('')}
+          </select>
+          <button class="btn btn-primary ga-toolbar-btn" id="btn-refresh-alunos">${ICONS.refresh} Atualizar</button>
         </div>
       </div>
 
+      ${matriculasErro ? `<div class="ga-erro-banner" role="alert">Não foi possível carregar os vínculos de turma no momento. Os dados cadastrais seguem disponíveis — clique em Atualizar para tentar novamente.</div>` : ''}
+
       <div class="table-responsive">
-        <table class="data-table">
+        <table class="data-table ga-alunos-table">
           <thead>
             <tr>
-              <th>Aluno</th>
-              <th>Contato</th>
-              <th>Status 360°</th>
-              <th style="text-align: right;">Ações</th>
+              <th class="ga-col-aluno">Aluno</th>
+              <th class="ga-col-turmas">Turmas</th>
+              <th class="ga-col-contato">Contato</th>
+              <th class="ga-col-status">Status 360°</th>
+              <th class="ga-col-acoes">Ações</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody class="ga-alunos-tbody">
             ${alunos.map(aluno => `
-              <tr class="aluno-row">
-                <td>
-                  <div style="display: flex; align-items: center; gap: 12px;">
-                    <div class="avatar-circle">${escapeHTML(aluno.nome_completo.charAt(0).toUpperCase())}</div>
-                    <div>
-                      <div style="font-weight: 600;">${escapeHTML(aluno.nome_completo)}</div>
-                      <div style="font-size: 0.75rem; color: var(--text-muted);">CPF: ${escapeHTML(aluno.cpf || '---')}</div>
+              <tr class="aluno-row" data-aluno-id="${escapeHTML(aluno.id)}">
+                <td class="ga-col-aluno">
+                  <div class="ga-aluno-ident">
+                    <div class="avatar-circle ga-avatar">${escapeHTML(aluno.nome_completo.charAt(0).toUpperCase())}</div>
+                    <div class="ga-aluno-meta">
+                      <div class="ga-aluno-nome">${escapeHTML(aluno.nome_completo)}</div>
+                      <div class="ga-aluno-cpf">CPF: ${escapeHTML(aluno.cpf || '---')}</div>
                     </div>
                   </div>
                 </td>
-                <td>
-                  <div style="font-size: 0.85rem;">${escapeHTML(aluno.email)}</div>
-                  <div style="font-size: 0.75rem; color: var(--text-muted);">${escapeHTML(aluno.telefone || '---')}</div>
+                <td class="ga-turmas-cell ga-col-turmas">
+                  ${renderCelulaTurmasAluno(vinculosPorAluno[aluno.id], 'ativo', matriculasErro)}
                 </td>
-                <td>
-                  <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-                    <!-- Financeiro -->
+                <td class="ga-col-contato">
+                  <div class="ga-contato-email">${escapeHTML(aluno.email)}</div>
+                  <div class="ga-contato-tel">${escapeHTML(aluno.telefone || '---')}</div>
+                </td>
+                <td class="ga-col-status">
+                  <div class="ga-status-chips">
                     ${aluno.bloqueio_financeiro 
-                      ? `<span class="badge" style="background: #fee2e2; color: #dc2626; border: 1px solid #fecaca;">🔴 Bloqueado</span>`
-                      : `<span class="badge" style="background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0;">🟢 Regular</span>`}
-                    
-                    <!-- Estágio -->
-                    <span class="badge" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe;">🔵 Estágio: OK</span>
-                    
-                    <!-- Docs -->
-                    <span class="badge" style="background: #fffbeb; color: #d97706; border: 1px solid #fef3c7;">🟡 Docs Pend.</span>
+                      ? `<span class="ga-status-chip ga-status-chip--danger"><span class="ga-status-dot" aria-hidden="true"></span>Bloqueado</span>`
+                      : `<span class="ga-status-chip ga-status-chip--success"><span class="ga-status-dot" aria-hidden="true"></span>Regular</span>`}
+                    <span class="ga-status-chip ga-status-chip--info"><span class="ga-status-dot" aria-hidden="true"></span>Estágio: OK</span>
+                    <span class="ga-status-chip ga-status-chip--warning"><span class="ga-status-dot" aria-hidden="true"></span>Docs Pend.</span>
                   </div>
                 </td>
-                <td style="text-align: right;">
-                  <div style="display: flex; gap: 8px; justify-content: flex-end;">
-                    <button class="btn btn-sm btn-secondary" onclick="window.location.hash='#/student-details?id=${escapeHTML(aluno.id)}'" title="Ver Ficha">${ICONS.eye}</button>
-                    <button class="btn btn-sm btn-primary btn-editar-aluno" onclick="window.location.hash='#/student-details?edit=true&id=${escapeHTML(aluno.id)}'" title="Editar">${ICONS.edit}</button>
-                    <button class="btn btn-sm btn-accent btn-vincular-turma" onclick="window.location.hash='#/gestao-turmas?matricular=${escapeHTML(aluno.id)}'" title="Matricular">${ICONS.graduation}</button>
+                <td class="ga-col-acoes">
+                  <div class="ga-acoes-group">
+                    <button class="btn btn-sm btn-secondary ga-action-btn" onclick="window.location.hash='#/student-details?id=${escapeHTML(aluno.id)}'" title="Ver Ficha" aria-label="Ver Ficha">${ICONS.eye}</button>
+                    <button class="btn btn-sm btn-primary btn-editar-aluno ga-action-btn" onclick="window.location.hash='#/student-details?edit=true&id=${escapeHTML(aluno.id)}'" title="Editar" aria-label="Editar">${ICONS.edit}</button>
+                    <button class="btn btn-sm btn-accent btn-vincular-turma ga-action-btn" onclick="window.location.hash='#/gestao-turmas?matricular=${escapeHTML(aluno.id)}'" title="Matricular" aria-label="Matricular">${ICONS.graduation}</button>
                   </div>
                 </td>
               </tr>
             `).join('')}
+            <tr class="ga-empty-row" style="display: none;">
+              <td colspan="5">Nenhum aluno encontrado para os filtros aplicados.</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -222,21 +249,50 @@ export function GerenciarAlunosTab({
     alvo.querySelector('#btn-exportar-cpf')?.addEventListener('click', exportarInconsistencias)
   }
 
-  // Event Listeners
-  setTimeout(() => {
-    container.querySelector('#btn-refresh-alunos')?.addEventListener('click', () => onRefresh?.())
-    container.querySelector('#btn-verificar-cpf')?.addEventListener('click', carregarInconsistencias)
-    
-    // Busca (Simples para demonstração)
-    container.querySelector('#busca-aluno')?.addEventListener('input', (e) => {
-      const termo = (e.target as HTMLInputElement).value.toLowerCase()
-      const rows = container.querySelectorAll('tbody tr')
-      rows.forEach(row => {
-        const text = row.textContent?.toLowerCase() || ''
-        ;(row as HTMLElement).style.display = text.includes(termo) ? '' : 'none'
-      })
+  function aplicarFiltros(): void {
+    const buscaInput = container.querySelector('#busca-aluno') as HTMLInputElement | null
+    const statusSelect = container.querySelector('#filtro-status-matricula') as HTMLSelectElement | null
+    const termo = (buscaInput?.value || '').toLowerCase().trim()
+    const filtroStatus = (statusSelect?.value || 'ativo') as FiltroStatusMatricula
+
+    const rows = container.querySelectorAll('tbody.ga-alunos-tbody tr.aluno-row')
+    let visiveis = 0
+
+    rows.forEach((row) => {
+      const alunoId = row.getAttribute('data-aluno-id') || ''
+      const vinculos = vinculosPorAluno[alunoId] || []
+      const celulaTurmas = row.querySelector('.ga-turmas-cell')
+      if (celulaTurmas) {
+        celulaTurmas.innerHTML = renderCelulaTurmasAluno(vinculos, filtroStatus, matriculasErro)
+      }
+
+      const correspondeStatus = matriculasErro
+        ? true
+        : alunoCorrespondeFiltroStatus(vinculos, filtroStatus)
+      const text = (row.textContent || '').toLowerCase()
+      const correspondeTexto = !termo || text.includes(termo)
+      const mostrar = correspondeStatus && correspondeTexto
+
+      ;(row as HTMLElement).style.display = mostrar ? '' : 'none'
+      if (mostrar) visiveis += 1
     })
-  }, 0)
+
+    const emptyRow = container.querySelector('tbody.ga-alunos-tbody tr.ga-empty-row') as HTMLElement | null
+    if (emptyRow) {
+      emptyRow.style.display = alunos.length > 0 && visiveis === 0 ? '' : 'none'
+    }
+
+    const countPill = container.querySelector('#ga-alunos-count')
+    if (countPill) {
+      countPill.textContent = formatarContagem(visiveis, alunos.length)
+    }
+  }
+
+  // Event Listeners (registrados diretamente no container)
+  container.querySelector('#btn-refresh-alunos')?.addEventListener('click', () => onRefresh?.())
+  container.querySelector('#btn-verificar-cpf')?.addEventListener('click', carregarInconsistencias)
+  container.querySelector('#busca-aluno')?.addEventListener('input', aplicarFiltros)
+  container.querySelector('#filtro-status-matricula')?.addEventListener('change', aplicarFiltros)
 
   return container
 }

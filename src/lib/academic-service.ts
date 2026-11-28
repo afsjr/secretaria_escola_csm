@@ -2,7 +2,8 @@ import { supabase } from "./supabase";
 import { CourseService } from "./course-service";
 import { calcularMediaParcial, calcularNotaFinal, calcularStatusAluno, calcularPercentualFrequencia, disciplinaTemEstagio } from "./grades-utils";
 import { extrairPerfilPrimeiro } from "./matricula-utils";
-import type { AtaResultadosData, AtaAlunoResultado, AtaComponenteResultado, AtaSituacaoComponente, AtaStatusAluno, IndicadorDisciplina, IndicadoresPedagogicosTurma } from "../types/domain";
+import { normalizarModalidadeTurma, normalizarStatusMatricula, ordenarVinculosTurma } from "./alunos-turmas-utils";
+import type { AtaResultadosData, AtaAlunoResultado, AtaComponenteResultado, AtaSituacaoComponente, AtaStatusAluno, IndicadorDisciplina, IndicadoresPedagogicosTurma, VinculoTurmaAluno } from "../types/domain";
 
 interface TurmaData {
   nome: string;
@@ -76,6 +77,78 @@ export const AcademicService = {
       .not("cadastro_desativado", "is", true)
       .order("nome_completo", { ascending: true });
     return { data, error };
+  },
+
+  async getVinculosTurmasPorAlunos(
+    alunoIds: string[]
+  ): Promise<{ data: Record<string, VinculoTurmaAluno[]> | null; error: any }> {
+    const idsUnicos = Array.from(new Set((alunoIds || []).filter(Boolean)));
+    if (idsUnicos.length === 0) {
+      return { data: {}, error: null };
+    }
+
+    const CHUNK_SIZE = 200;
+    const chunks: string[][] = [];
+    for (let i = 0; i < idsUnicos.length; i += CHUNK_SIZE) {
+      chunks.push(idsUnicos.slice(i, i + CHUNK_SIZE));
+    }
+
+    const resultados = await Promise.all(
+      chunks.map((chunk) =>
+        supabase
+          .from("matriculas")
+          .select("aluno_id, turma_id, status_aluno, turmas(id, nome, periodo, cursos(tipo_curso))")
+          .in("aluno_id", chunk)
+      )
+    );
+
+    const erroEncontrado = resultados.find((r) => r.error)?.error;
+    if (erroEncontrado) {
+      return { data: null, error: erroEncontrado };
+    }
+
+    const mapa: Record<string, VinculoTurmaAluno[]> = {};
+    const vistosPorAluno = new Map<string, Set<string>>();
+
+    for (const res of resultados) {
+      for (const row of (res.data || []) as any[]) {
+        const alunoId = row?.aluno_id;
+        if (!alunoId) continue;
+
+        const turmaObj = Array.isArray(row.turmas) ? row.turmas[0] : row.turmas;
+        const turmaNome = typeof turmaObj?.nome === "string" ? turmaObj.nome.trim() : "";
+        const turmaId = turmaObj?.id || row.turma_id;
+        if (!turmaId || !turmaNome) continue;
+
+        const cursoObj = Array.isArray(turmaObj?.cursos) ? turmaObj.cursos[0] : turmaObj?.cursos;
+        const tipoCurso = normalizarModalidadeTurma(cursoObj?.tipo_curso ?? null);
+        const statusAluno = normalizarStatusMatricula(row.status_aluno);
+
+        const chaveDedup = `${turmaId}::${statusAluno}`;
+        let vistos = vistosPorAluno.get(alunoId);
+        if (!vistos) {
+          vistos = new Set<string>();
+          vistosPorAluno.set(alunoId, vistos);
+        }
+        if (vistos.has(chaveDedup)) continue;
+        vistos.add(chaveDedup);
+
+        if (!mapa[alunoId]) mapa[alunoId] = [];
+        mapa[alunoId].push({
+          turma_id: turmaId,
+          turma_nome: turmaNome,
+          periodo: turmaObj?.periodo ?? null,
+          tipo_curso: tipoCurso,
+          status_aluno: statusAluno,
+        });
+      }
+    }
+
+    for (const alunoId of Object.keys(mapa)) {
+      mapa[alunoId] = ordenarVinculosTurma(mapa[alunoId]);
+    }
+
+    return { data: mapa, error: null };
   },
 
   async getTipoDaTurma(turma_id: string): Promise<string | null> {

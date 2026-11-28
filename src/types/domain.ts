@@ -227,6 +227,28 @@ export interface IndicadoresPedagogicosTurma {
 }
 
 // =====================================================
+// VÍNCULOS DE TURMAS DO ALUNO (GERENCIAR ALUNOS)
+// =====================================================
+
+export type ModalidadeTurma = 'tecnico' | 'formacao'
+
+export type FiltroStatusMatricula =
+  | 'ativo'
+  | 'todas'
+  | 'concluido'
+  | 'trancado'
+  | 'evadido'
+  | 'sem_turma_ativa'
+
+export interface VinculoTurmaAluno {
+  turma_id: string
+  turma_nome: string
+  periodo?: string | null
+  tipo_curso: ModalidadeTurma
+  status_aluno: AtaStatusAluno
+}
+
+// =====================================================
 // FREQUENCIA
 // =====================================================
 

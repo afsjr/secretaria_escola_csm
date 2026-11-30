@@ -4,6 +4,12 @@ import { InstituicaoService } from "./instituicao-service";
 import { calcularMediaParcial } from "./grades-utils";
 import type { AtaResultadosData } from "../types/domain";
 
+// Dados fixos do cabeçalho institucional dos PDFs
+const ESCOLA_ENDERECO =
+  "Avenida Jerônimo Heráclio – s/n, Ponto Certo, Limoeiro-PE - CEP: 55704-138";
+const ESCOLA_TELEFONE = "Tel/WhatsApp: 81 999658648";
+const ESCOLA_CONTATO = `${ESCOLA_TELEFONE} | secretaria@csm.edu.br`;
+
 // Cache de sessão para o cabeçalho dos PDFs
 let _cachedHeader: any = null;
 
@@ -197,8 +203,8 @@ export const PDFService = {
     doc.setFontSize(9);
     doc.setFont("helvetica", "normal");
     doc.text("Limoeiro/PE - CNPJ: 70.077.433/0001-20", textX, 21);
-    doc.text("Rua Principal, 123 - Centro - CEP: 55700-000", textX, 26);
-    doc.text("Tel/WhatsApp: 81 99592 3688 | secretaria@csm.edu.br", textX, 31);
+    doc.text(ESCOLA_ENDERECO, textX, 26);
+    doc.text(ESCOLA_CONTATO, textX, 31);
 
     // --- Title ---
     doc.setTextColor(196, 30, 58);
@@ -399,15 +405,8 @@ export const PDFService = {
     doc.text("Limoeiro/PE - CNPJ: 70.077.433/0001-20", pageWidth / 2, 21, {
       align: "center",
     });
-    doc.text(
-      "Rua Principal, 123 - Centro - CEP: 55700-000",
-      pageWidth / 2,
-      26,
-      { align: "center" },
-    );
-    doc.text("Tel/WhatsApp: 81 99592 3688 | secretaria@csm.edu.br", pageWidth / 2, 31, {
-      align: "center",
-    });
+    doc.text(ESCOLA_ENDERECO, pageWidth / 2, 26, { align: "center" });
+    doc.text(ESCOLA_CONTATO, pageWidth / 2, 31, { align: "center" });
 
     // --- Title ---
     doc.setTextColor(196, 30, 58);
@@ -507,15 +506,8 @@ export const PDFService = {
     doc.text("Limoeiro/PE - CNPJ: 70.077.433/0001-20", pageWidth / 2, 21, {
       align: "center",
     });
-    doc.text(
-      "Rua Principal, 123 - Centro - CEP: 55700-000",
-      pageWidth / 2,
-      26,
-      { align: "center" },
-    );
-    doc.text("Tel/WhatsApp: 81 99592 3688 | secretaria@csm.edu.br", pageWidth / 2, 31, {
-      align: "center",
-    });
+    doc.text(ESCOLA_ENDERECO, pageWidth / 2, 26, { align: "center" });
+    doc.text(ESCOLA_CONTATO, pageWidth / 2, 31, { align: "center" });
 
     // --- Title ---
     doc.setTextColor(196, 30, 58);
@@ -615,12 +607,7 @@ export const PDFService = {
     doc.text("Limoeiro/PE - CNPJ: 70.077.433/0001-20", pageWidth / 2, 21, {
       align: "center",
     });
-    doc.text(
-      "Rua Principal, 123 - Centro - CEP: 55700-000",
-      pageWidth / 2,
-      26,
-      { align: "center" },
-    );
+    doc.text(ESCOLA_ENDERECO, pageWidth / 2, 26, { align: "center" });
 
     // --- Title ---
     doc.setTextColor(196, 30, 58);
@@ -808,7 +795,7 @@ export const PDFService = {
     doc.setFontSize(10);
     doc.setFont("helvetica", "normal");
     doc.text("DEPARTAMENTO FINANCEIRO", pageWidth / 2, 26, { align: "center" });
-    doc.text("Limoeiro/PE - Tel/WhatsApp: 81 99592 3688", pageWidth / 2, 32, {
+    doc.text(`Limoeiro/PE - ${ESCOLA_TELEFONE}`, pageWidth / 2, 32, {
       align: "center",
     });
 
@@ -965,7 +952,7 @@ export const PDFService = {
     doc.setFontSize(9)
     doc.setFont('helvetica', 'normal')
     doc.text('Limoeiro/PE - CNPJ: 70.077.433/0001-20', pageWidth / 2, 21, { align: 'center' })
-    doc.text('Tel/WhatsApp: 81 99592 3688', pageWidth / 2, 26, { align: 'center' })
+    doc.text(ESCOLA_TELEFONE, pageWidth / 2, 26, { align: 'center' })
 
     let y = 45
 

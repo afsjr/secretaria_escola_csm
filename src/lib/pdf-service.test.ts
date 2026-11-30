@@ -153,6 +153,55 @@ describe('PDFService - generateDiarioClassePDF', () => {
   })
 })
 
+describe('PDFService - generateDeclaracaoPDF', () => {
+  const aluno = {
+    nome_completo: 'Maysa Freires da Silva',
+    cpf: '11144477735',
+  }
+  const turma = {
+    curso_nome: 'Técnico em Enfermagem',
+    turma_nome: 'Enfermagem 2026 - Noite',
+    periodo: 'Noite',
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  function textoGerado(): string {
+    return currentMockDoc.splitTextToSize.mock.calls
+      .map((c: any[]) => String(c[0]))
+      .join(' ')
+  }
+
+  it('renderiza nome, curso, turma e turno dinâmicos com INEP fixo', async () => {
+    await PDFService.generateDeclaracaoPDF(aluno as any, turma as any)
+
+    const texto = textoGerado()
+    expect(texto).toContain('Maysa Freires da Silva')
+    expect(texto).toContain('Curso Técnico em Enfermagem')
+    expect(texto).toContain('Enfermagem 2026 - Noite')
+    expect(texto).toContain('no turno Noite')
+    expect(texto).toContain('INEP 26069679')
+    expect(texto).toContain('Nada mais a declarar.')
+  })
+
+  it('mascara o CPF e não expõe o número completo', async () => {
+    await PDFService.generateDeclaracaoPDF(aluno as any, turma as any)
+
+    const texto = textoGerado()
+    expect(texto).toContain('***.444.777-**')
+    expect(texto).not.toContain('111.444.777-35')
+    expect(texto).not.toContain('11144477735')
+  })
+
+  it('omite o trecho de turno quando o período não está informado', async () => {
+    await PDFService.generateDeclaracaoPDF(aluno as any, { ...turma, periodo: '' } as any)
+
+    expect(textoGerado()).not.toContain('no turno')
+  })
+})
+
 describe('PDFService - generateAtaResultadosPDF', () => {
   const mockPayload = {
     turma_id: 't1',

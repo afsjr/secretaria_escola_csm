@@ -422,9 +422,12 @@ export const PDFService = {
 
     const nomeAluno = alunoData.nome_completo || "N/A";
     const cpfAluno = this._mascarCPF(alunoData.cpf); // CPF mascarado por segurança
-    const cursoNome = turmaInfo?.curso_nome || "Técnico em Enfermagem";
+    const cursoBase = (turmaInfo?.curso_nome || "Técnico em Enfermagem").trim();
+    const cursoNome = cursoBase.toLowerCase().startsWith("curso ")
+      ? cursoBase
+      : `Curso ${cursoBase}`;
     const turmaNome = turmaInfo?.turma_nome || "N/A";
-    const periodo = turmaInfo?.periodo || "";
+    const turnoNome = (turmaInfo?.periodo || "").trim();
     const dataAtual = new Date().toLocaleDateString("pt-BR", {
       day: "2-digit",
       month: "long",
@@ -432,17 +435,24 @@ export const PDFService = {
     });
 
     const texto =
-      `Declaramos, para os devidos fins, que o(a) aluno(a) ${nomeAluno}, CPF: ${cpfAluno}, encontra-se devidamente matri
+      `Declaro para devidos fins que, ${nomeAluno}, portador(a) do CPF: ${cpfAluno}, está matriculado(a) nesta Unidade de Ensino – Código do INEP 26069679, na Educação Profissional - ${cursoNome} - Eixo Tecnológico - Ambiente e Saúde, na turma ${turmaNome}${turnoNome ? `, no turno ${turnoNome}` : ""}.`;
 
-culado(a) no curso ${cursoNome}, turma ${turmaNome} (${periodo}), nesta instituição de ensino.`;
-
+    const lineHeight = 6;
+    const textY = 75;
     const splitText = doc.splitTextToSize(texto, contentWidth);
-    doc.text(splitText, marginLeft, 75);
+    doc.text(splitText, marginLeft, textY);
 
-    doc.text(`Limoeiro/PE, ${dataAtual}.`, marginLeft, 110);
+    const fimTextoY = textY + splitText.length * lineHeight;
+
+    const texto2 = "Nada mais a declarar.";
+    const splitText2 = doc.splitTextToSize(texto2, contentWidth);
+    doc.text(splitText2, marginLeft, fimTextoY + 6);
+
+    const dataY = fimTextoY + 6 + splitText2.length * lineHeight + 14;
+    doc.text(`Limoeiro/PE, ${dataAtual}.`, marginLeft, dataY);
 
     // --- Signature ---
-    const sigY = 150;
+    const sigY = Math.max(150, dataY + 40);
     doc.line(pageWidth / 2 - 50, sigY, pageWidth / 2 + 50, sigY);
     doc.setFontSize(10);
     doc.text("Secretário(a) Acadêmico(a)", pageWidth / 2, sigY + 5, {

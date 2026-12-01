@@ -1,0 +1,26 @@
+
+ RUN  v4.1.6 /Users/itouch/Documents/projetos_escola/secretaria_csm_tecnico/secretaria_escola_csm
+
+ ✓ src/views/professor-turmas-frequencia.test.ts > loadFrequenciaAlunos - caracterizacao > renderiza apenas alunos ativos e salva os ausentes marcados 93ms
+ ✓ src/views/professor-turmas-frequencia.test.ts > loadFrequenciaAlunos - caracterizacao > cada card salva com a propria data e disciplina (OPP-20261030-F24H) 28ms
+ ✓ src/views/professor-turmas-notas.test.ts > loadAlunosDaDisciplina - matrícula tardia (BUG-20261001-MALE) > exibe alunos com boletim pendente na tabela (não somem do lançamento/PDF) 162ms
+ ✓ src/views/professor-turmas-notas.test.ts > renderLinhaAluno - caracterizacao (OPP-20261030-FZIH) > mantem media, final e status quando a media ja e multipla de 0,5 46ms
+ ✓ src/views/professor-turmas-notas.test.ts > renderLinhaAluno - caracterizacao (OPP-20261030-FZIH) > mantem o traco e o status quando nao ha nota 7ms
+ ✓ src/views/professor-turmas-notas.test.ts > renderLinhaAluno - caracterizacao (OPP-20261030-FZIH) > nao recalcula a recuperacao com a media arredondada 25ms
+ ✓ src/views/professor-turmas-notas.test.ts > renderLinhaAluno - regressao da media exibida (OPP-20261030-FZIH) > exibe a media arredondada igual ao recalculo e bloqueia a Rec 4ms
+ ✓ src/views/professor-turmas-notas.test.ts > renderLinhaAluno - regressao da media exibida (OPP-20261030-FZIH) > arredonda 5,733 para 6,0 sem bloquear a Rec 8ms
+ ✓ src/views/professor-turmas-notas.test.ts > fluxo de versões (OPP-20261030-HX4X) > salva a versão carregada para cada aluno 23ms
+ ✓ src/views/professor-turmas-notas.test.ts > fluxo de versões (OPP-20261030-HX4X) > não deixa versões em window 9ms
+ ✓ src/views/professor-turmas.test.ts > ProfessorTurmasView - caracterizacao de saida (OPP-20261030-OFZQ) > renderiza ativos na ordem recebida, marca matricula tardia e exclui trancados em notas e frequencia 320ms
+ ✓ src/views/professor-turmas.test.ts > ProfessorTurmasView - caracterizacao de saida (OPP-20261030-OFZQ) > isola alunos por turma quando o professor possui multiplas turmas 232ms
+ ✓ src/views/professor-turmas.test.ts > ProfessorTurmasView - caracterizacao de saida (OPP-20261030-OFZQ) > mantem saida para lista vazia de matriculas 88ms
+ ✓ src/views/professor-turmas.test.ts > ProfessorTurmasView - caracterizacao de saida (OPP-20261030-OFZQ) > mantem saida quando o servico retorna erro estruturado 68ms
+ ✓ src/views/professor-turmas.test.ts > ProfessorTurmasView - caracterizacao de saida (OPP-20261030-OFZQ) > mantem tratamento de erro quando getAlunosDaTurma rejeita a promise 70ms
+ ✓ src/views/professor-turmas.test.ts > ProfessorTurmasView - medicao de consultas getAlunosDaTurma (OPP-20261030-OFZQ) > turma com 5 disciplinas consulta getAlunosDaTurma apenas 1 vez 91ms
+ ✓ src/views/professor-turmas.test.ts > ProfessorTurmasView - medicao de consultas getAlunosDaTurma (OPP-20261030-OFZQ) > 2 turmas com 3 e 2 disciplinas consultam getAlunosDaTurma apenas 2 vezes (1 por turma) 103ms
+
+ Test Files  3 passed (3)
+      Tests  17 passed (17)
+   Start at  10:51:26
+   Duration  6.87s (transform 719ms, setup 433ms, import 882ms, tests 1.39s, environment 13.25s)
+

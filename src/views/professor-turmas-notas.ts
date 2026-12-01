@@ -6,7 +6,7 @@ import { toast } from "../lib/toast";
 import { escapeHTML } from "../lib/security";
 import { arredondarNota, calcularMediaParcial, calcularNotaFinal, calcularStatusAluno } from "../lib/grades-utils";
 import { extrairPerfilPrimeiro } from "../lib/matricula-utils";
-import type { NotaExistente, NotasContexto, TurmaGroup } from "./professor-turmas-types";
+import type { MatriculasTurmaResultado, NotaExistente, NotasContexto, TurmaGroup } from "./professor-turmas-types";
 import { verificarAlertasBaixa } from "./professor-turmas-alertas";
 
 export function renderLinhaAluno(aluno: any, notas: NotaExistente, mediaParcial: number, pendente = false): string {
@@ -46,6 +46,7 @@ export async function loadAlunosDaDisciplina(
   turma: TurmaGroup,
   container: HTMLElement,
   contexto: NotasContexto,
+  matriculasCarregadas?: Promise<MatriculasTurmaResultado> | MatriculasTurmaResultado,
 ): Promise<void> {
   const disciplinaId = disc.id; // ID da oferta
   const disciplinaNome = disc.nome;
@@ -63,9 +64,9 @@ export async function loadAlunosDaDisciplina(
     }
 
     // Buscar alunos da turma
-    const { data: matriculas, error } = await AcademicService.getAlunosDaTurma(
-      turmaId,
-    ) as { data: any[] | null; error: { message: string } | null };
+    const { data: matriculas, error } = (await (
+      matriculasCarregadas ?? AcademicService.getAlunosDaTurma(turmaId)
+    )) as { data: any[] | null; error?: { message: string } | null };
 
     if (error || !matriculas || matriculas.length === 0) {
       tbody.innerHTML =

@@ -17,12 +17,13 @@
  */
 
 import { ICONS } from "../lib/icons";
+import { AcademicService } from "../lib/academic-service";
 import { ProfessorService } from "../lib/professor-service";
 import { skeletonRowSpan, skeletonCard } from "../components/skeleton";
 import { toast } from "../lib/toast";
 import { createBadge, escapeHTML } from "../lib/security";
 import { UserProfile } from "../types";
-import type { NotasContexto, TurmaGroup } from "./professor-turmas-types";
+import type { MatriculasTurmaResultado, NotasContexto, TurmaGroup } from "./professor-turmas-types";
 import { loadAlunosDaDisciplina, bindSalvarNotas } from "./professor-turmas-notas";
 import { loadFrequenciaAlunos } from "./professor-turmas-frequencia";
 import { bindExportPdfButtons } from "./professor-turmas-pdf";
@@ -238,10 +239,21 @@ export async function ProfessorTurmasView(
 
   const notasContexto: NotasContexto = new Map();
 
+  const matriculasPorTurma = new Map<string, Promise<MatriculasTurmaResultado>>();
+  turmas.forEach((turma) => {
+    if (turma.id && turma.disciplinas.length > 0 && !matriculasPorTurma.has(turma.id)) {
+      matriculasPorTurma.set(
+        turma.id,
+        Promise.resolve().then(() => AcademicService.getAlunosDaTurma(turma.id!)),
+      );
+    }
+  });
+
   // Load students for each discipline
   turmas.forEach((turma) => {
+    const matriculasPromise = turma.id ? matriculasPorTurma.get(turma.id) : undefined;
     turma.disciplinas.forEach((disc) => {
-      loadAlunosDaDisciplina(disc, turma, container, notasContexto);
+      loadAlunosDaDisciplina(disc, turma, container, notasContexto, matriculasPromise);
     });
   });
 
@@ -251,7 +263,8 @@ export async function ProfessorTurmasView(
   // Load frequency for first discipline of each turma
   turmas.forEach((turma) => {
     if (turma.disciplinas.length > 0) {
-      loadFrequenciaAlunos(turma, container, profile.id);
+      const matriculasPromise = turma.id ? matriculasPorTurma.get(turma.id) : undefined;
+      loadFrequenciaAlunos(turma, container, profile.id, matriculasPromise);
     }
   });
 

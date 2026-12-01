@@ -1,0 +1,133 @@
+diff --git a/src/views/professor-turmas-frequencia.ts b/src/views/professor-turmas-frequencia.ts
+index f77b9d4..a15de0f 100644
+--- a/src/views/professor-turmas-frequencia.ts
++++ b/src/views/professor-turmas-frequencia.ts
+@@ -5,7 +5,7 @@ import { supabase } from "../lib/supabase";
+ import { toast } from "../lib/toast";
+ import { escapeHTML } from "../lib/security";
+ import { extrairPerfilPrimeiro } from "../lib/matricula-utils";
+-import type { TurmaGroup } from "./professor-turmas-types";
++import type { MatriculasTurmaResultado, TurmaGroup } from "./professor-turmas-types";
+ 
+ function camposFrequencia(container: HTMLElement, turma: TurmaGroup) {
+   const freqList = container.querySelector(
+@@ -27,14 +27,15 @@ export async function loadFrequenciaAlunos(
+   turma: TurmaGroup,
+   container: HTMLElement,
+   professorId: string,
++  matriculasCarregadas?: Promise<MatriculasTurmaResultado> | MatriculasTurmaResultado,
+ ): Promise<void> {
+   const { freqList, dataInput: freqDataInput, discInput: freqDiscInput } = camposFrequencia(container, turma);
+   if (!freqList) return;
+ 
+   try {
+-    const { data: matriculas } = await AcademicService.getAlunosDaTurma(
+-      turma.id!,
+-    ) as { data: any[] | null };
++    const { data: matriculas } = (await (
++      matriculasCarregadas ?? AcademicService.getAlunosDaTurma(turma.id!)
++    )) as { data: any[] | null };
+ 
+     if (!matriculas || matriculas.length === 0) {
+       freqList.innerHTML =
+diff --git a/src/views/professor-turmas-notas.ts b/src/views/professor-turmas-notas.ts
+index 502acba..7e24767 100644
+--- a/src/views/professor-turmas-notas.ts
++++ b/src/views/professor-turmas-notas.ts
+@@ -6,7 +6,7 @@ import { toast } from "../lib/toast";
+ import { escapeHTML } from "../lib/security";
+ import { arredondarNota, calcularMediaParcial, calcularNotaFinal, calcularStatusAluno } from "../lib/grades-utils";
+ import { extrairPerfilPrimeiro } from "../lib/matricula-utils";
+-import type { NotaExistente, NotasContexto, TurmaGroup } from "./professor-turmas-types";
++import type { MatriculasTurmaResultado, NotaExistente, NotasContexto, TurmaGroup } from "./professor-turmas-types";
+ import { verificarAlertasBaixa } from "./professor-turmas-alertas";
+ 
+ export function renderLinhaAluno(aluno: any, notas: NotaExistente, mediaParcial: number, pendente = false): string {
+@@ -46,6 +46,7 @@ export async function loadAlunosDaDisciplina(
+   turma: TurmaGroup,
+   container: HTMLElement,
+   contexto: NotasContexto,
++  matriculasCarregadas?: Promise<MatriculasTurmaResultado> | MatriculasTurmaResultado,
+ ): Promise<void> {
+   const disciplinaId = disc.id; // ID da oferta
+   const disciplinaNome = disc.nome;
+@@ -63,9 +64,9 @@ export async function loadAlunosDaDisciplina(
+     }
+ 
+     // Buscar alunos da turma
+-    const { data: matriculas, error } = await AcademicService.getAlunosDaTurma(
+-      turmaId,
+-    ) as { data: any[] | null; error: { message: string } | null };
++    const { data: matriculas, error } = (await (
++      matriculasCarregadas ?? AcademicService.getAlunosDaTurma(turmaId)
++    )) as { data: any[] | null; error?: { message: string } | null };
+ 
+     if (error || !matriculas || matriculas.length === 0) {
+       tbody.innerHTML =
+diff --git a/src/views/professor-turmas-types.ts b/src/views/professor-turmas-types.ts
+index 17eee1e..a01bb17 100644
+--- a/src/views/professor-turmas-types.ts
++++ b/src/views/professor-turmas-types.ts
+@@ -39,4 +39,9 @@ export type NotasContexto = Map<string, Record<string, NotaExistente>>;
+ export interface AlunoBaixaMedia {
+   nome: string;
+   media: number;
++}
++
++export interface MatriculasTurmaResultado {
++  data: any[] | null;
++  error?: { message: string } | null;
+ }
+\ No newline at end of file
+diff --git a/src/views/professor-turmas.ts b/src/views/professor-turmas.ts
+index 80baa12..0e55ea9 100644
+--- a/src/views/professor-turmas.ts
++++ b/src/views/professor-turmas.ts
+@@ -17,12 +17,13 @@
+  */
+ 
+ import { ICONS } from "../lib/icons";
++import { AcademicService } from "../lib/academic-service";
+ import { ProfessorService } from "../lib/professor-service";
+ import { skeletonRowSpan, skeletonCard } from "../components/skeleton";
+ import { toast } from "../lib/toast";
+ import { createBadge, escapeHTML } from "../lib/security";
+ import { UserProfile } from "../types";
+-import type { NotasContexto, TurmaGroup } from "./professor-turmas-types";
++import type { MatriculasTurmaResultado, NotasContexto, TurmaGroup } from "./professor-turmas-types";
+ import { loadAlunosDaDisciplina, bindSalvarNotas } from "./professor-turmas-notas";
+ import { loadFrequenciaAlunos } from "./professor-turmas-frequencia";
+ import { bindExportPdfButtons } from "./professor-turmas-pdf";
+@@ -238,10 +239,21 @@ export async function ProfessorTurmasView(
+ 
+   const notasContexto: NotasContexto = new Map();
+ 
++  const matriculasPorTurma = new Map<string, Promise<MatriculasTurmaResultado>>();
++  turmas.forEach((turma) => {
++    if (turma.id && turma.disciplinas.length > 0 && !matriculasPorTurma.has(turma.id)) {
++      matriculasPorTurma.set(
++        turma.id,
++        Promise.resolve().then(() => AcademicService.getAlunosDaTurma(turma.id!)),
++      );
++    }
++  });
++
+   // Load students for each discipline
+   turmas.forEach((turma) => {
++    const matriculasPromise = turma.id ? matriculasPorTurma.get(turma.id) : undefined;
+     turma.disciplinas.forEach((disc) => {
+-      loadAlunosDaDisciplina(disc, turma, container, notasContexto);
++      loadAlunosDaDisciplina(disc, turma, container, notasContexto, matriculasPromise);
+     });
+   });
+ 
+@@ -251,7 +263,8 @@ export async function ProfessorTurmasView(
+   // Load frequency for first discipline of each turma
+   turmas.forEach((turma) => {
+     if (turma.disciplinas.length > 0) {
+-      loadFrequenciaAlunos(turma, container, profile.id);
++      const matriculasPromise = turma.id ? matriculasPorTurma.get(turma.id) : undefined;
++      loadFrequenciaAlunos(turma, container, profile.id, matriculasPromise);
+     }
+   });
+ 

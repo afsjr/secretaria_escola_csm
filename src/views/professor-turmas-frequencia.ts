@@ -5,7 +5,7 @@ import { supabase } from "../lib/supabase";
 import { toast } from "../lib/toast";
 import { escapeHTML } from "../lib/security";
 import { extrairPerfilPrimeiro } from "../lib/matricula-utils";
-import type { TurmaGroup } from "./professor-turmas-types";
+import type { MatriculasTurmaResultado, TurmaGroup } from "./professor-turmas-types";
 
 function camposFrequencia(container: HTMLElement, turma: TurmaGroup) {
   const freqList = container.querySelector(
@@ -27,14 +27,15 @@ export async function loadFrequenciaAlunos(
   turma: TurmaGroup,
   container: HTMLElement,
   professorId: string,
+  matriculasCarregadas?: Promise<MatriculasTurmaResultado> | MatriculasTurmaResultado,
 ): Promise<void> {
   const { freqList, dataInput: freqDataInput, discInput: freqDiscInput } = camposFrequencia(container, turma);
   if (!freqList) return;
 
   try {
-    const { data: matriculas } = await AcademicService.getAlunosDaTurma(
-      turma.id!,
-    ) as { data: any[] | null };
+    const { data: matriculas } = (await (
+      matriculasCarregadas ?? AcademicService.getAlunosDaTurma(turma.id!)
+    )) as { data: any[] | null };
 
     if (!matriculas || matriculas.length === 0) {
       freqList.innerHTML =

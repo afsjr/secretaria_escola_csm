@@ -1,7 +1,7 @@
 # Índice de Oportunidades — professor-turmas
 
 > Contexto: `professor-turmas`
-> Última atualização: `2026-10-30T22:39:04-03:00`
+> Última atualização: `2026-12-01T10:52:00-03:00`
 
 ## Oportunidades
 
@@ -21,7 +21,7 @@
 | 12 | OPP-20261030-SIHI | restructure | Leitura e cálculo de linhas duplicados entre notas, PDF e alertas | 🟡 | Três cópias da regra propensas a divergir | medium | proposed |
 | 13 | OPP-20261030-FZIH | simplify | Média exibida diverge entre render inicial e recálculo | 🟢 | Coluna Média oscila de 6.8 para 7.0 sem edição de nota | low | applied |
 | 14 | OPP-20261030-FUYJ | standardize | Estilos inline remanescentes no badge e alerta de notas | 🟢 | Badge e alerta fora do tema CSS | low | proposed |
-| 15 | OPP-20261030-OFZQ | optimize | Alunos da turma consultados uma vez por disciplina e por frequência | 🟡 | Rajada de consultas idênticas ao abrir a tela | low | proposed |
+| 15 | OPP-20261030-OFZQ | optimize | Alunos da turma consultados uma vez por disciplina e por frequência | 🟢 | Rajada de consultas idênticas ao abrir a tela | low | applied |
 
 ## Ordem de ataque sugerida
 
@@ -39,7 +39,7 @@
 2. ~~**OPP-13** (média oscila na tela)~~ → **aplicado** com `/reversa-simplify` (1 regra de arredondamento, final e status intactos)
 3. ~~**OPP-10** (estado global de versões)~~ → **aplicado** com `/reversa-decouple` (contexto tipado, 2 testes novos)
 4. **OPP-11** (N+1 ao salvar notas) → `/reversa-optimize` — hotpath de escrita
-5. **OPP-15** (N+1 de alunos ao abrir) → `/reversa-optimize` — hotpath de leitura
+5. ~~**OPP-15** (N+1 de alunos ao abrir)~~ → **aplicado** com `/reversa-optimize` (17/17 testes verdes, redução de 6 para 1 e de 7 para 2 consultas)
 6. **OPP-12** (três cópias da leitura de linha) → `/reversa-restructure` — encadear após OPP-13
 7. **OPP-14** (inline styles restantes) → `/reversa-standardize` — cosmético
 8. **OPP-8** (realtime/concorrência) → `/reversa-forward` — feature, não refactor na mesma janela
@@ -48,6 +48,6 @@
 
 - 7 oportunidades aplicadas na rodada anterior (2 prune, 2 simplify de bugs, 2 standardize, 1 modularize)
 - 1 evolve proposto para o ciclo forward (realtime/merge multi-professor)
-- 3 aplicadas nesta rodada: OPP-9 (frequência por card), OPP-13 (média exibida) e OPP-10 (contexto de versões)
-- 4 oportunidades novas propostas: 2 otimizações, 1 deduplicação de leitura, 1 padronização
+- 4 aplicadas nesta rodada: OPP-9 (frequência por card), OPP-13 (média exibida), OPP-10 (contexto de versões) e OPP-15 (alunos por turma em lote)
+- 3 oportunidades novas propostas restantes: 1 otimização (OPP-11), 1 deduplicação de leitura (OPP-12), 1 padronização (OPP-14)
 - Nenhuma alteração de regra de negócio registrada nesta rodada

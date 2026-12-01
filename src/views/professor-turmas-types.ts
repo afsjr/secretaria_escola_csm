@@ -40,3 +40,8 @@ export interface AlunoBaixaMedia {
   nome: string;
   media: number;
 }
+
+export interface MatriculasTurmaResultado {
+  data: any[] | null;
+  error?: { message: string } | null;
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPP-20261030-OFZQ - Plano de otimização</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f8fafc; --card:#fff; --red:#b91c1c; --redbg:#fef2f2; --green:#047857; --greenbg:#ecfdf5; --amber:#b45309; --amberbg:#fffbeb; --blue:#1d4ed8; --bluebg:#eff6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:32px 20px 64px; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:980px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 4px; letter-spacing:-0.01em; }
+  h2 { font-size:16px; margin:28px 0 10px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  p { margin:8px 0; }
+  .meta { color:var(--muted); font-size:13px; margin-bottom:24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:12px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+  .metric { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .metric .n { display:block; font-size:28px; font-weight:700; line-height:1.1; }
+  .metric .l { color:var(--muted); font-size:12.5px; }
+  .before { border-left:4px solid var(--red); }
+  .after { border-left:4px solid var(--green); }
+  .tag { display:inline-block; font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:999px; vertical-align:middle; }
+  .tag.red { color:var(--red); background:var(--redbg); }
+  .tag.green { color:var(--green); background:var(--greenbg); }
+  .tag.amber { color:var(--amber); background:var(--amberbg); }
+  .tag.blue { color:var(--blue); background:var(--bluebg); }
+  code, pre { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { font-size:12.5px; background:#f3f4f6; padding:1px 5px; border-radius:4px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:10px; overflow:auto; font-size:12.5px; line-height:1.5; }
+  pre .add { color:#86efac; }
+  pre .del { color:#fca5a5; }
+  pre .cmt { color:#94a3b8; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .gate { border:2px solid var(--amber); background:var(--amberbg); }
+  .small { font-size:12.5px; color:var(--muted); }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; margin-bottom:10px; }
+  .node { border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 10px; font-size:12.5px; }
+  .node.bad { border-color:#fecaca; background:var(--redbg); color:var(--red); }
+  .node.good { border-color:#a7f3d0; background:var(--greenbg); color:var(--green); }
+  .arrow { color:var(--muted); font-size:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OPP-20261030-OFZQ <span class="tag blue">optimize</span> <span class="tag amber">gate pendente</span></h1>
+  <p class="meta">Contexto: <code>professor-turmas</code> | Alvos: <code>src/views/professor-turmas.ts</code>, <code>src/views/professor-turmas-notas.ts</code>, <code>src/views/professor-turmas-frequencia.ts</code>, <code>src/views/professor-turmas-types.ts</code> | Specs: <code>professor/requirements.md#rf-04</code>, <code>#rf-07</code>, <code>#rf-10</code> | Data: 2026-12-01</p>
+
+  <h2>1. Gargalo identificado</h2>
+  <div class="card">
+    <p>Ao abrir a tela de turmas do professor, <code>ProfessorTurmasView</code> (<code>src/views/professor-turmas.ts:242-256</code>) dispara <code>loadAlunosDaDisciplina</code> para cada disciplina da turma e, em seguida, <code>loadFrequenciaAlunos</code> uma vez por turma. Cada chamada de notas executa <code>AcademicService.getAlunosDaTurma(turmaId)</code> (<code>src/views/professor-turmas-notas.ts:66</code>) e a chamada de frequência executa exatamente a mesma consulta novamente (<code>src/views/professor-turmas-frequencia.ts:35</code>).</p>
+    <p>Como todas as chamadas são assíncronas e concorrentes na abertura da view, uma turma com <code>N</code> disciplinas dispara <code>N + 1</code> requisições HTTP idênticas simultaneamente para o Supabase, trafegando e alocando em memória os mesmos perfis e matrículas repetidas vezes.</p>
+
+    <p class="small"><strong>Fluxo antes (N + 1 consultas por turma):</strong></p>
+    <div class="flow">
+      <span class="node bad">ProfessorTurmasView</span>
+      <span class="arrow">-&gt;</span>
+      <span class="node bad">N x loadAlunosDaDisciplina -&gt; N x getAlunosDaTurma(turmaId)</span>
+      <span class="arrow">+</span>
+      <span class="node bad">loadFrequenciaAlunos -&gt; 1 x getAlunosDaTurma(turmaId)</span>
+    </div>
+
+    <p class="small"><strong>Fluxo depois (1 promise compartilhada por turma):</strong></p>
+    <div class="flow">
+      <span class="node good">ProfessorTurmasView</span>
+      <span class="arrow">-&gt;</span>
+      <span class="node good">1 x getAlunosDaTurma(turmaId) por turma</span>
+      <span class="arrow">-&gt;</span>
+      <span class="node good">mesma Promise repassada para N notas + 1 frequência</span>
+    </div>
+  </div>
+
+  <h2>2. Medição baseline e complexidade</h2>
+  <div class="grid">
+    <div class="metric before"><span class="n" style="color:var(--red)">N + 1</span><span class="l">consultas <code>getAlunosDaTurma</code> por turma (<code>O(D + T)</code> total)</span></div>
+    <div class="metric before"><span class="n" style="color:var(--red)">6</span><span class="l">consultas para 1 turma com 5 disciplinas</span></div>
+    <div class="metric before"><span class="n" style="color:var(--red)">O((D + T) * A)</span><span class="l">memória de payloads duplicados em voo</span></div>
+    <div class="metric after"><span class="n" style="color:var(--green)">1</span><span class="l">consulta <code>getAlunosDaTurma</code> por turma (<code>O(T)</code> total)</span></div>
+    <div class="metric after"><span class="n" style="color:var(--green)">1</span><span class="l">consulta para 1 turma com 5 disciplinas (redução de 83,3%)</span></div>
+    <div class="metric after"><span class="n" style="color:var(--green)">O(T * A)</span><span class="l">memória em voo (apenas 1 lista por turma)</span></div>
+  </div>
+
+  <div class="card">
+    <p>Onde <code>T</code> é o número de turmas, <code>D</code> o total de disciplinas exibidas (<code>soma de N</code>) e <code>A</code> o número de matrículas por turma.</p>
+    <table>
+      <thead>
+        <tr><th>Cenário</th><th>Consultas antes</th><th>Consultas depois</th><th>Redução</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 turma x 1 disciplina</td><td>2</td><td>1</td><td>-50,0%</td></tr>
+        <tr><td>1 turma x 3 disciplinas</td><td>4</td><td>1</td><td>-75,0%</td></tr>
+        <tr><td>1 turma x 5 disciplinas</td><td>6</td><td>1</td><td>-83,3%</td></tr>
+        <tr><td>3 turmas x 5 disciplinas cada</td><td>18</td><td>3</td><td>-83,3%</td></tr>
+      </tbody>
+    </table>
+    <p class="small"><strong>Política de medição (fallback explícito):</strong> a suíte Vitest roda em <code>jsdom</code> sem instância ativa do Supabase, portanto não há benchmark de latência de rede contra banco real neste harness. A medição objetiva antes e depois é a contagem exata de chamadas a <code>AcademicService.getAlunosDaTurma</code> na composição real de <code>ProfessorTurmasView</code>, somada à análise assintótica de tempo de consulta e memória em voo.</p>
+  </div>
+
+  <h2>3. Otimização proposta (prévia do diff de CHG-002)</h2>
+  <div class="card">
+    <p>Criar a promise de <code>AcademicService.getAlunosDaTurma(turma.id)</code> uma única vez por turma em <code>ProfessorTurmasView</code> e repassá-la por parâmetro opcional para <code>loadAlunosDaDisciplina</code> e <code>loadFrequenciaAlunos</code>. Chamadores diretos que omitirem o parâmetro continuam usando o fallback automático para <code>AcademicService.getAlunosDaTurma</code>.</p>
+    <pre><span class="cmt">// src/views/professor-turmas-types.ts</span>
+<span class="add">+ export interface MatriculasTurmaResultado {</span>
+<span class="add">+   data: any[] | null;</span>
+<span class="add">+   error?: { message: string } | null;</span>
+<span class="add">+ }</span>
+
+<span class="cmt">// src/views/professor-turmas-notas.ts</span>
+<span class="del">- export async function loadAlunosDaDisciplina(</span>
+<span class="del">-   disc: any,</span>
+<span class="del">-   turma: TurmaGroup,</span>
+<span class="del">-   container: HTMLElement,</span>
+<span class="del">-   contexto: NotasContexto,</span>
+<span class="del">- ): Promise&lt;void&gt; {</span>
+<span class="add">+ export async function loadAlunosDaDisciplina(</span>
+<span class="add">+   disc: any,</span>
+<span class="add">+   turma: TurmaGroup,</span>
+<span class="add">+   container: HTMLElement,</span>
+<span class="add">+   contexto: NotasContexto,</span>
+<span class="add">+   matriculasCarregadas?: Promise&lt;MatriculasTurmaResultado&gt; | MatriculasTurmaResultado,</span>
+<span class="add">+ ): Promise&lt;void&gt; {</span>
+    ...
+<span class="del">-     const { data: matriculas, error } = await AcademicService.getAlunosDaTurma(</span>
+<span class="del">-       turmaId,</span>
+<span class="del">-     ) as { data: any[] | null; error: { message: string } | null };</span>
+<span class="add">+     const { data: matriculas, error } = await (</span>
+<span class="add">+       matriculasCarregadas ?? AcademicService.getAlunosDaTurma(turmaId)</span>
+<span class="add">+     );</span>
+
+<span class="cmt">// src/views/professor-turmas-frequencia.ts</span>
+<span class="del">- export async function loadFrequenciaAlunos(</span>
+<span class="del">-   turma: TurmaGroup,</span>
+<span class="del">-   container: HTMLElement,</span>
+<span class="del">-   professorId: string,</span>
+<span class="del">- ): Promise&lt;void&gt; {</span>
+<span class="add">+ export async function loadFrequenciaAlunos(</span>
+<span class="add">+   turma: TurmaGroup,</span>
+<span class="add">+   container: HTMLElement,</span>
+<span class="add">+   professorId: string,</span>
+<span class="add">+   matriculasCarregadas?: Promise&lt;MatriculasTurmaResultado&gt; | MatriculasTurmaResultado,</span>
+<span class="add">+ ): Promise&lt;void&gt; {</span>
+    ...
+<span class="del">-     const { data: matriculas } = await AcademicService.getAlunosDaTurma(</span>
+<span class="del">-       turma.id!,</span>
+<span class="del">-     ) as { data: any[] | null };</span>
+<span class="add">+     const { data: matriculas } = await (</span>
+<span class="add">+       matriculasCarregadas ?? AcademicService.getAlunosDaTurma(turma.id!)</span>
+<span class="add">+     );</span>
+
+<span class="cmt">// src/views/professor-turmas.ts</span>
+<span class="add">+ const matriculasPorTurma = new Map&lt;string, Promise&lt;MatriculasTurmaResultado&gt;&gt;();</span>
+<span class="add">+ turmas.forEach((turma) =&gt; {</span>
+<span class="add">+   if (turma.id &amp;&amp; turma.disciplinas.length &gt; 0 &amp;&amp; !matriculasPorTurma.has(turma.id)) {</span>
+<span class="add">+     matriculasPorTurma.set(</span>
+<span class="add">+       turma.id,</span>
+<span class="add">+       Promise.resolve().then(() =&gt; AcademicService.getAlunosDaTurma(turma.id!)),</span>
+<span class="add">+     );</span>
+<span class="add">+   }</span>
+<span class="add">+ });</span>
+<span class="add">+</span>
+  turmas.forEach((turma) =&gt; {
+<span class="add">+   const matriculasPromise = turma.id ? matriculasPorTurma.get(turma.id) : undefined;</span>
+    turma.disciplinas.forEach((disc) =&gt; {
+<span class="del">-     loadAlunosDaDisciplina(disc, turma, container, notasContexto);</span>
+<span class="add">+     loadAlunosDaDisciplina(disc, turma, container, notasContexto, matriculasPromise);</span>
+    });
+  });
+
+  bindSalvarNotas(container, notasContexto);
+
+  turmas.forEach((turma) =&gt; {
+    if (turma.disciplinas.length &gt; 0) {
+<span class="del">-     loadFrequenciaAlunos(turma, container, profile.id);</span>
+<span class="add">+     const matriculasPromise = turma.id ? matriculasPorTurma.get(turma.id) : undefined;</span>
+<span class="add">+     loadFrequenciaAlunos(turma, container, profile.id, matriculasPromise);</span>
+    }
+  });</pre>
+    <p class="small">O uso de <code>Promise.resolve().then(() =&gt; AcademicService.getAlunosDaTurma(turma.id!))</code> garante que erros síncronos lançados pelo serviço também virem rejeições tratadas dentro dos blocos <code>try/catch</code> de <code>loadAlunosDaDisciplina</code> e <code>loadFrequenciaAlunos</code>, sem interromper a renderização inicial de <code>ProfessorTurmasView</code>.</p>
+  </div>
+
+  <h2>4. Prova de equivalência de saída (incluindo edge cases)</h2>
+  <div class="card">
+    <p>A otimização altera apenas o número de invocações a <code>AcademicService.getAlunosDaTurma</code>; nenhuma função de renderização, filtragem, ordenação ou cálculo recebe entradas diferentes.</p>
+    <table>
+      <thead>
+        <tr><th>Caso e edge case</th><th>Comportamento antes</th><th>Comportamento depois</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Turma com N disciplinas, alunos ativos, trancados e matrícula tardia</td><td>Renderiza ativos na ordem recebida, exibe badge de matrícula tardia e popula <code>notasContexto</code></td><td>Idêntico: mesma lista, mesma ordem, mesmo filtro <code>status_aluno === "ativo"</code>, mesmo HTML e mesmo <code>notasContexto</code></td></tr>
+        <tr><td>Múltiplas turmas no mesmo professor</td><td>Cada turma recebe apenas seus próprios alunos</td><td>Idêntico: mapa indexado por <code>turma.id</code> isola completamente cada turma</td></tr>
+        <tr><td>Lista vazia <code>[]</code> ou <code>data: null</code></td><td>Notas exibem <code>"Nenhum aluno matriculado."</code>; frequência exibe <code>"Nenhum aluno matriculado."</code></td><td>Idêntico: ambas as funções avaliam <code>!matriculas || matriculas.length === 0</code> sobre o resultado compartilhado</td></tr>
+        <tr><td>Erro retornado <code>{ data: null, error }</code></td><td>Notas exibem estado vazio; frequência exibe estado vazio</td><td>Idêntico: o objeto <code>{ data, error }</code> é preservado sem alteração</td></tr>
+        <tr><td>Promise rejeitada ou exceção no serviço</td><td>Cada módulo captura no próprio <code>try/catch</code> e exibe mensagem de erro sem derrubar a view</td><td>Idêntico: a promise compartilhada rejeita para todos os consumidores e cada <code>await</code> cai no próprio <code>catch</code> sem unhandled rejection</td></tr>
+        <tr><td>Chamador direto sem 5o/4o parâmetro (testes ou outras views)</td><td>Chama <code>AcademicService.getAlunosDaTurma</code> diretamente</td><td>Idêntico: fallback via <code>?? AcademicService.getAlunosDaTurma(...)</code> mantém compatibilidade retroativa</td></tr>
+        <tr><td>Mutação do array e retorno da view</td><td>Nenhum consumidor ordena in-place ou muta <code>matriculas</code>; <code>ProfessorTurmasView</code> retorna sem aguardar carga assíncrona</td><td>Idêntico: apenas <code>.map</code> e <code>.filter</code> não destrutivos sobre <code>matriculas</code>; retorno da view segue não bloqueante</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5. Rede de segurança planejada</h2>
+  <div class="card">
+    <p>Baseline verificado em 2026-12-01: <code>src/views/professor-turmas-notas.test.ts</code> (8 testes) e <code>src/views/professor-turmas-frequencia.test.ts</code> (2 testes) verdes (10/10), além de <code>npm run type-check</code> verde.</p>
+    <table>
+      <thead>
+        <tr><th>Etapa</th><th>Arquivo / Escopo</th><th>O que prova</th><th>Estado esperado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>CHG-001</td><td><code>src/views/professor-turmas.test.ts</code></td><td>Caracterização de saída da view (mesmo HTML de notas e frequência, filtro de ativos, matrícula tardia, múltiplas turmas, lista vazia, erro e rejeição)</td><td><span class="tag green">verde antes e depois</span></td></tr>
+        <tr><td>CHG-001</td><td><code>src/views/professor-turmas.test.ts</code></td><td>Medição de contagem de consultas: 1 turma com 5 disciplinas faz apenas 1 chamada a <code>getAlunosDaTurma</code></td><td><span class="tag red">vermelho antes (6 chamadas)</span></td></tr>
+        <tr><td>CHG-002</td><td><code>professor-turmas*.ts</code></td><td>Aplicação da promise compartilhada por turma + fallback + reexecução completa dos testes e <code>npm run type-check</code></td><td><span class="tag green">verde depois (1 chamada)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="small">Comandos planejados em cada etapa: <code>./node_modules/.bin/vitest run src/views/professor-turmas.test.ts src/views/professor-turmas-notas.test.ts src/views/professor-turmas-frequencia.test.ts</code> e <code>npm run type-check</code>.</p>
+  </div>
+
+  <h2>6. Gate</h2>
+  <div class="card gate">
+    <p><strong>Política de edição (<code>.reversa/reversa-config.json</code>):</strong> <code>allowLegacyEdits: true</code> com <code>src/**</code> e <code>_reversa_refactor/**</code> autorizados.</p>
+    <p><strong>Aprovar este plano</strong> autoriza a execução da <code>CHG-001</code> (criação da rede de segurança e medição do baseline em <code>src/views/professor-turmas.test.ts</code>) e a preparação do diff da <code>CHG-002</code>, que será submetido para aprovação final antes de alterar o código de produção.</p>
+  </div>
+</main>
+</body>
+</html>

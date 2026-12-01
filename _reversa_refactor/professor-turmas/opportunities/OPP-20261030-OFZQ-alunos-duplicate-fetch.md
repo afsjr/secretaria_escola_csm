@@ -14,7 +14,7 @@ roi:
   impact: Rajada de consultas idênticas no Supabase ao abrir a tela, proporcional a disciplinas por turma.
   cost: low
   est_return: Buscar os alunos uma vez por turma e reaproveitar para notas e frequência.
-state: proposed
+state: applied
 traceability:
   soul: []
   specs: ["professor/requirements.md#rf-04", "professor/requirements.md#rf-07", "professor/requirements.md#rf-10"]

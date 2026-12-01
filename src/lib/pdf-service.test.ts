@@ -1,15 +1,20 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 let currentMockDoc: any
+let nextMockImageProperties = { width: 100, height: 100 }
 
 vi.mock('jspdf', () => {
   function MockJsPDF() {
+    let currentFontSize = 12
     currentMockDoc = {
       text: vi.fn().mockReturnThis(),
       save: vi.fn(),
       output: vi.fn(),
       addPage: vi.fn(),
-      setFontSize: vi.fn().mockReturnThis(),
+      setFontSize: vi.fn((size: number) => {
+        currentFontSize = size
+        return currentMockDoc
+      }),
       setFont: vi.fn().mockReturnThis(),
       setTextColor: vi.fn().mockReturnThis(),
       setDrawColor: vi.fn().mockReturnThis(),
@@ -24,7 +29,8 @@ vi.mock('jspdf', () => {
       lastAutoTable: { finalY: 50 },
       splitTextToSize: vi.fn().mockReturnValue(['mocked split text']),
       addImage: vi.fn(),
-      getImageProperties: vi.fn().mockReturnValue({ width: 100, height: 100 }),
+      getImageProperties: vi.fn(() => nextMockImageProperties),
+      getTextWidth: vi.fn((text: string) => String(text).length * currentFontSize * 0.165),
     }
     return currentMockDoc
   }
@@ -454,5 +460,142 @@ describe('PDFService - _renderLogo e cabeçalho com logo', () => {
       expect.any(Number),
       expect.any(Number),
     )
+  })
+
+  it('_renderLogo limita imagem muito larga a maxWidth preservando proporção e centralização vertical', () => {
+    ;(currentMockDoc.getImageProperties as any).mockReturnValueOnce({ width: 500, height: 100 })
+
+    const maxWidth = 44
+    const expectedHeight = (100 / 500) * maxWidth
+    const w = PDFService._renderLogo(currentMockDoc, instComLogo(), 12, 35, maxWidth)
+
+    expect(w).toBeCloseTo(maxWidth, 5)
+    expect(currentMockDoc.addImage).toHaveBeenCalledWith(
+      'data:image/png;base64,AAAA',
+      'PNG',
+      12,
+      (35 - expectedHeight) / 2,
+      maxWidth,
+      expectedHeight,
+    )
+  })
+})
+
+describe('PDFService - posicionamento do cabeçalho institucional sem sobreposição', () => {
+  const realLogoDims = { width: 1984, height: 873 }
+
+  beforeEach(() => {
+    nextMockImageProperties = { width: 100, height: 100 }
+  })
+
+  async function loadFreshPDFWithHeader(headerOverride: Record<string, any>) {
+    vi.resetModules()
+    const { PDFService: freshPDF } = await import('./pdf-service')
+    const { InstituicaoService: freshInst } = await import('./instituicao-service')
+    vi.mocked(freshInst.getPDFHeader).mockResolvedValueOnce({
+      nome: 'Colégio Santa Mônica',
+      cnpj: '70.077.433/0001-20',
+      endereco: 'Avenida Jerônimo Heráclio – s/n, Ponto Certo, Limoeiro-PE - CEP: 55704-138',
+      cidade_uf: 'Limoeiro/PE',
+      telefone: '81 999658648',
+      email: 'secretaria@csm.edu.br',
+      logo_url: null,
+      cor_primaria: '#C41E3A',
+      ...headerOverride,
+    } as any)
+    return freshPDF
+  }
+
+  it('generateDeclaracaoPDF com logo real não sobrepõe endereço à logo e mantém dentro das margens', async () => {
+    const freshPDF = await loadFreshPDFWithHeader({ logo_url: 'data:image/png;base64,LOGO' })
+    nextMockImageProperties = realLogoDims
+
+    const doc = await freshPDF.generateDeclaracaoPDF(
+      { nome_completo: 'Maria Silva', cpf: '11144477735' } as any,
+      { curso_nome: 'Técnico em Enfermagem', turma_nome: 'Turma A', periodo: 'Manhã' } as any,
+    ) as any
+
+    const [, , logoX, logoY, logoW, logoH] = doc.addImage.mock.calls[0]
+    const logoRightX = logoX + logoW
+    expect(logoX).toBe(12)
+    expect(logoW).toBeCloseTo(Math.min(44, (1984 / 873) * (35 * 0.55)), 4)
+    expect(logoY + logoH / 2).toBeCloseTo(35 / 2, 4)
+
+    const bannerTexts = doc.text.mock.calls.filter(
+      (c: any[]) => typeof c[2] === 'number' && c[2] < 35 && c[3]?.align === 'center',
+    )
+    expect(bannerTexts.length).toBe(4)
+
+    const textCenterX = bannerTexts[0][1]
+    expect(textCenterX).toBeGreaterThan(logoRightX)
+    expect(textCenterX).toBeCloseTo((logoRightX + 8 + (210 - 12)) / 2, 4)
+
+    const enderecoCall = bannerTexts.find((c: any[]) => String(c[0]).includes('Avenida Jerônimo Heráclio'))
+    expect(enderecoCall).toBeTruthy()
+    const enderecoWidth = 109.19
+    const enderecoLeftX = enderecoCall[1] - enderecoWidth / 2
+    const enderecoRightX = enderecoCall[1] + enderecoWidth / 2
+    expect(enderecoLeftX).toBeGreaterThan(logoRightX)
+    expect(enderecoRightX).toBeLessThanOrEqual(210 - 12)
+  })
+
+  it('generateDeclaracaoPDF sem logo centraliza textos do cabeçalho na página inteira', async () => {
+    const freshPDF = await loadFreshPDFWithHeader({ logo_url: null })
+
+    const doc = await freshPDF.generateDeclaracaoPDF(
+      { nome_completo: 'Maria Silva', cpf: '11144477735' } as any,
+      { curso_nome: 'Técnico em Enfermagem', turma_nome: 'Turma A', periodo: 'Manhã' } as any,
+    ) as any
+
+    expect(doc.addImage).not.toHaveBeenCalled()
+    const bannerTexts = doc.text.mock.calls.filter(
+      (c: any[]) => typeof c[2] === 'number' && c[2] < 35 && c[3]?.align === 'center',
+    )
+    expect(bannerTexts.length).toBe(4)
+    bannerTexts.forEach((c: any[]) => {
+      expect(c[1]).toBe(105)
+    })
+  })
+
+  it('generateTermoAcordoPDF limita logo larga a 44mm e centraliza texto à direita da logo', async () => {
+    const freshPDF = await loadFreshPDFWithHeader({ logo_url: 'data:image/png;base64,LOGO' })
+    nextMockImageProperties = realLogoDims
+
+    const doc = await freshPDF.generateTermoAcordoPDF(
+      { nome_completo: 'Maria Silva', cpf: '11144477735' } as any,
+      { valorOriginal: 500, multa: 10, juros: 5, desconto: 0, valorFinal: 515 },
+    ) as any
+
+    const [, , logoX, , logoW] = doc.addImage.mock.calls[0]
+    expect(logoX).toBe(12)
+    expect(logoW).toBe(44)
+
+    const bannerTexts = doc.text.mock.calls.filter(
+      (c: any[]) => typeof c[2] === 'number' && c[2] < 40 && c[3]?.align === 'center',
+    )
+    expect(bannerTexts.length).toBe(3)
+    expect(bannerTexts[0][1]).toBeCloseTo((12 + 44 + 8 + (210 - 12)) / 2, 4)
+  })
+
+  it('centraliza verticalmente o bloco de textos do cabeçalho com margens superior e inferior equilibradas', async () => {
+    const freshPDF = await loadFreshPDFWithHeader({ logo_url: 'data:image/png;base64,LOGO' })
+    nextMockImageProperties = realLogoDims
+
+    const doc = await freshPDF.generateDeclaracaoPDF(
+      { nome_completo: 'Maria Silva', cpf: '11144477735' } as any,
+      { curso_nome: 'Técnico em Enfermagem', turma_nome: 'Turma A', periodo: 'Manhã' } as any,
+    ) as any
+
+    const bannerTexts = doc.text.mock.calls.filter(
+      (c: any[]) => typeof c[2] === 'number' && c[2] < 35 && c[3]?.align === 'center',
+    )
+    const ys = bannerTexts.map((c: any[]) => c[2] as number)
+    const ptToMm = 0.3528
+    const topOpticalMargin = ys[0] - 16 * ptToMm * 0.72
+    const bottomOpticalMargin = 35 - (ys[ys.length - 1] + 8.5 * ptToMm * 0.22)
+
+    expect(Math.abs(topOpticalMargin - bottomOpticalMargin)).toBeLessThan(1)
+    expect(topOpticalMargin).toBeGreaterThan(5)
+    expect(bottomOpticalMargin).toBeGreaterThan(5)
   })
 })

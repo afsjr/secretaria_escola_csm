@@ -116,27 +116,20 @@ export const PDFService = {
     const g = parseInt(cor.slice(3, 5), 16);
     const b = parseInt(cor.slice(5, 7), 16);
 
-    doc.setFillColor(r, g, b);
-    doc.rect(0, 0, pageWidth, 38, "F");
-
-    // Logo (se houver) com proporção preservada
-    const logoWidth = this._renderLogo(doc, inst, marginLeft, 38);
-
-    // Texto do cabeçalho
-    const textX = inst.logo_url ? marginLeft + logoWidth + 5 : marginLeft;
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(15);
-    doc.setFont("helvetica", "bold");
-    doc.text(inst.nome.toUpperCase(), textX, 14);
-
-    doc.setFontSize(8);
-    doc.setFont("helvetica", "normal");
-    if (inst.cnpj) doc.text(`CNPJ: ${inst.cnpj}`, textX, 20);
-    if (inst.endereco) doc.text(inst.endereco, textX, 25);
-    if (inst.telefone || inst.email) {
-      const contato = [inst.telefone, inst.email].filter(Boolean).join(" | ");
-      doc.text(contato, textX, 30);
-    }
+    this._renderInstitutionalBanner(doc, inst, pageWidth, {
+      headerHeight: 38,
+      headerPaddingX: marginLeft,
+      title: (inst.nome || "COLÉGIO SANTA MÔNICA").toUpperCase(),
+      titleFontSize: 15,
+      subtitleFontSize: 8.5,
+      fillColor: [r, g, b],
+      align: "left",
+      lines: [
+        inst.cnpj ? `CNPJ: ${inst.cnpj}` : "",
+        inst.endereco || "",
+        [inst.telefone, inst.email].filter(Boolean).join(" | "),
+      ],
+    });
 
     // Título do documento
     doc.setTextColor(r, g, b);
@@ -148,17 +141,141 @@ export const PDFService = {
   },
 
   /**
+   * Renderiza o banner institucional no topo do PDF sem sobreposição entre logo e texto,
+   * ajustando automaticamente o tamanho da fonte se alguma linha exceder a largura útil
+   * e centralizando opticamente o bloco de texto na altura do cabeçalho.
+   */
+  _renderInstitutionalBanner(
+    doc: jsPDF,
+    inst: any,
+    pageWidth: number,
+    options: {
+      headerHeight?: number;
+      headerPaddingX?: number;
+      title: string;
+      titleFontSize?: number;
+      lines: string[];
+      subtitleFontSize?: number;
+      fillColor?: [number, number, number];
+      align?: "center" | "left";
+    },
+  ) {
+    const headerHeight = options.headerHeight ?? 35;
+    const headerPaddingX = options.headerPaddingX ?? 12;
+    const fillColor = options.fillColor ?? [196, 30, 58];
+    const align = options.align ?? "center";
+    const titleFontSize = options.titleFontSize ?? 16;
+    const subtitleFontSize = options.subtitleFontSize ?? 8.5;
+
+    doc.setFillColor(...fillColor);
+    doc.rect(0, 0, pageWidth, headerHeight, "F");
+
+    const maxLogoWidth = pageWidth >= 250 ? 52 : 44;
+    const logoWidth = this._renderLogo(
+      doc,
+      inst,
+      headerPaddingX,
+      headerHeight,
+      maxLogoWidth,
+    );
+
+    const logoGap = 8;
+    const textAreaLeft =
+      logoWidth > 0 ? headerPaddingX + logoWidth + logoGap : headerPaddingX;
+    const textAreaRight = pageWidth - headerPaddingX;
+    const textAreaWidth = Math.max(40, textAreaRight - textAreaLeft);
+    const textX =
+      align === "center" ? textAreaLeft + textAreaWidth / 2 : textAreaLeft;
+    const textAlignOpt =
+      align === "center" ? { align: "center" as const } : undefined;
+
+    const lines = options.lines.filter(Boolean);
+
+    const ptToMm = 0.3528;
+    const titleCapHeight = titleFontSize * ptToMm * 0.72;
+    const subtitleDescender = subtitleFontSize * ptToMm * 0.22;
+    const titleToFirstLineGap = headerHeight >= 40 ? 6.5 : 5.5;
+    const lineStep = headerHeight >= 40 ? 5.2 : 4.6;
+    const blockSpan =
+      lines.length > 0
+        ? titleToFirstLineGap + (lines.length - 1) * lineStep
+        : 0;
+    const opticalHeight =
+      titleCapHeight + blockSpan + (lines.length > 0 ? subtitleDescender : 0);
+    const topMargin = (headerHeight - opticalHeight) / 2;
+    const titleY = topMargin + titleCapHeight;
+
+    const drawFittedLine = (
+      text: string,
+      baseFontSize: number,
+      fontStyle: "bold" | "normal",
+      y: number,
+      minFontSize: number,
+    ) => {
+      doc.setFont("helvetica", fontStyle);
+      doc.setFontSize(baseFontSize);
+      if (typeof doc.getTextWidth === "function") {
+        const measured = doc.getTextWidth(text);
+        if (measured > textAreaWidth && measured > 0) {
+          const scaled = Math.max(
+            minFontSize,
+            baseFontSize * (textAreaWidth / measured),
+          );
+          doc.setFontSize(scaled);
+        }
+      }
+      if (textAlignOpt) {
+        doc.text(text, textX, y, textAlignOpt);
+      } else {
+        doc.text(text, textX, y);
+      }
+    };
+
+    doc.setTextColor(255, 255, 255);
+    drawFittedLine(options.title, titleFontSize, "bold", titleY, 11);
+
+    lines.forEach((line, idx) => {
+      drawFittedLine(
+        line,
+        subtitleFontSize,
+        "normal",
+        titleY + titleToFirstLineGap + idx * lineStep,
+        6.5,
+      );
+    });
+
+    return headerHeight;
+  },
+
+  /**
    * Desenha a logo no cabeçalho preservando a proporção real da imagem.
    * Retorna a largura da logo desenhada (0 se não houver logo).
    */
-  _renderLogo(doc: jsPDF, inst: any, marginLeft: number, headerHeight: number) {
+  _renderLogo(
+    doc: jsPDF,
+    inst: any,
+    marginLeft: number,
+    headerHeight: number,
+    maxWidth?: number,
+  ) {
     if (!inst?.logo_url || !inst.logo_url.startsWith("data:")) return 0;
     try {
-      const logoTargetHeight = headerHeight * 0.55;
+      let logoHeight = headerHeight * 0.55;
       const imgProps = doc.getImageProperties(inst.logo_url);
-      const logoWidth = (imgProps.width / imgProps.height) * logoTargetHeight;
-      const logoY = (headerHeight - logoTargetHeight) / 2;
-      doc.addImage(inst.logo_url, "PNG", marginLeft, logoY, logoWidth, logoTargetHeight);
+      let logoWidth = (imgProps.width / imgProps.height) * logoHeight;
+      if (maxWidth && logoWidth > maxWidth) {
+        logoWidth = maxWidth;
+        logoHeight = (imgProps.height / imgProps.width) * logoWidth;
+      }
+      const logoY = (headerHeight - logoHeight) / 2;
+      doc.addImage(
+        inst.logo_url,
+        "PNG",
+        marginLeft,
+        logoY,
+        logoWidth,
+        logoHeight,
+      );
       return logoWidth;
     } catch {
       return 0;
@@ -188,23 +305,14 @@ export const PDFService = {
     }
 
     // --- Header ---
-    doc.setFillColor(196, 30, 58); // var(--primary)
-    doc.rect(0, 0, pageWidth, 35, "F");
-
-    // Logo (se houver) com proporção preservada
-    const logoWidth = this._renderLogo(doc, inst, marginLeft, 35);
-
-    const textX = inst.logo_url ? marginLeft + logoWidth + 5 : marginLeft;
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(16);
-    doc.setFont("helvetica", "bold");
-    doc.text("COLÉGIO SANTA MÔNICA", textX, 15);
-
-    doc.setFontSize(9);
-    doc.setFont("helvetica", "normal");
-    doc.text("Limoeiro/PE - CNPJ: 70.077.433/0001-20", textX, 21);
-    doc.text(ESCOLA_ENDERECO, textX, 26);
-    doc.text(ESCOLA_CONTATO, textX, 31);
+    this._renderInstitutionalBanner(doc, inst, pageWidth, {
+      title: "COLÉGIO SANTA MÔNICA",
+      lines: [
+        "Limoeiro/PE - CNPJ: 70.077.433/0001-20",
+        ESCOLA_ENDERECO,
+        ESCOLA_CONTATO,
+      ],
+    });
 
     // --- Title ---
     doc.setTextColor(196, 30, 58);
@@ -389,24 +497,14 @@ export const PDFService = {
     }
 
     // --- Header ---
-    doc.setFillColor(196, 30, 58);
-    doc.rect(0, 0, pageWidth, 35, "F");
-
-    // Logo (se houver) com proporção preservada
-    const logoWidth = this._renderLogo(doc, inst, marginLeft, 35);
-
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(16);
-    doc.setFont("helvetica", "bold");
-    doc.text("COLÉGIO SANTA MÔNICA", pageWidth / 2, 15, { align: "center" });
-
-    doc.setFontSize(9);
-    doc.setFont("helvetica", "normal");
-    doc.text("Limoeiro/PE - CNPJ: 70.077.433/0001-20", pageWidth / 2, 21, {
-      align: "center",
+    this._renderInstitutionalBanner(doc, inst, pageWidth, {
+      title: "COLÉGIO SANTA MÔNICA",
+      lines: [
+        "Limoeiro/PE - CNPJ: 70.077.433/0001-20",
+        ESCOLA_ENDERECO,
+        ESCOLA_CONTATO,
+      ],
     });
-    doc.text(ESCOLA_ENDERECO, pageWidth / 2, 26, { align: "center" });
-    doc.text(ESCOLA_CONTATO, pageWidth / 2, 31, { align: "center" });
 
     // --- Title ---
     doc.setTextColor(196, 30, 58);
@@ -490,24 +588,14 @@ export const PDFService = {
     }
 
     // --- Header ---
-    doc.setFillColor(196, 30, 58);
-    doc.rect(0, 0, pageWidth, 35, "F");
-
-    // Logo (se houver) com proporção preservada
-    const logoWidth = this._renderLogo(doc, inst, marginLeft, 35);
-
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(16);
-    doc.setFont("helvetica", "bold");
-    doc.text("COLÉGIO SANTA MÔNICA", pageWidth / 2, 15, { align: "center" });
-
-    doc.setFontSize(9);
-    doc.setFont("helvetica", "normal");
-    doc.text("Limoeiro/PE - CNPJ: 70.077.433/0001-20", pageWidth / 2, 21, {
-      align: "center",
+    this._renderInstitutionalBanner(doc, inst, pageWidth, {
+      title: "COLÉGIO SANTA MÔNICA",
+      lines: [
+        "Limoeiro/PE - CNPJ: 70.077.433/0001-20",
+        ESCOLA_ENDERECO,
+        ESCOLA_CONTATO,
+      ],
     });
-    doc.text(ESCOLA_ENDERECO, pageWidth / 2, 26, { align: "center" });
-    doc.text(ESCOLA_CONTATO, pageWidth / 2, 31, { align: "center" });
 
     // --- Title ---
     doc.setTextColor(196, 30, 58);
@@ -591,23 +679,13 @@ export const PDFService = {
     }
 
     // --- Header ---
-    doc.setFillColor(196, 30, 58);
-    doc.rect(0, 0, pageWidth, 35, "F");
-
-    // Logo (se houver) com proporção preservada
-    const logoWidth = this._renderLogo(doc, inst, marginLeft, 35);
-
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(16);
-    doc.setFont("helvetica", "bold");
-    doc.text("COLÉGIO SANTA MÔNICA", pageWidth / 2, 15, { align: "center" });
-
-    doc.setFontSize(9);
-    doc.setFont("helvetica", "normal");
-    doc.text("Limoeiro/PE - CNPJ: 70.077.433/0001-20", pageWidth / 2, 21, {
-      align: "center",
+    this._renderInstitutionalBanner(doc, inst, pageWidth, {
+      title: "COLÉGIO SANTA MÔNICA",
+      lines: [
+        "Limoeiro/PE - CNPJ: 70.077.433/0001-20",
+        ESCOLA_ENDERECO,
+      ],
     });
-    doc.text(ESCOLA_ENDERECO, pageWidth / 2, 26, { align: "center" });
 
     // --- Title ---
     doc.setTextColor(196, 30, 58);
@@ -781,22 +859,15 @@ export const PDFService = {
     }
 
     // --- Header ---
-    doc.setFillColor(196, 30, 58); // Vermelho Institucional
-    doc.rect(0, 0, pageWidth, 40, "F");
-
-    // Logo (se houver) com proporção preservada
-    const logoWidth = this._renderLogo(doc, inst, marginLeft, 40);
-
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(22);
-    doc.setFont("helvetica", "bold");
-    doc.text("COLÉGIO SANTA MÔNICA", pageWidth / 2, 18, { align: "center" });
-
-    doc.setFontSize(10);
-    doc.setFont("helvetica", "normal");
-    doc.text("DEPARTAMENTO FINANCEIRO", pageWidth / 2, 26, { align: "center" });
-    doc.text(`Limoeiro/PE - ${ESCOLA_TELEFONE}`, pageWidth / 2, 32, {
-      align: "center",
+    this._renderInstitutionalBanner(doc, inst, pageWidth, {
+      headerHeight: 40,
+      title: "COLÉGIO SANTA MÔNICA",
+      titleFontSize: 18,
+      subtitleFontSize: 9.5,
+      lines: [
+        "DEPARTAMENTO FINANCEIRO",
+        `Limoeiro/PE - ${ESCOLA_TELEFONE}`,
+      ],
     });
 
     // --- Title ---
@@ -938,21 +1009,13 @@ export const PDFService = {
     const contentWidth = pageWidth - marginLeft - marginRight
 
     // Header vermelho
-    doc.setFillColor(196, 30, 58)
-    doc.rect(0, 0, pageWidth, 35, 'F')
-
-    // Logo (se houver) com proporção preservada
-    const logoWidth = this._renderLogo(doc, inst, marginLeft, 35)
-
-    doc.setTextColor(255, 255, 255)
-    doc.setFontSize(16)
-    doc.setFont('helvetica', 'bold')
-    doc.text('COLÉGIO SANTA MÔNICA', pageWidth / 2, 15, { align: 'center' })
-
-    doc.setFontSize(9)
-    doc.setFont('helvetica', 'normal')
-    doc.text('Limoeiro/PE - CNPJ: 70.077.433/0001-20', pageWidth / 2, 21, { align: 'center' })
-    doc.text(ESCOLA_TELEFONE, pageWidth / 2, 26, { align: 'center' })
+    this._renderInstitutionalBanner(doc, inst, pageWidth, {
+      title: 'COLÉGIO SANTA MÔNICA',
+      lines: [
+        'Limoeiro/PE - CNPJ: 70.077.433/0001-20',
+        ESCOLA_TELEFONE,
+      ],
+    })
 
     let y = 45
 
@@ -1246,20 +1309,14 @@ export const PDFService = {
     const marginRight = 15
 
     // Cabeçalho institucional
-    doc.setFillColor(196, 30, 58)
-    doc.rect(0, 0, pageWidth, 35, 'F')
-    const logoWidth = this._renderLogo(doc, inst, marginLeft, 35)
-    const textX = inst.logo_url ? marginLeft + logoWidth + 5 : marginLeft
-    doc.setTextColor(255, 255, 255)
-    doc.setFontSize(16)
-    doc.setFont('helvetica', 'bold')
-    doc.text((inst.nome || 'COLÉGIO SANTA MÔNICA').toUpperCase(), textX, 15)
-    doc.setFontSize(9)
-    doc.setFont('helvetica', 'normal')
-    if (inst.cnpj) doc.text(`CNPJ: ${inst.cnpj}`, textX, 21)
-    if (inst.endereco) doc.text(inst.endereco, textX, 26)
-    const contato = [inst.telefone, inst.email].filter(Boolean).join(' | ')
-    if (contato) doc.text(contato, textX, 31)
+    this._renderInstitutionalBanner(doc, inst, pageWidth, {
+      title: (inst.nome || 'COLÉGIO SANTA MÔNICA').toUpperCase(),
+      lines: [
+        inst.cnpj ? `CNPJ: ${inst.cnpj}` : '',
+        inst.endereco || '',
+        [inst.telefone, inst.email].filter(Boolean).join(' | '),
+      ],
+    })
 
     // Título
     doc.setTextColor(196, 30, 58)

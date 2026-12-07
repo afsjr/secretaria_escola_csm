@@ -219,6 +219,62 @@ const key = `${normalizedName}-${normalizedModulo}`
 
 ---
 
+---
+
+### RB17: Média Parcial Dinâmica e Fonte Única de Cálculo 🟢 CONFIRMADO
+
+**Evidência:** `src/lib/grades-utils.ts` (`calcularMediaParcial`, `calcularNotaFinal`, `arredondarNota`, `calcularStatusAluno`)
+- A média parcial considera apenas as avaliações efetivamente lançadas (`valor > 0`), permitindo de 1 a 3 notas sem subestimar a média por divisão fixa por 3.
+- Arredondamento ocorre na borda (`0.5` em `0.5`: `X.1–X.4 → X.5`, `X.6–X.9 → (X+1).0`).
+- Views, PDFs e alertas consomem o mesmo módulo `grades-utils.ts`.
+
+---
+
+### RB18: Cálculo Unificado de Frequência 🟢 CONFIRMADO
+
+**Evidência:** `src/lib/grades-utils.ts:calcularPercentualFrequencia`
+- Fórmula unificada com a Ata: `Math.max(0, Math.min(100, Math.round(100 - (faltas * 100) / cargaHoraria)))`.
+- Se `cargaHoraria <= 0` ou ausente, retorna `100%`.
+
+---
+
+### RB19: Ata de Resultados Finais e Derivação de Situação 🟢 CONFIRMADO
+
+**Evidência:** `src/lib/academic-service.ts` (`getDadosAtaTurma`, `_derivarSituacaoFinal`), `src/lib/pdf-service.ts:generateAtaResultadosPDF`
+- A Ata consolida componentes curriculares e estágio por aluno da turma, ordenados e com situação final derivada a partir do status de matrícula (`ativo`, `concluido`, `trancado`, `evadido`) e dos resultados lançados.
+
+---
+
+### RB20: Prevenção e Auditoria de CPF Duplicado 🟢 CONFIRMADO
+
+**Evidência:** `src/lib/cpf-service.ts` (`cpfJaExiste`, `listarInconsistenciasCPF`), `src/lib/person-groups.ts` (`agruparPorPessoa`)
+- Antes de concluir cadastro/edição, verifica duplicidade de CPF via RPC `cpf_ja_existe` (compatível com autocadastro sob RLS) com fallback para consulta direta em `perfis`.
+- Agrupamento por pessoa sinaliza `cpfConflitante` quando múltiplos perfis homônimos possuem CPFs distintos.
+
+---
+
+### RB21: Vínculo Professor-Disciplina com Preservação de Histórico 🟢 CONFIRMADO
+
+**Evidência:** `src/lib/course-service.ts` (`vincularProfessorDisciplina`, `desvincularProfessorDisciplina`, `ofertaPossuiHistorico`)
+- Permite vincular/desvincular docente em oferta de turma preservando histórico de aulas/notas já registradas.
+
+---
+
+### RB22: Indicadores Pedagógicos de Turma 🟢 CONFIRMADO
+
+**Evidência:** `src/lib/academic-service.ts:getIndicadoresPedagogicosTurma`, `src/views/gestao-turmas-indicadores.ts`
+- Consolida métricas pedagógicas da turma (aprovação, médias, frequência e pendências) em aba dedicada na Gestão de Turmas.
+
+---
+
+### RB23: Multi-Vínculo de Turmas e Filtro de Status em Gerenciar Alunos 🟢 CONFIRMADO
+
+**Evidência:** `src/lib/academic-service.ts:getVinculosTurmasPorAlunos`, `src/lib/alunos-turmas-utils.ts`, `src/components/Tabs/GerenciarAlunosTab.ts`
+- Exibe todas as turmas vinculadas ao aluno ordenadas por modalidade (`tecnico` antes de `formacao`), status (`ativo` → `concluido` → `trancado` → `evadido`) e nome da turma.
+- Filtro de matrícula suporta: `ativo`, `todas`, `concluido`, `trancado`, `evadido` e `sem_turma_ativa`.
+
+---
+
 ## Regras de Domínio por Tipo de Entidade
 
 ### Aluno (`perfis.perfil = 'aluno'`)

@@ -65,14 +65,16 @@ Então oferta criada com os três vínculos
 | getMatrizCurricular | Must | Exibição de grade curricular |
 | criarOfertaDisciplina | Must | Funcionalidade central |
 | createCurso, desativar/reativar | Should | CRUD completo |
+| vincular/desvincular professor | Should | Vínculo docente-disciplina preservando histórico (`ofertaPossuiHistorico`) |
 
 ## Rastreabilidade de Código
 
 | Arquivo | Função / Classe | Cobertura |
 |---------|-----------------|-----------|
 | `src/lib/course-service.ts` | `getCursos`, `getCursosAtivos` | 🟢 |
-| `src/lib/course-service.ts` | `createCurso`, `desativarCurso`, `reativarCurso` | 🟢 |
+| `src/lib/course-service.ts` | `createCurso`, `updateCurso`, `desativarCurso`, `reativarCurso` | 🟢 |
 | `src/lib/course-service.ts` | `getMatrizCurricular`, `addDisciplinaAoCatalogo` | 🟢 |
 | `src/lib/course-service.ts` | `getTurmasDoCurso`, `getOfertasDaTurma` | 🟢 |
 | `src/lib/course-service.ts` | `criarOfertaDisciplina`, `atribuirProfessorAEstrutura` | 🟢 |
+| `src/lib/course-service.ts` | `vincularProfessorDisciplina`, `desvincularProfessorDisciplina`, `ofertaPossuiHistorico` | 🟢 |
 | `src/lib/course-service.ts` | `removerOfertaDisciplina` | 🟢 |

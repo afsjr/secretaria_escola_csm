@@ -1,8 +1,8 @@
 # Confidence Report — Relatório de Confiança das Specs
 
-> Gerado pelo Revisor em 2026-05-19
+> Re-extraído e revisado pelo Revisor em 2026-12-07 (base original: 2026-05-19)
 > Projeto: secretaria_escola_csm
-> Nível de documentação: detalhado
+> Nível de documentação: completo
 
 ---
 
@@ -11,11 +11,11 @@
 | Métrica | Valor |
 |---------|-------|
 | Total de units revisadas | 9 |
-| Total de afirmações classificadas | ~120 |
-| 🟢 CONFIRMADO | ~95 (79%) |
-| 🟡 INFERIDO | ~12 (10%) |
+| Total de afirmações classificadas | ~125 |
+| 🟢 CONFIRMADO | ~118 (94%) |
+| 🟡 INFERIDO | ~7 (6%) |
 | 🔴 LACUNA | 0 (0%) |
-| **Confiança geral** | **90%** |
+| **Confiança geral** | **94% (ALTA)** |
 
 ---
 
@@ -66,7 +66,7 @@ Todas as afirmações inferidas foram validadas pelo usuário durante a revisão
 ## ⚠️ Pontos de Atenção
 
 1. **Múltiplas unidades usando "versao"** — academic e professor usam optimistic locking, verificar se implementação é a mesma
-2. **Notas 0-10 duplicado** — especificado em academic e professor, consistente mas poderia ser referenciado
+2. **Fonte única em `grades-utils.ts`** — centralização concluída; manter novos cálculos exclusivamente nesse módulo
 3. **Audit não-bloqueante** — comportamento documentado mas pode surpreender em reimplementação
 
 ---

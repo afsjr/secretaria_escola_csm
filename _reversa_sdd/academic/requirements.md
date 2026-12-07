@@ -73,7 +73,9 @@ Então nota_estagio atualizada ou criada com versão
 | Matricular Aluno | Must | Caminho crítico da secretaria |
 | getDisciplinasDaTurma | Must | Exibição de notas |
 | getNotasCompletasTurma | Must | Lançamento de notas |
-| upsertNotaEstagio | Should | Funcionalidade específica |
+| upsertNotaEstagio | Should | Lançamento individual e em lote com parecer de estágio |
+| getDadosAtaTurma | Must | Ata de Resultados Finais com derivação de situação |
+| getIndicadoresPedagogicosTurma | Should | Aba de indicadores pedagógicos em Gestão de Turmas |
 | deleteTurma | Should | Com verificação de integridade |
 
 ## Rastreabilidade de Código
@@ -81,8 +83,10 @@ Então nota_estagio atualizada ou criada com versão
 | Arquivo | Função / Classe | Cobertura |
 |---------|-----------------|-----------|
 | `src/lib/academic-service.ts` | `getTurmas`, `createTurma`, `updateTurma`, `deleteTurma` | 🟢 |
-| `src/lib/academic-service.ts` | `matricularAluno`, `getAlunosDaTurma` | 🟢 |
+| `src/lib/academic-service.ts` | `matricularAluno`, `getAlunosDaTurma`, `getVinculosTurmasPorAlunos` | 🟢 |
 | `src/lib/academic-service.ts` | `getDisciplinasDaTurma` | 🟢 |
 | `src/lib/academic-service.ts` | `getNotasCompletasTurma`, `getBoletim` | 🟢 |
-| `src/lib/academic-service.ts` | `upsertNotaEstagio` | 🟢 |
-| `src/lib/grades-utils.ts` | Utilitários de notas | 🟡 |
+| `src/lib/academic-service.ts` | `upsertNotaEstagio`, `upsertNotaEstagioLote` | 🟢 |
+| `src/lib/academic-service.ts` | `getDadosAtaTurma`, `getIndicadoresPedagogicosTurma` | 🟢 |
+| `src/lib/grades-utils.ts` | `calcularMediaParcial`, `calcularNotaFinal`, `arredondarNota`, `calcularStatusAluno`, `calcularPercentualFrequencia`, `disciplinaTemEstagio` | 🟢 |
+| `src/views/gestao-turmas-indicadores.ts` | `renderIndicadoresTurma`, `renderErroIndicadores` | 🟢 |

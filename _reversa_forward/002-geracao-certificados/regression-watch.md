@@ -17,6 +17,14 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-07 12:30
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | Validação de conclusão mantida em `certificate-service.ts:validateConclusao` e `documents/requirements.md#RF-06` |
+| W002 | 🟢 verde | Geração de hash SHA-256 preservada em `certificate-service.ts:generateHash` e `documents/requirements.md#RF-07` |
+| W003 | 🟢 verde | Bucket `certificados-imagens` restrito a `master_admin` em `documents/requirements.md#RF-08` |
+
 ### Re-extração 2026-09-06 15:28
 
 | ID | Veredito | Observação |

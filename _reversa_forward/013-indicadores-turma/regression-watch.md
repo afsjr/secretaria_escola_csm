@@ -26,6 +26,17 @@ Regras originalmente 🟡, sem peso de regressão:
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-07 12:30
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | Ata e indicadores consomem `grades-utils.ts` e `academic-service.ts` (`domain.md#RB18`, `#RB19`, `#RB22`) |
+| W002 | 🟢 verde | Aba de indicadores exibida apenas para cursos técnicos (`!formacao`) em `gestao-turmas.ts` |
+| W003 | 🟢 verde | `getIndicadoresPedagogicosTurma` permanece estritamente somente leitura |
+| W004 | 🟢 verde | Média usa `grades-utils.ts`, ignorando disciplinas sem nota > 0 e estágio AP/REP |
+| W005 | 🟢 verde | Presença usa `boletim.faltas` e `carga_horaria` via `calcularPercentualFrequencia` (0–100) |
+| W006 | 🟢 verde | Consultas em lote preservadas em `getIndicadoresPedagogicosTurma` |
+
 <!-- Preenchido pelo agente reverso ao rodar /reversa novamente. -->
 
 ## Arquivadas

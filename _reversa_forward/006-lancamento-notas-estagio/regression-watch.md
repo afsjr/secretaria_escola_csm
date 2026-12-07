@@ -14,6 +14,15 @@
 
 ## 2. Histórico de re-extrações
 
+### Re-extração 2026-12-07 12:30
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | `upsertNotaEstagio` e `upsertNotaEstagioLote` preservados em `academic-service.ts` e `academic/requirements.md` |
+| W002 | 🟢 verde | Professor restrito a notas regulares (N1, N2, N3, Rec) em `professor/requirements.md` |
+| W003 | 🟢 verde | Aluno visualiza nota de estágio no boletim em `student/requirements.md#RF-15` |
+| W004 | 🟢 verde | Aluno com `bloqueio_financeiro = true` aceita gravação de notas |
+
 > Nenhuma re-extração executada após a entrega desta feature.
 
 ## 3. Observações

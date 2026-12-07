@@ -14,6 +14,10 @@ Nenhum item — a feature não altera regras de negócio, apenas adiciona UI. N�
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-07 12:30
+
+- 0 watch items na tabela principal; `src/lib/password-toggle.ts` confirmado em `auth/requirements.md` e `code-analysis.md`.
+
 Nenhuma re-extração executada ainda.
 
 ## Arquivadas

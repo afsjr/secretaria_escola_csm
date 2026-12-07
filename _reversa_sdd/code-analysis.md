@@ -1,7 +1,7 @@
 # Análise de Código — secretary_escola_csm
 
-> Gerado pelo Archaeologist em 2026-05-19
-> Nível de documentação: detalhado
+> Re-extraído pelo Archaeologist em 2026-12-07 (base original: 2026-05-19, atualizado em 2026-09-06 e 2026-12-07)
+> Nível de documentação: completo
 > Confidence: 🟢 ALTA para 8/9 módulos, 🟡 MÉDIA para financeiro
 
 ---
@@ -439,15 +439,32 @@ Arquivo: `src/lib/rate-limiter.ts`
 
 ---
 
+## 🔄 Evoluções Consolidadas na Re-extração (2026-09-06 → 2026-12-07)
+
+1. **Auth (`src/lib/password-toggle.ts`)**: `addPasswordToggle(input)` adiciona botão acessível (`aria-label`) para alternar visibilidade de senha em login, signup, reset e troca forçada de senha.
+2. **Admin (`supabase/functions/admin-reset-password/index.ts`, `src/lib/admin-service.ts`, `src/lib/person-groups.ts`)**: Edge Function `admin-reset-password` inclui `master_admin` na lista de perfis autorizados (`["admin", "master_admin", "secretaria", "coordenacao"]`); `admin-service` suporta reset em lote (`resetUserPasswords`); `agruparPorPessoa` consolida múltiplos perfis por nome normalizado/email e sinaliza `cpfConflitante`.
+3. **Academic (`src/lib/grades-utils.ts`, `src/lib/academic-service.ts`, `src/views/gestao-turmas-indicadores.ts`)**:
+   - Fonte única de cálculo em `grades-utils.ts`: `calcularMediaParcial` divide apenas pelas notas lançadas (`> 0`), `calcularPercentualFrequencia` aplica `Math.round(100 - (faltas * 100) / cargaHoraria)` limitado a `[0, 100]`, e `disciplinaTemEstagio` + `arredondarNota` (múltiplos de `0.5`).
+   - Lançamento de nota/parecer de estágio (`upsertNotaEstagio`, `upsertNotaEstagioLote`) e `NotasEstagioTab.ts`.
+   - Ata de Resultados Finais (`getDadosAtaTurma`, `_extrairAnoLetivo`, `_montarComponenteResultado`, `_derivarSituacaoFinal`).
+   - Indicadores Pedagógicos de Turma (`getIndicadoresPedagogicosTurma` + `renderIndicadoresTurma`).
+4. **Professor (`src/views/professor-turmas*.ts`)**: Estado global em `window` substituído por `NotasContexto` (`Map<string, Record<string, NotaExistente>>`) tipado e escopado por renderização; busca de alunos por turma (`MatriculasTurmaResultado`) compartilhada entre lançamento de notas e frequência para eliminar consultas duplicadas.
+5. **Course (`src/lib/course-service.ts`)**: `vincularProfessorDisciplina`, `desvincularProfessorDisciplina` e `ofertaPossuiHistorico` para gerenciar vínculos docente-disciplina sem perder histórico.
+6. **Student (`src/lib/cpf-service.ts`, `src/lib/alunos-turmas-utils.ts`, `src/components/Tabs/GerenciarAlunosTab.ts`)**: Validação de CPF duplicado via `CpfService.cpfJaExiste` (RPC `cpf_ja_existe` com fallback direto) e `listarInconsistenciasCPF`; exibição de vínculos de turmas ordenados (`ordenarVinculosTurma`) com filtro de status de matrícula (`FILTRO_STATUS_MATRICULA_OPCOES`).
+7. **Documents (`src/lib/instituicao-service.ts`, `src/lib/pdf-service.ts`)**: `InstituicaoService` gerencia logo e cabeçalho institucional (`getPDFHeader`, endereço atualizado do colégio); `PDFService` gera Ata de Resultados Finais (`generateAtaResultadosPDF`), declaração de matrícula atualizada e posicionamento/alinhamento corrigidos nos cabeçalhos.
+8. **Design System e Produto (`PRODUCT.md`, `DESIGN.md`, `src/styles/main.css`)**: Polish global de superfícies, contraste sobre ouro, correção de logout mobile e refinamento do shell do dashboard.
+
+---
+
 ## 📊 Métricas
 
 | Métrica | Valor |
 |---------|-------|
 | Total Módulos | 9 |
-| Total LOC (serviços) | ~2256 |
+| Total Arquivos (`src/`) | 129 (30.469 LOC) |
+| Suítes de Teste (`*.test.ts`) | 34 |
 | Complexidade Alta | admin, academic, professor |
-| Complexidade Média | auth, course, student, financeiro, audit |
-| Complexidade Baixa | documents |
+| Complexidade Média | auth, course, student, financeiro, audit, documents |
 
 ---
 

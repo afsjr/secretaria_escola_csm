@@ -7,6 +7,7 @@
 ## Vigência
 
 Vigente desde 2026-11-28.
+Superado pela re-extração de 2026-12-07.
 
 ## Resumo da entrega
 

@@ -30,6 +30,7 @@ Permite que alunos solicitem documentos (declarações, histórico, etc.) e que 
 | RF-07 | Código de Autenticidade | Must | Hash SHA-256 único impresso no verso do certificado para validação pública |
 | RF-08 | Gestão de Modelos e Assinaturas | Should | Upload e exclusão de logos e assinaturas no bucket 'certificados-imagens' (master_admin) |
 | RF-09 | Central de Notificações no Header | Must | Dropdown com badge de contagem de solicitações pendentes para secretaria e aluno |
+| RF-10 | Ata de Resultados Finais e Cabeçalho Institucional | Must | `generateAtaResultadosPDF`, logo dinâmica via `InstituicaoService.getPDFHeader`, endereço e declaração de matrícula atualizados |
 
 ## Rastreabilidade
 
@@ -37,5 +38,7 @@ Permite que alunos solicitem documentos (declarações, histórico, etc.) e que 
 |---------|---------------------|-----------|
 | `src/lib/documents-service.ts` | createRequest, getMyRequests, getAllOpenRequests, updateStatus, getPendingByUser | 🟢 |
 | `src/lib/certificate-service.ts` | validateConclusao, generateHash, gerarCertificadoPDF, uploadLogo | 🟢 |
+| `src/lib/instituicao-service.ts` | getInstituicao, saveInstituicao, uploadLogo, getPDFHeader | 🟢 |
+| `src/lib/pdf-service.ts` | generateBoletimPDF, generateDeclaracaoPDF, generateHistoricoPDF, generateAtaResultadosPDF | 🟢 |
 | `src/components/NotificationDropdown.ts` | NotificationDropdown (badge + listagem rápida) | 🟢 |
 | `src/components/Tabs/GerenciarCertificadosTab.ts` | GerenciarCertificadosTab (emissão individual/lote) | 🟢 |

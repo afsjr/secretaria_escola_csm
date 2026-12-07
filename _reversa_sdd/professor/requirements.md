@@ -69,6 +69,7 @@ Então aula criada e log de auditoria gerado
 | getNotasDaDisciplina | Must | Exibição de notas para lançamento |
 | vincularProfessorAOferta | Should | Funcionalidade da secretaria |
 | salvarNotasEmLote | Could | Otimização, não essencial |
+| Contexto tipado & cache de turma | Should | `NotasContexto` (`Map`) e reutilização de `MatriculasTurmaResultado` entre notas e frequência |
 
 ## Rastreabilidade de Código
 
@@ -77,6 +78,9 @@ Então aula criada e log de auditoria gerado
 | `src/lib/professor-service.ts` | `getDisciplinasDoProfessor` | 🟢 |
 | `src/lib/professor-service.ts` | `getNotasDaDisciplina` | 🟢 |
 | `src/lib/professor-service.ts` | `salvarNota`, `salvarNotasEmLote` | 🟢 |
-| `src/lib/professor-service.ts` | `registrarAula` | 🟢 |
+| `src/lib/professor-service.ts` | `registrarAula`, `salvarFrequencia` | 🟢 |
 | `src/lib/professor-service.ts` | `getAulasDaOferta`, `getAulasDoProfessor` | 🟢 |
+| `src/views/professor-turmas-types.ts` | `NotasContexto`, `MatriculasTurmaResultado` | 🟢 |
+| `src/views/professor-turmas-notas.ts` | Lançamento e cálculo via `grades-utils.ts` | 🟢 |
+| `src/views/professor-turmas-frequencia.ts` | Frequência compartilhando busca de alunos | 🟢 |
 | `src/lib/concurrency-control.ts` | `updateWithLock` | 🟢 |

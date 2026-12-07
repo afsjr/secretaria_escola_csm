@@ -15,6 +15,16 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-07 12:30
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | `calcularMediaParcial` em `src/lib/grades-utils.ts` e `_reversa_sdd/domain.md#RB17` divide apenas por notas > 0 |
+| W002 | 🟢 verde | `calcularMediaParcial(0, 0, 0)` retorna `0` |
+| W003 | 🟢 verde | `_calcularMediaTeoria` em `pdf-service.ts` delega para `calcularMediaParcial` |
+| W004 | 🟢 verde | `professor-turmas-notas.ts` consome `calcularMediaParcial` de `grades-utils.ts` |
+| W005 | 🟢 verde | Alerta de ausência de avaliação preservado em `professor-turmas-notas.ts` |
+
 | Data | Extrator | Itens verificados | Observação |
 |------|----------|-------------------|------------|
 | (nenhuma re-extração ainda) | | | |

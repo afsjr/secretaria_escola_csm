@@ -65,14 +65,17 @@ Então campos são removidos antes do update
 | resetUserPassword | Must | Recuperação de acesso essencial |
 | listAlunos/getAlunoById | Should | Query comum em dashboard |
 | updateAluno | Should | Atualização dados alunos |
+| Agrupamento por Pessoa | Should | Consolidar perfis homônimos sem duplicar e sinalizar CPF conflitante |
 
 ## Rastreabilidade de Código
 
 | Arquivo | Função / Classe | Cobertura |
 |---------|-----------------|-----------|
 | `src/lib/admin-service.ts` | `createUserByAdmin` | 🟢 |
-| `src/lib/admin-service.ts` | `resetUserPassword` | 🟢 |
+| `src/lib/admin-service.ts` | `resetUserPassword`, `resetUserPasswords` | 🟢 |
 | `src/lib/admin-service.ts` | `matricularAluno` | 🟢 |
 | `src/lib/admin-service.ts` | `listAlunos`, `getAlunoById` | 🟢 |
 | `src/lib/admin-service.ts` | `updateAluno` | 🟢 |
+| `src/lib/person-groups.ts` | `agruparPorPessoa`, `normalizarNomeIdentidade` | 🟢 |
 | `src/lib/audit-service.ts` | `AuditService.log` | 🟢 |
+| `supabase/functions/admin-reset-password/index.ts` | Edge Function (`admin`, `master_admin`, `secretaria`, `coordenacao`) | 🟢 |

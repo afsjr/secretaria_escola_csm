@@ -13,6 +13,14 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-07 12:30
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | Interface `Boletim` preservada em `src/types/domain.ts` |
+| W002 | 🟢 verde | Rota `#/dashboard/aluno/notas` com guard `_isAluno` preservada em `src/views/dashboard.ts` e `student/requirements.md#RF-15` |
+| W003 | 🟢 verde | Link "Minhas Notas" condicionado a `_isAluno` preservado no sidebar |
+
 ### Re-extração 2026-09-06 15:28
 
 | ID | Veredito | Observação |

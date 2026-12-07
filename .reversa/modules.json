@@ -3,10 +3,9 @@
     "name": "secretaria_escola_csm",
     "type": "SPA (Vanilla TypeScript + Vite)",
     "language": "TypeScript, CSS",
-    "totalFiles": 91,
-    "totalLOC": 21257,
-    "totalNonEmpty": 18512,
-    "generatedAt": "2026-09-06"
+    "totalFiles": 129,
+    "totalLOC": 30469,
+    "generatedAt": "2026-12-07"
   },
   "modules": [
     {

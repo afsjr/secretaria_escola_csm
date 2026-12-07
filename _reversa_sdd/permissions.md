@@ -1,6 +1,6 @@
 # Matriz de Permissões — secretary_escola_csm
 
-> Gerado pelo Detective em 2026-05-19
+> Re-extraído pelo Detective em 2026-12-07 (base original: 2026-05-19)
 
 ---
 
@@ -70,7 +70,8 @@
 
 | Restrição | Evidência |
 |-----------|-----------|
-| Admin não pode escalar privilégios | `admin-service.ts:304-308` (remove perfil, email, id) |
+| Admin não pode escalar privilégios | `admin-service.ts` (remove perfil, email, id) |
+| Edge Function `admin-reset-password` | `supabase/functions/admin-reset-password/index.ts:85` — autoriza `["admin", "master_admin", "secretaria", "coordenacao"]` |
 | Sessão 30min | `session.ts:6` |
 | Recovery ignora timeout | Verificação de hash recovery |
 

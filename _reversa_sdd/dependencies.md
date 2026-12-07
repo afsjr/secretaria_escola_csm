@@ -1,6 +1,6 @@
 # Dependências — secretaria_escola_csm
 
-> Gerado pelo Scout em 2026-05-19
+> Re-extraído pelo Scout em 2026-12-07 (base original: 2026-05-19)
 
 ---
 

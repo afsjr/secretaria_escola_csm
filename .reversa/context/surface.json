@@ -1,8 +1,10 @@
 {
-  "generated_at": "2026-09-06T14:57:00Z",
+  "generated_at": "2026-12-07T12:12:00-03:00",
   "project_root": "secretaria_escola_csm",
   "languages": [
-    { "name": "TypeScript", "extensions": [".ts"], "file_count": 102 }
+    { "name": "TypeScript", "extensions": [".ts"], "file_count": 131 },
+    { "name": "SQL", "extensions": [".sql"], "file_count": 14 },
+    { "name": "CSS", "extensions": [".css"], "file_count": 1 }
   ],
   "primary_language": "TypeScript",
   "frameworks": [
@@ -11,6 +13,7 @@
     { "name": "Supabase", "version": "2.101.0", "source": "package.json" },
     { "name": "Zod", "version": "4.3.6", "source": "package.json" },
     { "name": "jsPDF", "version": "4.2.1", "source": "package.json" },
+    { "name": "jspdf-autotable", "version": "5.0.7", "source": "package.json" },
     { "name": "xlsx", "version": "0.18.5", "source": "package.json" }
   ],
   "package_manager": "npm",
@@ -25,9 +28,13 @@
     "tsconfig.json",
     "vite.config.ts",
     "vitest.config.ts",
-    "vercel.json"
+    "vercel.json",
+    ".env.example",
+    "supabase/config.toml"
   ],
   "ci_cd": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/deploy.yml",
     "vercel.json"
   ],
   "docker": {
@@ -37,13 +44,21 @@
   "database_hints": [
     { "path": "supabase/schema.sql", "type": "ddl_file" },
     { "path": "supabase/migration.sql", "type": "migrations" },
+    { "path": "supabase/migration_calendario_pendencia.sql", "type": "migrations" },
+    { "path": "supabase/migration_frequencia_rls.sql", "type": "migrations" },
+    { "path": "supabase/migrations/20260523145009_rls_professor_perfis.sql", "type": "migrations" },
+    { "path": "supabase/migrations/20260523145100_fix_rls_professor_perfis.sql", "type": "migrations" },
     { "path": "supabase/migrations/20260523153000_tipos_curso.sql", "type": "migrations" },
     { "path": "supabase/migrations/20260523220000_certificados.sql", "type": "migrations" },
+    { "path": "supabase/migrations/20260523230000_rls_instituicao_assets.sql", "type": "migrations" },
     { "path": "supabase/rls_fix.sql", "type": "security_policies" },
-    { "path": "supabase/security_hardening_v4.sql", "type": "security_policies" }
+    { "path": "supabase/rls_perfis_fix.sql", "type": "security_policies" },
+    { "path": "supabase/rls_tabelas_mortas.sql", "type": "security_policies" },
+    { "path": "supabase/security_hardening_v4.sql", "type": "security_policies" },
+    { "path": "supabase/recovery_admin.sql", "type": "recovery" }
   ],
   "test_framework": "Vitest",
-  "test_file_count": 19,
+  "test_file_count": 34,
   "modules": [
     "auth",
     "admin",
@@ -55,10 +70,10 @@
     "financeiro",
     "audit"
   ],
-  "total_files": 115,
+  "total_files": 146,
   "organization_suggestion": {
     "granularity": "module",
-    "rationale": "Pastas top-level src/ organizadas por domínio (auth/, lib/, views/, components/). Módulos bem definidos com serviços dedicados.",
+    "rationale": "Pastas top-level src/ organizadas por domínio e serviços dedicados em src/lib/ (*-service.ts), views por perfil e abas modulares.",
     "signals": [
       {
         "type": "top_level_domain_folders",

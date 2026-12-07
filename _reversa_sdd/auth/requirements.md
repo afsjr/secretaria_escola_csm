@@ -64,7 +64,8 @@ Então o timeout é ignorado e fluxo prossegue normalmente
 | Reset Password | Must | Funcionalidade essencial de recuperação |
 | GetUserProfile | Must | Base para dados do usuário em toda app |
 | UpdateUserProfile | Should | Importante mas não bloqueante |
-| GetAllProfiles | Could | Uso administrativo редко |
+| GetAllProfiles | Could | Uso administrativo |
+| Password Toggle | Should | Visibilidade de senha acessível (`aria-label`) em login/signup/reset/troca forçada |
 
 ## Rastreabilidade de Código
 
@@ -75,4 +76,5 @@ Então o timeout é ignorado e fluxo prossegue normalmente
 | `src/auth/session.ts` | `getUserProfile`, `updateUserProfile` | 🟢 |
 | `src/auth/session.ts` | `startSessionTimeout`, `stopSessionTimeout` | 🟢 |
 | `src/auth/signup-handler.ts` | `registerUser` | 🟢 |
+| `src/lib/password-toggle.ts` | `addPasswordToggle` | 🟢 |
 | `src/types/domain.ts` | `UserProfile`, `PerfilCompleto` | 🟢 |

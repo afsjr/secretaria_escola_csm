@@ -12,6 +12,14 @@
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-07 12:30
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | `_derivarSituacaoFinal` em `academic-service.ts` e `_reversa_sdd/domain.md#RB19` preservam derivação em memória |
+| W002 | 🟢 verde | `calcularPercentualFrequencia` em `grades-utils.ts` e `_reversa_sdd/domain.md#RB18` preservam cálculo por `faltas`/`cargaHoraria` |
+| W003 | 🟢 verde | `_extrairAnoLetivo` em `academic-service.ts` extrai token `YYYY` de `periodo` com fallback para ano corrente |
+
 Vazio. Será preenchido pelo agente reverso quando `/reversa` rodar novamente.
 
 ## Arquivadas

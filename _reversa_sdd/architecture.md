@@ -115,11 +115,12 @@ Sistema de Gestão Escolar CSM é uma **SPA (Single Page Application)** com back
 
 ---
 
-## Deploy
+## Deploy e CI/CD
 
-| Ambiente | Plataforma | URL |
-|----------|-------------|-----|
-| Produção | Vercel | Configure no vercel.json |
+| Ambiente / Pipeline | Plataforma | Configuração |
+|---------------------|------------|--------------|
+| Produção (SPA) | Vercel / GitHub Pages | `vercel.json`, `.github/workflows/deploy.yml` |
+| CI (TypeCheck + Vitest) | GitHub Actions | `.github/workflows/ci.yml` (`tsc --noEmit` + `npm test`) |
 
 ---
 
@@ -127,10 +128,10 @@ Sistema de Gestão Escolar CSM é uma **SPA (Single Page Application)** com back
 
 | Item | Severidade | Descrição |
 |------|------------|-----------|
-| Frequência simplificada | 🔴 ALTA | Implementação log-only, sem tabela de presença |
+| Frequência simplificada | 🟡 MÉDIA | Registro baseado em `faltas` consolidadas no boletim e lista de ausentes |
 | Financeiro sem SQL aggregation | 🟡 MÉDIA | Iteração manual em JS, sem views SQL |
-| Rollback registro incompleto | 🟡 MÉDIA | Try-catch sem delete real do usuário auth |
-| Sem testes E2E | 🟡 MÉDIA | Apenas testes unitários (Vitest) |
+| Rollback registro incompleto | 🟡 MÉDIA | Try-catch sem delete real do usuário auth em falha parcial |
+| Sem testes E2E | 🟡 MÉDIA | 34 suítes unitárias/DOM (Vitest + jsdom), sem suíte E2E em browser real |
 
 ---
 

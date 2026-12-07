@@ -5,6 +5,8 @@
     "src/**",
     "scripts/**",
     "supabase/**",
+    "docs/**",
+    "public/**",
     "tests/frequencia/e2e/**",
     "_reversa_refactor/**",
     "AGENTS.md",

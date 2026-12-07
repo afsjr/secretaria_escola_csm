@@ -23,6 +23,16 @@ Regras e pontos originalmente 🟡, sem peso de regressão:
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-07 12:30
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | `alunos-turmas-utils.ts` e `domain.md#RB23` preservam rótulos `"Curso Livre"` / `"Técnico"` e dupla matrícula |
+| W002 | 🟢 verde | `"Sem turma associada"` vs `"Turmas indisponíveis"` preservados em `GerenciarAlunosTab.ts` |
+| W003 | 🟢 verde | `getVinculosTurmasPorAlunos` e listagem permanecem somente leitura |
+| W004 | 🟢 verde | `#filtro-status-matricula` com 6 modos (`FILTRO_STATUS_MATRICULA_OPCOES`) em interseção com busca |
+| W005 | 🟢 verde | Consulta em lote com chunking em `academic-service.ts:getVinculosTurmasPorAlunos` |
+
 <!-- Preenchido pelo agente reverso ao rodar /reversa novamente. -->
 
 ## Arquivadas

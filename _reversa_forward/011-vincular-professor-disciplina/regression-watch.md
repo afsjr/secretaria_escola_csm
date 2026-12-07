@@ -21,6 +21,15 @@ Regras originalmente 🟡/🔴, sem peso de regressão:
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-07 12:30
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | `desvincularProfessorDisciplina` grava `professor_id = null` sem remover a oferta em `course-service.ts` |
+| W002 | 🟢 verde | `vincularProfessorDisciplina` cria oferta quando ausente ou atualiza `professor_id` quando existente |
+| W003 | 🟢 verde | Registro em `audit_log` preservado para `turma_disciplinas` |
+| W004 | 🟢 verde | Notas (`boletim`) e aulas (`aulas`) preservadas após desvínculo (`ofertaPossuiHistorico`) |
+
 <!-- Preenchido pelo agente reverso ao rodar /reversa novamente. -->
 
 ## Arquivadas

@@ -1,6 +1,7 @@
 # Plano de Exploração — secretaria_escola_csm
 
 > Criado pelo Reversa em 2026-05-19
+> Re-extração completa iniciada em 2026-12-07 (modo autônomo)
 > Marque cada tarefa com ✅ quando concluída.
 > Você pode editar este plano antes de iniciar: adicione, remova ou reordene tarefas conforme necessário.
 

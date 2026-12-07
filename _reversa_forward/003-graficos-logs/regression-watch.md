@@ -16,6 +16,14 @@
 
 ## Histórico de Re-extrações
 
+### Re-extração 2026-12-07 12:30
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | Funções de auditoria preservadas em `src/lib/audit-service.ts` |
+| W002 | 🟢 verde | Mapeamento ação→severidade preservado em `audit/requirements.md` e `components/audit/` |
+| W003 | 🟢 verde | Acesso a audit-log e gráficos restrito a `admin` e `master_admin` |
+
 ### Re-extração 2026-09-06 15:28
 
 | ID | Veredito | Observação |

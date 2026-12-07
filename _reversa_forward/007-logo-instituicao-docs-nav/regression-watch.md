@@ -19,6 +19,14 @@ Itens com confidência original 🟡 ou 🔴 — sem peso de regressão:
 
 ## Histórico de re-extrações
 
+### Re-extração 2026-12-07 12:30
+
+| ID | Veredito | Observação |
+|----|----------|------------|
+| W001 | 🟢 verde | Fallback `/logo.png` para data URL mantido em `InstituicaoService.getPDFHeader()` e `documents/requirements.md#RF-10` |
+| W002 | 🟢 verde | Falha de fetch não bloqueia geração de PDF em `instituicao-service.ts` |
+| W003 | 🟢 verde | `_renderLogo()` com proporção real e alinhamento de cabeçalho em `pdf-service.ts` |
+
 <!-- Preenchido pelo agente reverso quando `/reversa` rodar novamente sobre o código atualizado. -->
 
 ## Arquivadas

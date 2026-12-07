@@ -4,7 +4,7 @@
   "user_name": "Adelino",
   "chat_language": "pt-br",
   "doc_language": "Português",
-  "answer_mode": "chat",
+  "answer_mode": "file",
   "doc_level": "completo",
   "output_folder": "_reversa_sdd",
   "forward_folder": "_reversa_forward",
@@ -19,23 +19,53 @@
   "pending": [],
   "checkpoints": {
     "scout": {
-      "completed_at": "2026-09-06T15:09:00-03:00",
-      "files_mapped": 115,
+      "completed_at": "2026-12-07T12:12:00-03:00",
+      "files_mapped": 146,
       "modules_identified": 9,
-      "tests_identified": 19
+      "tests_identified": 34,
+      "files": [
+        "_reversa_sdd/inventory.md",
+        "_reversa_sdd/dependencies.md",
+        ".reversa/context/surface.json"
+      ]
     },
     "archaeologist": {
-      "modules_analyzed": 9,
+      "completed_at": "2026-12-07T12:18:00-03:00",
+      "modules_analyzed": [
+        "auth",
+        "admin",
+        "academic",
+        "professor",
+        "course",
+        "student",
+        "documents",
+        "financeiro",
+        "audit"
+      ],
+      "modules_pending": [],
       "confidence": "high",
       "gaps": [
         "financeiro: iteração manual sem SQL aggregation"
       ]
     },
     "detective": {
-      "rules_identified": 12,
-      "adrs_created": 3,
+      "completed_at": "2026-12-07T12:22:00-03:00",
+      "rules_identified": 23,
+      "adrs_created": 4,
       "state_machines": 5,
-      "confidence": "medium-high"
+      "confidence": "high"
+    },
+    "architect": {
+      "completed_at": "2026-12-07T12:23:00-03:00",
+      "c4_diagrams": 3,
+      "erd_updated": true,
+      "confidence": "high"
+    },
+    "reviewer": {
+      "completed_at": "2026-12-07T12:28:00-03:00",
+      "units_reviewed": 9,
+      "lacunas": 0,
+      "confidence": "high"
     },
     "redator_progress": {
       "current_unit": null,

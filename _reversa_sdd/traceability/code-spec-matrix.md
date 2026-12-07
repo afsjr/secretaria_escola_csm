@@ -67,25 +67,25 @@
 | `src/lib/pdf-service.ts` | n/a | Geração PDF (utilitário) |
 | `src/lib/excel-service.ts` | n/a | Exportação Excel (utilitário) |
 | `src/lib/date-utils.ts` | n/a | Utilitário de datas |
-| `src/lib/instituicao-service.ts` | 🟡 | Dados instituição |
+| `src/lib/instituicao-service.ts` | 🟢 | Dados e logo institucional (PDF header) |
+| `src/lib/cpf-service.ts` | 🟢 | Validação e auditoria de CPF duplicado |
+| `src/lib/person-groups.ts` | 🟢 | Agrupamento de pessoas sem duplicação |
+| `src/lib/alunos-turmas-utils.ts` | 🟢 | Ordenação e filtro de vínculos de turmas |
+| `src/lib/password-toggle.ts` | 🟢 | Toggle acessível de visibilidade de senha |
 
 ---
 
-## Testes
+## Testes (34 suítes Vitest)
 
 | Arquivo | Cobertura | Observação |
 |---------|-----------|------------|
-| `src/lib/admin-service.test.ts` | n/a | Teste legado |
-| `src/lib/professor-service.test.ts` | n/a | Teste legado |
-| `src/lib/student-details-service.test.ts` | n/a | Teste legado |
-| `src/lib/academic-service.test.ts` | n/a | Teste legado |
-| `src/lib/authz.test.ts` | n/a | Teste legado |
-| `src/lib/security.test.ts` | n/a | Teste legado |
-| `src/lib/validation.test.ts` | n/a | Teste legado |
-| `src/lib/concurrency-control.test.ts` | n/a | Teste legado |
-| `src/lib/grades.test.ts` | n/a | Teste legado |
-| `src/views/secretaria.test.ts` | n/a | Teste legado |
-| `src/components/Tabs/GerenciarAlunosTab.test.ts` | n/a | Teste legado |
+| `src/auth/session.test.ts` | n/a | Teste unitário |
+| `src/lib/academic-service.test.ts`, `-estagio.test.ts`, `-indicadores.test.ts`, `-vinculos.test.ts` | n/a | Testes unitários de serviço acadêmico |
+| `src/lib/admin-service.pessoa.test.ts`, `cpf-service.test.ts`, `person-groups.test.ts`, `alunos-turmas-utils.test.ts` | n/a | Testes de cadastro/identidade/vínculos |
+| `src/lib/grades.test.ts`, `course-service.test.ts`, `professor-service.test.ts`, `student-details-service.test.ts` | n/a | Testes unitários de domínio |
+| `src/lib/documents-service.test.ts`, `certificate-service.test.ts`, `instituicao-service.test.ts`, `pdf-service.test.ts` | n/a | Testes de documentos e PDFs |
+| `src/lib/authz.test.ts`, `security.test.ts`, `validation.test.ts`, `concurrency-control.test.ts`, `audit-service.test.ts`, `matricula-utils.test.ts`, `password-toggle.test.ts` | n/a | Testes de segurança, validação e utilitários |
+| `src/views/*.test.ts`, `src/components/Tabs/*.test.ts` | n/a | Testes de UI/DOM (jsdom) |
 
 ---
 
@@ -93,9 +93,8 @@
 
 | Métrica | Valor |
 |---------|-------|
-| Total arquivos .ts | 75 |
-| Arquivos mapeados a spec | 35 |
-| Cobertura efetiva | ~47% |
+| Total arquivos `.ts` (`src/` + Edge Functions) | 131 |
+| Suítes de teste (`*.test.ts`) | 34 |
 | Units com spec completa | 9/9 (100%) |
 
 ---

@@ -40,6 +40,8 @@ Gerencia dados estendidos do aluno: endereço, responsáveis, observações e da
 | RF-16 | Agrupamento por módulo | Should | Disciplinas organizadas visualmente por módulo da matriz curricular |
 | RF-17 | Badges de status | Must | Badge visual para Aprovado, Reprovado e Cursando (pendente) |
 | RF-18 | Somente leitura | Must | Aluno não tem permissão para editar ou alterar notas |
+| RF-19 | Prevenção de CPF duplicado | Must | Valida unicidade via `CpfService.cpfJaExiste` (RPC + fallback) e audita inconsistências |
+| RF-20 | Turmas e filtro de status em Gerenciar Alunos | Should | Exibe vínculos ordenados (`ordenarVinculosTurma`) e filtra por status de matrícula |
 
 ## Rastreabilidade de Código
 
@@ -50,5 +52,7 @@ Gerencia dados estendidos do aluno: endereço, responsáveis, observações e da
 | `src/lib/student-details-service.ts` | `getObservacoes`, `addObservacao`, `updateObservacao`, `deleteObservacao` | 🟢 |
 | `src/lib/student-details-service.ts` | `getAlunoCompleto` | 🟢 |
 | `src/lib/student-details-service.ts` | `updateDadosPessoais`, `isMenorDeIdade` | 🟡 |
+| `src/lib/cpf-service.ts` | `CpfService.cpfJaExiste`, `listarInconsistenciasCPF` | 🟢 |
+| `src/lib/alunos-turmas-utils.ts` | `ordenarVinculosTurma`, `filtrarVinculosParaExibicao`, `FILTRO_STATUS_MATRICULA_OPCOES` | 🟢 |
 | `src/views/aluno-notas.ts` | `AlunoNotasView` (render, grouping, status) | 🟢 |
 | `src/lib/grades-utils.ts` | `calcularMediaParcial`, `calcularNotaFinal` | 🟢 |

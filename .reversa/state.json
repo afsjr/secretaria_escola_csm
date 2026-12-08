@@ -1,5 +1,5 @@
 {
-  "version": "1.3.6",
+  "version": "1.3.7",
   "project": "secretaria_escola_csm",
   "user_name": "Adelino",
   "chat_language": "pt-br",
@@ -316,6 +316,25 @@
     ".agents/skills/reversa-pricing",
     ".agents/skills/reversa-pricing-advisor",
     ".agents/skills/reversa-pricing-product",
-    ".agents/skills/reversa-pricing-research"
+    ".agents/skills/reversa-pricing-research",
+    ".reversa/documentation/assets/css/style.css",
+    ".reversa/documentation/assets/js/nav.js",
+    ".reversa/documentation/assets/js/sidebar.js",
+    ".reversa/documentation/demo/viewer-demo.html",
+    ".reversa/documentation/pages/arquitetura.html.tpl",
+    ".reversa/documentation/pages/deck.html.tpl",
+    ".reversa/documentation/pages/features/feature.html.tpl",
+    ".reversa/documentation/pages/glossario.html.tpl",
+    ".reversa/documentation/pages/index.html.tpl",
+    ".reversa/documentation/pages/metricas.html.tpl",
+    ".reversa/documentation/pages/modulos.html.tpl",
+    ".reversa/documentation/pages/timeline.html.tpl",
+    ".reversa/documentation/pages/topologia.html.tpl",
+    ".reversa/documentation/scripts/convert_chronicle.py",
+    ".reversa/documentation/scripts/convert_soul.py",
+    ".reversa/documentation/scripts/extract_deps.py",
+    ".reversa/documentation/scripts/extract_modules.py",
+    ".reversa/documentation/scripts/list_specs.py",
+    ".reversa/documentation/viewer.html"
   ]
 }

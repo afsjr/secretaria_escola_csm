@@ -3,8 +3,8 @@ schema_version: 1
 id: BUG-20261209-X5H3
 display_number: 13
 title: "Interpolacao de campos de usuario em templates HTML sem escapeHTML"
-status: open
-phase: triaging
+status: active
+phase: delivering
 severity: medium
 priority: P2
 created: 2026-12-09
@@ -51,7 +51,8 @@ traceability:
       - ref: evidence/audit-finding.md
         observation: "Registrado na auditoria de seguranca de 2026-12-09 (Onda 1)."
   reproduction_tests: []
-  regression_tests: []
+  regression_tests:
+    - src/lib/security.test.ts
 ---
 
 ## Expected Behavior

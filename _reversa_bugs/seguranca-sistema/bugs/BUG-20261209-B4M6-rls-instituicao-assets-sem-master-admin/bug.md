@@ -3,8 +3,8 @@ schema_version: 1
 id: BUG-20261209-B4M6
 display_number: 15
 title: "Policies de storage instituicao-assets nao contemplam perfil master_admin"
-status: open
-phase: triaging
+status: active
+phase: delivering
 severity: medium
 priority: P2
 created: 2026-12-09
@@ -48,7 +48,8 @@ traceability:
       - ref: evidence/audit-finding.md
         observation: "Registrado na auditoria de seguranca de 2026-12-09 (Onda 1)."
   reproduction_tests: []
-  regression_tests: []
+  regression_tests:
+    - src/lib/authz.test.ts
 ---
 
 ## Expected Behavior

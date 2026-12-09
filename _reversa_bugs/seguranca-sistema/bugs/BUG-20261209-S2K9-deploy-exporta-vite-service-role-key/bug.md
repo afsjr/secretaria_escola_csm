@@ -3,8 +3,8 @@ schema_version: 1
 id: BUG-20261209-S2K9
 display_number: 12
 title: "Workflow de deploy exporta VITE_SUPABASE_SERVICE_ROLE_KEY no ambiente de build"
-status: open
-phase: triaging
+status: active
+phase: patching
 severity: high
 priority: P1
 created: 2026-12-09

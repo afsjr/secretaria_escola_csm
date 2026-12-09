@@ -1,4 +1,5 @@
 import { CourseService } from '../lib/course-service'
+import { escapeHTML } from '../lib/security'
 
 interface ModuloInfo {
   titulo: string
@@ -206,8 +207,8 @@ export async function MatrizView(): Promise<HTMLElement> {
     ${cursos.map(curso => `
       <div style="margin-bottom: 3rem;">
         <div style="background: linear-gradient(135deg, var(--primary), var(--accent)); padding: 1.5rem; border-radius: var(--radius-lg); margin-bottom: 1.5rem;">
-          <h2 style="color: white; margin: 0;">${curso.nome}</h2>
-          <p style="color: rgba(255,255,255,0.9); margin: 0.5rem 0 0 0; font-size: 0.9rem;">${curso.descricao || ''}</p>
+          <h2 style="color: white; margin: 0;">${escapeHTML(curso.nome)}</h2>
+          <p style="color: rgba(255,255,255,0.9); margin: 0.5rem 0 0 0; font-size: 0.9rem;">${escapeHTML(curso.descricao || '')}</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 2rem;">
           ${renderCurso(curso)}

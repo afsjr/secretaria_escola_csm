@@ -306,12 +306,12 @@ function openEditModal(
       <form id="form-edit-aula">
         <div class="form-group">
           <label class="label" for="edit-aula-data">Data da Aula</label>
-          <input type="date" id="edit-aula-data" class="input" value="${dataAtual}" required>
+          <input type="date" id="edit-aula-data" class="input" value="${escapeHTML(dataAtual)}" required>
         </div>
 
         <div class="form-group">
           <label class="label" for="edit-aula-conteudo">Conteúdo Ministrado</label>
-          <textarea id="edit-aula-conteudo" class="input" rows="6" required>${conteudoAtual}</textarea>
+          <textarea id="edit-aula-conteudo" class="input" rows="6" required></textarea>
         </div>
 
         <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
@@ -321,6 +321,9 @@ function openEditModal(
       </form>
     </div>
   `
+
+  const conteudoInput = modal.querySelector('#edit-aula-conteudo') as HTMLTextAreaElement | null
+  if (conteudoInput) conteudoInput.value = String(conteudoAtual ?? '')
 
   document.body.appendChild(modal)
 

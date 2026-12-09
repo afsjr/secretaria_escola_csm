@@ -11,14 +11,10 @@ const allowedOrigins = [
 ]
 
 const getCorsHeaders = (requestOrigin: string | null) => {
-  let origin = allowedOrigins[0]
-  if (requestOrigin) {
-    if (allowedOrigins.includes(requestOrigin)) {
-      origin = requestOrigin
-    } else if (requestOrigin.includes('vercel.app')) {
-      origin = requestOrigin
-    }
-  }
+  const origin =
+    requestOrigin && allowedOrigins.includes(requestOrigin)
+      ? requestOrigin
+      : allowedOrigins[0]
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -82,9 +78,10 @@ serve(async (req) => {
       )
     }
 
-    if (userPerfil.perfil !== "admin" && userPerfil.perfil !== "secretaria" && userPerfil.perfil !== "coordenacao") {
+    const perfisAutorizados = ["master_admin", "admin", "secretaria", "coordenacao"]
+    if (!perfisAutorizados.includes(userPerfil.perfil)) {
       return new Response(
-        JSON.stringify({ error: { message: "Acesso negado. Apenas admin/secretaria/coordenacao." } }),
+        JSON.stringify({ error: { message: "Acesso negado. Apenas perfis administrativos." } }),
         { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       )
     }
@@ -118,10 +115,22 @@ serve(async (req) => {
       )
     }
 
-    // Usar perfil enviado pelo cliente (admin confia na sua própria requisição)
-    // Validar que perfil é um dos valores permitidos
-    const allowedPerfis = ['aluno', 'professor', 'admin', 'secretaria', 'coordenacao']
-    const forcedPerfil = (perfil && allowedPerfis.includes(perfil)) ? perfil : 'aluno'
+    // Validar hierarquia de criacao por papel do chamador
+    const creatableByCaller: Record<string, string[]> = {
+      master_admin: ['aluno', 'professor', 'secretaria', 'coordenacao', 'financeiro', 'admin'],
+      admin: ['aluno', 'professor', 'secretaria', 'coordenacao', 'financeiro'],
+      secretaria: ['aluno', 'professor'],
+      coordenacao: ['aluno', 'professor'],
+    }
+    const allowedPerfis = creatableByCaller[userPerfil.perfil] || []
+    const requestedPerfil = perfil ? perfil.trim() : 'aluno'
+    if (!allowedPerfis.includes(requestedPerfil)) {
+      return new Response(
+        JSON.stringify({ error: { message: "Permissao insuficiente para criar usuario com este perfil." } }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      )
+    }
+    const forcedPerfil = requestedPerfil
 
     // Step 1: Criar usuário no Supabase Auth
     const { data: userData, error: userError } = await supabaseAdmin.auth.admin.createUser({

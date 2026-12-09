@@ -10,14 +10,10 @@ const allowedOrigins = [
 ]
 
 const getCorsHeaders = (requestOrigin: string | null) => {
-  let origin = allowedOrigins[0]
-  if (requestOrigin) {
-    if (allowedOrigins.includes(requestOrigin)) {
-      origin = requestOrigin
-    } else if (requestOrigin.includes('vercel.app')) {
-      origin = requestOrigin
-    }
-  }
+  const origin =
+    requestOrigin && allowedOrigins.includes(requestOrigin)
+      ? requestOrigin
+      : allowedOrigins[0]
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -106,6 +102,33 @@ serve(async (req) => {
       return new Response(
         JSON.stringify({ error: { message: "ID do usuário é obrigatório." } }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      )
+    }
+
+    const { data: targetPerfil, error: targetPerfilError } = await supabaseAdmin
+      .from("perfis")
+      .select("perfil")
+      .eq("id", targetUserId)
+      .single()
+
+    if (targetPerfilError || !targetPerfil) {
+      return new Response(
+        JSON.stringify({ error: { message: "Usuário alvo não encontrado." } }),
+        { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      )
+    }
+
+    const callerRole = userPerfil.perfil
+    const targetRole = targetPerfil.perfil
+    const canResetTarget =
+      callerRole === "master_admin" ||
+      (callerRole === "admin" && !["master_admin", "admin"].includes(targetRole)) ||
+      (["secretaria", "coordenacao"].includes(callerRole) && ["aluno", "professor"].includes(targetRole))
+
+    if (!canResetTarget) {
+      return new Response(
+        JSON.stringify({ error: { message: "Permissão insuficiente para resetar a senha deste perfil." } }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       )
     }
 

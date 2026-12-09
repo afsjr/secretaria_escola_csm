@@ -3,8 +3,8 @@ schema_version: 1
 id: BUG-20261209-H3A5
 display_number: 9
 title: "Edge Functions administrativas sem trava de hierarquia e com senha fixa"
-status: open
-phase: triaging
+status: active
+phase: patching
 severity: critical
 priority: P0
 created: 2026-12-09

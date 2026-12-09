@@ -1,3 +1,5 @@
+import { supabase } from '../lib/supabase'
+
 const CACHE_TTL = 5 * 60 * 1000
 
 interface AuditStats {
@@ -25,11 +27,16 @@ export async function fetchAuditStats(periodo: string): Promise<AuditStats> {
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
   const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 
+  const { data: { session } } = await supabase.auth.getSession()
+  if (!session?.access_token) {
+    throw new Error('Sessão não autenticada')
+  }
+
   const response = await fetch(
     `${supabaseUrl}/functions/v1/get-logs-agrupados?periodo=${periodo}`,
     {
       headers: {
-        'Authorization': `Bearer ${supabaseKey}`,
+        'Authorization': `Bearer ${session.access_token}`,
         'apikey': supabaseKey,
       },
     }

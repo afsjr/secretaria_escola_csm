@@ -936,11 +936,11 @@ export async function ProfessorView(
             <form id="form-edit-aula-prof">
               <div class="form-group">
                 <label class="label" for="edit-aula-data">Data da Aula</label>
-                <input type="date" id="edit-aula-data" class="input" value="${data}" required>
+                <input type="date" id="edit-aula-data" class="input" value="${escapeHTML(data)}" required>
               </div>
               <div class="form-group">
                 <label class="label" for="edit-aula-conteudo">Conteúdo Ministrado</label>
-                <textarea id="edit-aula-conteudo" class="input" rows="6" required>${conteudo}</textarea>
+                <textarea id="edit-aula-conteudo" class="input" rows="6" required></textarea>
               </div>
               <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
                 <button type="submit" class="btn btn-primary" style="flex: 1;">Salvar Alterações</button>
@@ -949,6 +949,9 @@ export async function ProfessorView(
             </form>
           </div>
         `;
+
+        const conteudoInput = modal.querySelector("#edit-aula-conteudo") as HTMLTextAreaElement | null;
+        if (conteudoInput) conteudoInput.value = String(conteudo ?? "");
 
         document.body.appendChild(modal);
 

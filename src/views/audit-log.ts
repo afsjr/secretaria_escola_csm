@@ -124,7 +124,7 @@ function renderLogRow(log: any): string {
         </span>
       </td>
       <td class="log-description" style="font-size: 0.85rem; color: var(--text-main);">
-        ${truncate(log.descricao || log.acao)}
+        ${escapeHTML(truncate(log.descricao || log.acao))}
       </td>
     </tr>
   `;

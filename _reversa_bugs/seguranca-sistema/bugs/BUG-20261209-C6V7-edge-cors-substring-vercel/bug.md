@@ -3,8 +3,9 @@ schema_version: 1
 id: BUG-20261209-C6V7
 display_number: 11
 title: "Validacao de CORS nas Edge Functions aceita qualquer origem contendo vercel.app"
-status: active
-phase: delivering
+status: resolved
+phase: delivered
+resolution_kind: fixed
 severity: high
 priority: P1
 created: 2026-12-09

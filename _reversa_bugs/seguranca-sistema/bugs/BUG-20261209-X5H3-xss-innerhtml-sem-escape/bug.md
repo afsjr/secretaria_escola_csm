@@ -3,8 +3,9 @@ schema_version: 1
 id: BUG-20261209-X5H3
 display_number: 13
 title: "Interpolacao de campos de usuario em templates HTML sem escapeHTML"
-status: active
-phase: delivering
+status: resolved
+phase: delivered
+resolution_kind: fixed
 severity: medium
 priority: P2
 created: 2026-12-09

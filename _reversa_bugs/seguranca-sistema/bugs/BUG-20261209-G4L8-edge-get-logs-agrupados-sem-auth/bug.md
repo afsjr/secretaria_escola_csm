@@ -3,8 +3,9 @@ schema_version: 1
 id: BUG-20261209-G4L8
 display_number: 8
 title: "Edge Function get-logs-agrupados opera sem verificacao de JWT e perfil"
-status: active
-phase: delivering
+status: resolved
+phase: delivered
+resolution_kind: fixed
 severity: critical
 priority: P0
 created: 2026-12-09

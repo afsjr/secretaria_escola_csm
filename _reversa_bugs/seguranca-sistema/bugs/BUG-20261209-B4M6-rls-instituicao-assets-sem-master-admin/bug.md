@@ -3,8 +3,9 @@ schema_version: 1
 id: BUG-20261209-B4M6
 display_number: 15
 title: "Policies de storage instituicao-assets nao contemplam perfil master_admin"
-status: active
-phase: delivering
+status: resolved
+phase: delivered
+resolution_kind: fixed
 severity: medium
 priority: P2
 created: 2026-12-09

@@ -3,8 +3,9 @@ schema_version: 1
 id: BUG-20261209-R7P2
 display_number: 7
 title: "Policy de auto-edicao em perfis nao restringe colunas sensiveis"
-status: active
-phase: delivering
+status: resolved
+phase: delivered
+resolution_kind: fixed
 severity: critical
 priority: P0
 created: 2026-12-09

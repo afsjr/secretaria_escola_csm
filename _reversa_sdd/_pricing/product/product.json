@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "formula_version": "1.0",
+  "created_at": "2026-12-09T09:02:00Z",
+  "advisor_ref": "_reversa_sdd/_pricing/advisor.json",
+  "profile_ref": "_reversa_sdd/_pricing/profile.json",
+  "research_ref": "_reversa_sdd/_pricing/research/comparables.json",
+  "currency": "BRL",
+  "inputs": {
+    "monthly_recurring_cost": 200,
+    "monthly_target_income": 5000,
+    "development_cost_to_recover": 0,
+    "recovery_horizon_months": 12,
+    "tax_factor": 0.05,
+    "custo_mensal_total": 200,
+    "custo_horizonte": 2400,
+    "price_ladders": {
+      "mensal": {
+        "precos": [
+          99,
+          245,
+          850
+        ],
+        "origem": "pesquisado"
+      }
+    }
+  },
+  "models": [
+    {
+      "model": "assinatura",
+      "recurrence": "recurring",
+      "period_months": 1,
+      "channel": "direto",
+      "store": null,
+      "commission_percent": 0,
+      "commission_source": null,
+      "ladder_unit": "mensal",
+      "rows": [
+        {
+          "preco": 99.0,
+          "preco_mensal_equivalente": 99.0,
+          "liquido": 94.05,
+          "pagantes_para_cobrir_custo": 3,
+          "pagantes_para_meta": 56,
+          "unidades_para_cobrir_custo": null,
+          "unidades_para_meta": null,
+          "unidades_por_mes_para_meta": null,
+          "available": true,
+          "reason": null
+        },
+        {
+          "preco": 245.0,
+          "preco_mensal_equivalente": 245.0,
+          "liquido": 232.75,
+          "pagantes_para_cobrir_custo": 1,
+          "pagantes_para_meta": 23,
+          "unidades_para_cobrir_custo": null,
+          "unidades_para_meta": null,
+          "unidades_por_mes_para_meta": null,
+          "available": true,
+          "reason": null
+        },
+        {
+          "preco": 850.0,
+          "preco_mensal_equivalente": 850.0,
+          "liquido": 807.5,
+          "pagantes_para_cobrir_custo": 1,
+          "pagantes_para_meta": 7,
+          "unidades_para_cobrir_custo": null,
+          "unidades_para_meta": null,
+          "unidades_por_mes_para_meta": null,
+          "available": true,
+          "reason": null
+        }
+      ],
+      "reading_pt_br": "A 245,00 BRL por mes voce precisa de 1 assinante para cobrir o custo e 23 para a meta."
+    }
+  ],
+  "summary_pt_br": "Assinatura (voce hospeda, cobranca recorrente): a 850,00 BRL exige 1 pagante para o custo e 7 para a meta; a 99,00 BRL exige 3 pagantes para o custo e 56 para a meta.",
+  "guidance_pt_br": "Escolha o ponto da escada que voce acredita conseguir vender; a tabela diz o que cada ponto exige. Limites: nao modela churn, conversao, taxa de pagamento (gateway), descontos, trial, imposto especifico de produto nem cambio."
+}

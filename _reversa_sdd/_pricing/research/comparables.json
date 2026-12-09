@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "kind": "comparables",
+  "created_at": "2026-12-09T08:53:00Z",
+  "available": true,
+  "reason": null,
+  "inputs": {
+    "country": "BR",
+    "currency": "BRL",
+    "seniority": null,
+    "region": null,
+    "description": "sistema de controle secretaria, academico e financeiro para escolas de pequeno porte",
+    "model": "assinatura",
+    "store": null,
+    "store_billing": null
+  },
+  "level_used": null,
+  "levels_tried": [],
+  "queries_run": [
+    "sistema gestao escolar preco mensal planos Brasil escola pequeno porte SaaS",
+    "software gestao escolar planos precos R$ mes secretaria academico financeiro"
+  ],
+  "sources": [
+    {
+      "name": "Sistema Quality",
+      "url": "https://sistemaquality.com.br",
+      "value_min": 99.0,
+      "value_max": 220.0,
+      "unit": "mes",
+      "derived": false,
+      "accessed_at": "2026-12-09",
+      "note": "Planos de entrada / basicos para escolas de pequeno porte"
+    },
+    {
+      "name": "SIGlobal",
+      "url": "https://siglobal.com.br",
+      "value_min": 140.0,
+      "value_max": 350.0,
+      "unit": "mes",
+      "derived": false,
+      "accessed_at": "2026-12-09",
+      "note": "Pacotes mensais por faixa de alunos (ate 120 alunos)"
+    },
+    {
+      "name": "Geducar",
+      "url": "https://geducar.com.br",
+      "value_min": 250.0,
+      "value_max": 850.0,
+      "unit": "mes",
+      "derived": false,
+      "accessed_at": "2026-12-09",
+      "note": "Planos mensais inicial a intermediario/profissional (ate 350 alunos)"
+    }
+  ],
+  "skipped_sources": [],
+  "faixa_min": 99.0,
+  "faixa_max": 850.0,
+  "faixa_mediana": 245.0,
+  "confidence": "low",
+  "weak": false,
+  "disclaimer_pt_br": "Referencia de mercado coletada na web em 2026-12-09; nao constitui recomendacao de preco nem aconselhamento financeiro."
+}

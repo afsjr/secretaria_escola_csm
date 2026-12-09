@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.1",
+  "formula_versions": {
+    "effort": "2.0",
+    "value": "2.0",
+    "market": "2.0"
+  },
+  "created_at": "2026-12-09T05:27:30-03:00",
+  "feature_dir": "_reversa_forward/014-turmas-gerenciar-alunos",
+  "profile_ref": "_reversa_sdd/_pricing/profile.json",
+  "size_ref": "_reversa_sdd/_pricing/014-turmas-gerenciar-alunos/size.json",
+  "currency": "BRL",
+  "billing_currency": null,
+  "exchange_rate_to_local": null,
+  "scenarios": {
+    "effort": {
+      "available": true,
+      "horas_min": 37,
+      "horas_max": 92,
+      "horas_estimadas": 65,
+      "seniority_factor": 1.15,
+      "custo_direto_min": 2312.5,
+      "custo_direto_max": 5750.0,
+      "custo_direto": 4062.5,
+      "imposto_aproximado_min": 115.63,
+      "imposto_aproximado_max": 287.5,
+      "imposto_aproximado": 203.13,
+      "markup_aplicado_min": 809.38,
+      "markup_aplicado_max": 2012.5,
+      "markup_aplicado": 1421.88,
+      "preco_minimo": 3237.5,
+      "preco_maximo": 8050.0,
+      "preco_total": 5687.5,
+      "explanation_pt_br": "Faixa calculada a partir de 37 a 92 horas estimadas (classe L com fator mid 1.15), taxa hora de 62.50 BRL, reserva tributaria MEI de 5% e markup de projeto de 35%."
+    },
+    "value": {
+      "available": true,
+      "monthly_return_declared": 0,
+      "users_impacted": 100,
+      "cost_of_not_doing": 750,
+      "annual_value": 750,
+      "value_capture_min": 0.1,
+      "value_capture_recommended": 0.2,
+      "value_capture_max": 0.3,
+      "preco_minimo": 75.0,
+      "preco_recomendado": 150.0,
+      "preco_maximo": 225.0,
+      "payback_months_min": null,
+      "payback_months_max": null,
+      "explanation_pt_br": "Calculado sobre o custo anual de nao fazer declarado de 750.00 BRL (retorno mensal declarado igual a 0, portanto sem payback calculado). Captura de 10% a 30%."
+    },
+    "market": {
+      "available": true,
+      "country": "BR",
+      "seniority": "mid",
+      "primary_pricing_model": "escopo_fechado",
+      "primary_client_profile": "microempresa",
+      "complexity_class": "L",
+      "market_hourly_min": 70,
+      "market_hourly_max": 130,
+      "source_kind": "salary_derived_freelance_estimate",
+      "source_year": "2025-2026",
+      "sources": [
+        "Portal Salario CAGED",
+        "Glassdoor Brasil"
+      ],
+      "preco_minimo": 2590.0,
+      "preco_maximo": 11960.0,
+      "fallback_applied": false,
+      "explanation_pt_br": "Faixa derivada do benchmark horario para BR / mid (70 a 130 BRL/h) multiplicado por 37 a 92 horas. Nota qualitativa: perfil microempresa costuma exigir escopo enxuto e clareza de entrega."
+    }
+  },
+  "guidance_pt_br": "O cenario Valor informado (75,00 a 225,00 BRL, baseado em custo de nao fazer de 750,00 BRL) ficou muito abaixo do piso de Esforco (3.237,50 a 8.050,00 BRL) e da faixa de Mercado (2.590,00 a 11.960,00 BRL). Use Esforco como piso minimo para nao subsidiar a entrega, e Mercado como referencia externa. Para um cliente microempresa com retorno declarado baixo, considere revisar escopo, fatiar a entrega ou justificar o valor estrategico."
+}
